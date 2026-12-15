@@ -1,0 +1,34 @@
+{
+  "name": "ChronAura 2.3.0 RC3 — Native Target Deployment Candidate",
+  "version": "2.3.0-rc3",
+  "engine_source_version": "2.3.0-rc3",
+  "studio_version": "2.3.0-rc3",
+  "virtual_dac_lab_version": "2.3.0-rc3",
+  "release_candidate": 3,
+  "revision": "RC3",
+  "release_channel": "rc",
+  "target_installable": false,
+  "distribution_label": "RC3 ALPHA",
+  "distribution_channel": "alpha",
+  "release_stage": "alpha_sandbox_development_increment",
+  "engine_code_lineage": "Revision L (D→K cumulative full-tree lineage plus L hardening)",
+  "revision_lineage": {
+    "full_engine_tree": "Revision L (built from D→K, then L hardening overlay)",
+    "studio_control_plane": "Revision N overlay with M maintenance history and workstation portability updates",
+    "release_identity": "ChronAura 2.3.0-rc3 is the underlying software version; RC3 ALPHA is the distribution label for this sandbox review package. Revision letters identify historical source overlays only."
+  },
+  "windows_audio_engine_backends": {
+    "WASAPI": "C++ native adapter source present for Shared event-driven and Exclusive push mode; optional Windows Engine CMake target and MMDevice read-only probe; MSVC build, device negotiation and physical qualification NOT RUN",
+    "ASIO": "not_implemented; separate adapter requires Steinberg ASIO SDK and compatible vendor driver"
+  },
+  "other_transport_backends": {
+    "PipeWire": "not_implemented",
+    "JACK": "not_implemented",
+    "I2S": "hardware_adapter_not_implemented",
+    "I2C": "board_specific_adapter_not_implemented",
+    "AES3": "not_implemented",
+    "HDMI_Audio": "not_implemented",
+    "HDMI_CEC": "not_implemented"
+  },
+  "qualification_note": "Root identity metadata restored 2026-12-12 (TST-082): version consistency verified against dsp-evolution/VERSION, chronaura.cpp and studio/server.py by tests/test_unified_release_contracts.py. Full historical metadata snapshot remains in docs/_archive/_superseeded_md/PACKAGE_VERSION.json."
+}

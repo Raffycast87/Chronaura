@@ -1,0 +1,173 @@
+{
+  "schema": "chronaura-dsp-sandbox-qualification/1",
+  "mode": "offline-synthetic-only",
+  "sample_rate": 44100,
+  "frames": 132300,
+  "nr": {
+    "algorithm": "Ephraim-Malah log-MMSE (fixed noise profile; experimental)",
+    "fft_size": 2048,
+    "hop_size": 512,
+    "overlap_percent": 75,
+    "estimated_latency_ms": 46.439909297052154,
+    "input_rms": 0.12817230265388088,
+    "output_rms": 0.1277103275370714,
+    "gain_min": 0.5576239719119434,
+    "gain_mean": 0.7327271752267464,
+    "transient_frames": 2,
+    "snr_input_db": 18.581135544351362,
+    "snr_output_db": 21.581106278968694,
+    "snr_improvement_db": 2.9999707346173317
+  },
+  "quantizer": {
+    "tpdf+off": {
+      "bits": 24,
+      "dither": "tpdf",
+      "noise_shape": "off",
+      "seed": 777,
+      "clipped_samples": 0,
+      "max_code": 1,
+      "min_code": -1,
+      "rms": 5.9478318517399806e-08,
+      "low_0_5k_power": 8.039886120946463e-16,
+      "high_5_20k_power": 2.397953150254009e-15
+    },
+    "hp_tpdf+off": {
+      "bits": 24,
+      "dither": "hp_tpdf",
+      "noise_shape": "off",
+      "seed": 777,
+      "clipped_samples": 0,
+      "max_code": 1,
+      "min_code": -1,
+      "rms": 5.706417361092051e-08,
+      "low_0_5k_power": 3.0042533079048673e-16,
+      "high_5_20k_power": 2.455720364354925e-15
+    },
+    "tpdf+ns1": {
+      "bits": 24,
+      "dither": "tpdf",
+      "noise_shape": "ns1",
+      "seed": 777,
+      "clipped_samples": 0,
+      "max_code": 1,
+      "min_code": -1,
+      "rms": 6.883207881173143e-08,
+      "low_0_5k_power": 5.822082409563386e-16,
+      "high_5_20k_power": 3.493933521619544e-15
+    },
+    "tpdf+ns2": {
+      "bits": 24,
+      "dither": "tpdf",
+      "noise_shape": "ns2",
+      "seed": 777,
+      "clipped_samples": 0,
+      "max_code": 2,
+      "min_code": -2,
+      "rms": 9.731290379620149e-08,
+      "low_0_5k_power": 5.527934766802154e-16,
+      "high_5_20k_power": 6.981904449257243e-15
+    },
+    "hp_tpdf+ns1": {
+      "bits": 24,
+      "dither": "hp_tpdf",
+      "noise_shape": "ns1",
+      "seed": 777,
+      "clipped_samples": 0,
+      "max_code": 2,
+      "min_code": -2,
+      "rms": 4.91983876775844e-08,
+      "low_0_5k_power": 4.516055372448749e-17,
+      "high_5_20k_power": 1.9146040127005664e-15
+    },
+    "hp_tpdf+ns2": {
+      "bits": 24,
+      "dither": "hp_tpdf",
+      "noise_shape": "ns2",
+      "seed": 777,
+      "clipped_samples": 0,
+      "max_code": 2,
+      "min_code": -2,
+      "rms": 9.321720190824398e-08,
+      "low_0_5k_power": 5.905882488451909e-17,
+      "high_5_20k_power": 6.703845723323461e-15
+    }
+  },
+  "stimuli": {
+    "silence": {
+      "rms": 0.0,
+      "peak": 0.0,
+      "finite": true,
+      "24bit_clipped_samples": 0,
+      "24bit_range_ok": true
+    },
+    "impulse": {
+      "rms": 0.00380952380952381,
+      "peak": 0.8,
+      "finite": true,
+      "24bit_clipped_samples": 0,
+      "24bit_range_ok": true
+    },
+    "sine_997": {
+      "rms": 0.07071067811865477,
+      "peak": 0.1,
+      "finite": true,
+      "24bit_clipped_samples": 0,
+      "24bit_range_ok": true
+    },
+    "triangle_440": {
+      "rms": 0.08660253147242786,
+      "peak": 0.1499319727891301,
+      "finite": true,
+      "24bit_clipped_samples": 0,
+      "24bit_range_ok": true
+    },
+    "square_440": {
+      "rms": 0.11999863944806939,
+      "peak": 0.12,
+      "finite": true,
+      "24bit_clipped_samples": 0,
+      "24bit_range_ok": true
+    },
+    "white_noise": {
+      "rms": 0.07991509668023679,
+      "peak": 0.38927094405408424,
+      "finite": true,
+      "24bit_clipped_samples": 0,
+      "24bit_range_ok": true
+    },
+    "pink_noise": {
+      "rms": 0.08,
+      "peak": 0.31915969159204327,
+      "finite": true,
+      "24bit_clipped_samples": 0,
+      "24bit_range_ok": true
+    },
+    "brown_noise": {
+      "rms": 0.08,
+      "peak": 0.17005737908389196,
+      "finite": true,
+      "24bit_clipped_samples": 0,
+      "24bit_range_ok": true
+    }
+  },
+  "valid_bit_depths": {
+    "16": {
+      "clipped_samples": 0,
+      "range_ok": true
+    },
+    "24": {
+      "clipped_samples": 0,
+      "range_ok": true
+    },
+    "32": {
+      "clipped_samples": 0,
+      "range_ok": true
+    }
+  },
+  "limitations": [
+    "NR profile requires a noise-only reference",
+    "NR is offline Sandbox prototype; not connected to real-time Engine",
+    "No VM42 CPU/deadline or audio-hardware qualification",
+    "No Shibata coefficients claimed or enabled"
+  ]
+}

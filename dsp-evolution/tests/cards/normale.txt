@@ -1,0 +1,6 @@
+ 0 [PCH            ]: HDA-Intel - HDA Intel PCH
+                      HDA Intel PCH at 0xf7e30000 irq 27
+ 2 [PLAYBACK       ]: USB-Audio - Playback Interface
+                      Playback Interface at usb-0000:00:14.0-3, high speed
+ 5 [CAPTURE        ]: USB-Audio - Capture Interface
+                      Capture Interface at usb-0000:00:14.0-1, high speed

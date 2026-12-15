@@ -1,0 +1,52 @@
+[Unit]
+Description=ChronAura Studio 2.3 RC — Local Control API and UI
+After=network.target
+
+[Service]
+Type=simple
+User=@STUDIO_USER@
+Group=@STUDIO_GROUP@
+Environment=HOME=/var/lib/chronaura-studio
+Environment=CHRONAURA_DATA_DIR=/var/lib/chronaura-studio/data
+Environment=CHRONAURA_STUDIO_HOST=127.0.0.1
+Environment=CHRONAURA_STUDIO_PORT=8073
+# Accesso LAN: completare a scelta dell'operatore.
+#  - LAN fidata chiusa senza login (solo client privati/loopback):
+#    Environment=CHRONAURA_STUDIO_HOST=0.0.0.0
+#    Environment=CHRONAURA_STUDIO_LAN_TRUSTED=1
+#  - LAN completa con autenticazione PBKDF2 + TLS:
+#    Environment=CHRONAURA_STUDIO_HOST=0.0.0.0
+#    Environment=CHRONAURA_STUDIO_LAN_MODE=1
+#    (+ /etc/chronaura-2.3/studio.auth e certificato/chiave TLS)
+Environment=CHRONAURA_CONFIG=/etc/chronaura-2.3/chronaura.conf
+Environment=CHRONAURA_CPU_BENCHMARK=/var/lib/chronaura-studio/data/cpu-benchmark.json
+Environment=CHRONAURA_CPU_BENCH_BIN=/opt/chronaura-2.3/bin/chronaura-cpu-bench
+Environment=CHRONAURA_CONTROL=/var/lib/chronaura-studio/control
+Environment=CHRONAURA_STATUS=/run/chronaura-2.3/status.json
+Environment=CHRONAURA_ENGINE_SERVICE=chronaura-2.3-engine.service
+# CPU screening is performed from Studio; a passing screen permits only a cautious operator start.
+Environment=CHRONAURA_ENGINE_LAB_LOCK=/run/chronaura-2.3/engine-lab.lock
+Environment=CHRONAURA_STAGED_CONFIG=/var/lib/chronaura-studio/staged.json
+Environment=CHRONAURA_LAB_WORKSPACE=/var/lib/chronaura-lab/workspace
+Environment=CHRONAURA_COMPONENTS=/var/lib/chronaura-studio/components
+Environment=CHRONAURA_ENGINE_CONTROL_HELPER=/usr/local/sbin/chronaura-2.3-ctl
+ExecStart=/usr/bin/python3 /opt/chronaura-2.3/studio/server.py
+Restart=on-failure
+RestartSec=2
+# sudo invokes only the root-owned, fixed-action chronaura-2.3-ctl broker (sudoers allowlist).
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+RuntimeDirectory=chronaura-2.3
+RuntimeDirectoryMode=0770
+StateDirectory=chronaura-studio chronaura-lab
+StateDirectoryMode=0750
+# Studio stores uploaded Lab candidates and the privileged broker commits only
+# the protected engine config. Group permissions still keep the config read-only
+# for the unprivileged Studio process; the root broker performs the atomic write.
+ReadWritePaths=/etc/chronaura-2.3 /run/chronaura-2.3 /var/lib/chronaura-studio /var/lib/chronaura-lab
+WorkingDirectory=/opt/chronaura-2.3/studio
+CPUAffinity=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,598 @@
+{
+  "title": "ChronAura DSD256 20 kHz noise endurance",
+  "duration_per_noise_s": 0.15,
+  "guard_s": 0.02,
+  "gain_db": -6.0,
+  "source_rate": 44100,
+  "dsd_rate": 11289600,
+  "noise_types": [
+    "white",
+    "pink",
+    "brown"
+  ],
+  "rms_input": 0.2,
+  "seeded": true,
+  "runs": [
+    {
+      "profile": "ca.ref.05",
+      "oversampling": 8,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.14279268100005993,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.136904997,
+      "realtime_factor": 0.2793979531,
+      "max_quantizer_v": 1.357010962,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.0024656139716926844,
+            "hf_noise_power": 0.6877078008210912,
+            "hf_to_inband_db": 24.454788683056737,
+            "max_inband_psd_db_per_hz": -66.76152718103818
+          },
+          "right": {
+            "inband_noise_power": 0.002440157743718189,
+            "hf_noise_power": 0.6883518841754013,
+            "hf_to_inband_db": 24.50392603351256,
+            "max_inband_psd_db_per_hz": -66.35404340535413
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0016047621913630452,
+            "hf_noise_power": 0.6890592671084945,
+            "hf_to_inband_db": 26.32845894189172,
+            "max_inband_psd_db_per_hz": -56.32899041909921
+          },
+          "right": {
+            "inband_noise_power": 0.0018298032886351508,
+            "hf_noise_power": 0.6879493900393134,
+            "hf_to_inband_db": 25.75152086128385,
+            "max_inband_psd_db_per_hz": -55.72804028406459
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0007005719338147529,
+            "hf_noise_power": 0.6840353093298398,
+            "hf_to_inband_db": 29.8962578551248,
+            "max_inband_psd_db_per_hz": -54.23815361960556
+          },
+          "right": {
+            "inband_noise_power": 0.0006207072232374673,
+            "hf_noise_power": 0.6911281927480033,
+            "hf_to_inband_db": 30.46671809878959,
+            "max_inband_psd_db_per_hz": -54.50696999035665
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.temporal.07",
+      "oversampling": 8,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.367373452000038,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.3597021,
+      "realtime_factor": 0.7340859184,
+      "max_quantizer_v": 1.545395703,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.0024401489318386918,
+            "hf_noise_power": 0.7852624927993644,
+            "hf_to_inband_db": 25.075985205092124,
+            "max_inband_psd_db_per_hz": -66.81207437518461
+          },
+          "right": {
+            "inband_noise_power": 0.002444842621267203,
+            "hf_noise_power": 0.7853354081069517,
+            "hf_to_inband_db": 25.068042706821334,
+            "max_inband_psd_db_per_hz": -66.55860059316714
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0015895100436114215,
+            "hf_noise_power": 0.7861796790992526,
+            "hf_to_inband_db": 26.942585377064248,
+            "max_inband_psd_db_per_hz": -56.56907902920575
+          },
+          "right": {
+            "inband_noise_power": 0.0018642729343288005,
+            "hf_noise_power": 0.7847249571454942,
+            "hf_to_inband_db": 26.2420797049753,
+            "max_inband_psd_db_per_hz": -55.47729583994887
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0007262087548808347,
+            "hf_noise_power": 0.7836917065408041,
+            "hf_to_inband_db": 30.330837705596366,
+            "max_inband_psd_db_per_hz": -54.04769664346958
+          },
+          "right": {
+            "inband_noise_power": 0.0006525077114723816,
+            "hf_noise_power": 0.7859060457309619,
+            "hf_to_inband_db": 30.80784981055171,
+            "max_inband_psd_db_per_hz": -54.2110833051412
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "oversampling": 8,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.3723711689999618,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.368334797,
+      "realtime_factor": 0.7517036673,
+      "max_quantizer_v": 1.463685605,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.002440144026324801,
+            "hf_noise_power": 0.7176648306523945,
+            "hf_to_inband_db": 24.68506203280482,
+            "max_inband_psd_db_per_hz": -66.81207429903927
+          },
+          "right": {
+            "inband_noise_power": 0.0024448378617178508,
+            "hf_noise_power": 0.7182724486244968,
+            "hf_to_inband_db": 24.680391455547223,
+            "max_inband_psd_db_per_hz": -66.55860070761611
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0015895067869243606,
+            "hf_noise_power": 0.7165405955745761,
+            "hf_to_inband_db": 26.539784137458163,
+            "max_inband_psd_db_per_hz": -56.56915361935417
+          },
+          "right": {
+            "inband_noise_power": 0.0018643132381346093,
+            "hf_noise_power": 0.7171330607581542,
+            "hf_to_inband_db": 25.85080861070434,
+            "max_inband_psd_db_per_hz": -55.47657863745524
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0007261504262682974,
+            "hf_noise_power": 0.7150399894582474,
+            "hf_to_inband_db": 29.9330373427526,
+            "max_inband_psd_db_per_hz": -54.04844361261851
+          },
+          "right": {
+            "inband_noise_power": 0.0006524707045294475,
+            "hf_noise_power": 0.7207621905561106,
+            "hf_to_inband_db": 30.43230979594099,
+            "max_inband_psd_db_per_hz": -54.2115753857494
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.multistage.32",
+      "oversampling": 8,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.27700456800005213,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.273068829,
+      "realtime_factor": 0.5572833245,
+      "max_quantizer_v": 0.5410112259,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.0016289228258646294,
+            "hf_noise_power": 0.5035344311523055,
+            "hf_to_inband_db": 24.901286634521057,
+            "max_inband_psd_db_per_hz": -68.56392161055767
+          },
+          "right": {
+            "inband_noise_power": 0.0016122131949696293,
+            "hf_noise_power": 0.5004406533281991,
+            "hf_to_inband_db": 24.91930111130653,
+            "max_inband_psd_db_per_hz": -68.15635153601342
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0010603335393204049,
+            "hf_noise_power": 0.504930978475473,
+            "hf_to_inband_db": 26.77789517548502,
+            "max_inband_psd_db_per_hz": -58.125945446535425
+          },
+          "right": {
+            "inband_noise_power": 0.0012088323588814317,
+            "hf_noise_power": 0.4982958833411673,
+            "hf_to_inband_db": 26.15121222283902,
+            "max_inband_psd_db_per_hz": -57.530050208803054
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0004628626163392863,
+            "hf_noise_power": 0.47974305730796807,
+            "hf_to_inband_db": 30.155565926000293,
+            "max_inband_psd_db_per_hz": -56.03932168159645
+          },
+          "right": {
+            "inband_noise_power": 0.00041027084135409177,
+            "hf_noise_power": 0.4923525968644694,
+            "hf_to_inband_db": 30.792055808874462,
+            "max_inband_psd_db_per_hz": -56.30517094769411
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.feedback.05",
+      "oversampling": 8,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.12029673299991828,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.116133623,
+      "realtime_factor": 0.2370073939,
+      "max_quantizer_v": 0.2995475937,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.002465614208797664,
+            "hf_noise_power": 0.2807318974753647,
+            "hf_to_inband_db": 20.563666369604846,
+            "max_inband_psd_db_per_hz": -66.76155461135656
+          },
+          "right": {
+            "inband_noise_power": 0.0024401650719716654,
+            "hf_noise_power": 0.2800839857434195,
+            "hf_to_inband_db": 20.598690716118657,
+            "max_inband_psd_db_per_hz": -66.35408777013035
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0016047472644454476,
+            "hf_noise_power": 0.27107481759467367,
+            "hf_to_inband_db": 22.27682530179444,
+            "max_inband_psd_db_per_hz": -56.32931318916916
+          },
+          "right": {
+            "inband_noise_power": 0.0018297950451795465,
+            "hf_noise_power": 0.2681646281163449,
+            "hf_to_inband_db": 21.65999045027796,
+            "max_inband_psd_db_per_hz": -55.72818453108978
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0007005287994898001,
+            "hf_noise_power": 0.2445026363108407,
+            "hf_to_inband_db": 25.428575518957025,
+            "max_inband_psd_db_per_hz": -54.238746919247745
+          },
+          "right": {
+            "inband_noise_power": 0.0006207072875376609,
+            "hf_noise_power": 0.27964054435669616,
+            "hf_to_inband_db": 26.537132945322163,
+            "max_inband_psd_db_per_hz": -54.506996832263745
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.ref.05",
+      "oversampling": 16,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.14664893799999845,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.139924573,
+      "realtime_factor": 0.2855603531,
+      "max_quantizer_v": 1.358511311,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.0024660395415638816,
+            "hf_noise_power": 0.6880203691832794,
+            "hf_to_inband_db": 24.45601259944253,
+            "max_inband_psd_db_per_hz": -66.75371195632482
+          },
+          "right": {
+            "inband_noise_power": 0.0024401329242086855,
+            "hf_noise_power": 0.6889300771954561,
+            "hf_to_inband_db": 24.50761660709457,
+            "max_inband_psd_db_per_hz": -66.34645319121792
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0016043327330864526,
+            "hf_noise_power": 0.687337679141836,
+            "hf_to_inband_db": 26.31875707666396,
+            "max_inband_psd_db_per_hz": -56.339904613222096
+          },
+          "right": {
+            "inband_noise_power": 0.0018301801584169018,
+            "hf_noise_power": 0.6875322119561563,
+            "hf_to_inband_db": 25.747992076411805,
+            "max_inband_psd_db_per_hz": -55.72445140969495
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0007002179012704213,
+            "hf_noise_power": 0.6832141881761051,
+            "hf_to_inband_db": 29.89323667250321,
+            "max_inband_psd_db_per_hz": -54.239070974508
+          },
+          "right": {
+            "inband_noise_power": 0.0006197555718822528,
+            "hf_noise_power": 0.6920260011064221,
+            "hf_to_inband_db": 30.479019723065353,
+            "max_inband_psd_db_per_hz": -54.51407755152465
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.temporal.07",
+      "oversampling": 16,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.3649869690000287,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.35614932,
+      "realtime_factor": 0.7268353469,
+      "max_quantizer_v": 1.551714726,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.0024403781909238544,
+            "hf_noise_power": 0.7856306396749643,
+            "hf_to_inband_db": 25.077612774864196,
+            "max_inband_psd_db_per_hz": -66.81462450450006
+          },
+          "right": {
+            "inband_noise_power": 0.0024446872242561567,
+            "hf_noise_power": 0.7861357750248006,
+            "hf_to_inband_db": 25.07274257413798,
+            "max_inband_psd_db_per_hz": -66.56159254466749
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0015898218468590659,
+            "hf_noise_power": 0.7864229028941377,
+            "hf_to_inband_db": 26.943076922768515,
+            "max_inband_psd_db_per_hz": -56.562794131086264
+          },
+          "right": {
+            "inband_noise_power": 0.0018636551255792598,
+            "hf_noise_power": 0.784569225745835,
+            "hf_to_inband_db": 26.242657211039347,
+            "max_inband_psd_db_per_hz": -55.47662475310205
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0007258070153967305,
+            "hf_noise_power": 0.7840585339239109,
+            "hf_to_inband_db": 30.335273245447798,
+            "max_inband_psd_db_per_hz": -54.05293457460216
+          },
+          "right": {
+            "inband_noise_power": 0.0006527075918487958,
+            "hf_noise_power": 0.7875365565904743,
+            "hf_to_inband_db": 30.81552058265008,
+            "max_inband_psd_db_per_hz": -54.21144707322295
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "oversampling": 16,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.35400723400005063,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.346952915,
+      "realtime_factor": 0.7080671735,
+      "max_quantizer_v": 1.466234313,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.002440373223069991,
+            "hf_noise_power": 0.7175014407416758,
+            "hf_to_inband_db": 24.68366526407598,
+            "max_inband_psd_db_per_hz": -66.81462448660278
+          },
+          "right": {
+            "inband_noise_power": 0.00244468010912139,
+            "hf_noise_power": 0.7191422987409086,
+            "hf_to_inband_db": 24.685927950284224,
+            "max_inband_psd_db_per_hz": -66.56159268416184
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.001589825543196829,
+            "hf_noise_power": 0.7172213472441307,
+            "hf_to_inband_db": 26.543037369751424,
+            "max_inband_psd_db_per_hz": -56.56270969230371
+          },
+          "right": {
+            "inband_noise_power": 0.0018637011917327752,
+            "hf_noise_power": 0.7178174314010655,
+            "hf_to_inband_db": 25.85637717566458,
+            "max_inband_psd_db_per_hz": -55.475805051954595
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0007257965544560362,
+            "hf_noise_power": 0.7150981595886616,
+            "hf_to_inband_db": 29.93550758159746,
+            "max_inband_psd_db_per_hz": -54.0530686934723
+          },
+          "right": {
+            "inband_noise_power": 0.0006526924862609448,
+            "hf_noise_power": 0.7197914770929367,
+            "hf_to_inband_db": 30.424980867886475,
+            "max_inband_psd_db_per_hz": -54.2116479431236
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.multistage.32",
+      "oversampling": 16,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.24750233999998272,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.24250487,
+      "realtime_factor": 0.494907898,
+      "max_quantizer_v": 0.544411352,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.0016292138029422398,
+            "hf_noise_power": 0.5031376428633154,
+            "hf_to_inband_db": 24.89708729981455,
+            "max_inband_psd_db_per_hz": -68.5560788820192
+          },
+          "right": {
+            "inband_noise_power": 0.001612171870949696,
+            "hf_noise_power": 0.49954879006021147,
+            "hf_to_inband_db": 24.91166572072781,
+            "max_inband_psd_db_per_hz": -68.14878574170864
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0010600551517621181,
+            "hf_noise_power": 0.5049540040266672,
+            "hf_to_inband_db": 26.77923359279356,
+            "max_inband_psd_db_per_hz": -58.136669914319825
+          },
+          "right": {
+            "inband_noise_power": 0.0012091528765149435,
+            "hf_noise_power": 0.49777751654934393,
+            "hf_to_inband_db": 26.145540632708247,
+            "max_inband_psd_db_per_hz": -57.52434746254831
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0004626773002058914,
+            "hf_noise_power": 0.4803624106775195,
+            "hf_to_inband_db": 30.162908229044476,
+            "max_inband_psd_db_per_hz": -56.039262075909456
+          },
+          "right": {
+            "inband_noise_power": 0.000409641822787924,
+            "hf_noise_power": 0.49153374425253915,
+            "hf_to_inband_db": 30.791490479581274,
+            "max_inband_psd_db_per_hz": -56.312302479378275
+          }
+        }
+      }
+    },
+    {
+      "profile": "ca.feedback.05",
+      "oversampling": 16,
+      "gain_db": -6.0,
+      "return_code": 0,
+      "wall_s": 0.12442088700004206,
+      "fault": null,
+      "audio_s": 0.49,
+      "elapsed_s": 0.119056882,
+      "realtime_factor": 0.2429732286,
+      "max_quantizer_v": 0.3025042544,
+      "dop_marker_ok": true,
+      "dop_bytes": 2765952,
+      "noise_metrics": {
+        "white": {
+          "left": {
+            "inband_noise_power": 0.0024660397462894163,
+            "hf_noise_power": 0.28076748922018807,
+            "hf_to_inband_db": 20.563467462705482,
+            "max_inband_psd_db_per_hz": -66.75373983745493
+          },
+          "right": {
+            "inband_noise_power": 0.002440130431283625,
+            "hf_noise_power": 0.28073217686200164,
+            "hf_to_inband_db": 20.60879152177025,
+            "max_inband_psd_db_per_hz": -66.34649915319943
+          }
+        },
+        "pink": {
+          "left": {
+            "inband_noise_power": 0.0016043357048272549,
+            "hf_noise_power": 0.26963450915894105,
+            "hf_to_inband_db": 22.254802256549002,
+            "max_inband_psd_db_per_hz": -56.33983831944456
+          },
+          "right": {
+            "inband_noise_power": 0.0018302061733714485,
+            "hf_noise_power": 0.2701111901588062,
+            "hf_to_inband_db": 21.690425605868167,
+            "max_inband_psd_db_per_hz": -55.72394936794147
+          }
+        },
+        "brown": {
+          "left": {
+            "inband_noise_power": 0.0007002237101728128,
+            "hf_noise_power": 0.24302816623219303,
+            "hf_to_inband_db": 25.40419797677121,
+            "max_inband_psd_db_per_hz": -54.23900959260314
+          },
+          "right": {
+            "inband_noise_power": 0.0006197306586861434,
+            "hf_noise_power": 0.2773313987901009,
+            "hf_to_inband_db": 26.50796060475233,
+            "max_inband_psd_db_per_hz": -54.51446092306497
+          }
+        }
+      }
+    }
+  ],
+  "note": "Offline CAF float64 convolution plus Dsd256DoPStreamEncoder. Timing excludes CAF convolution, ASRC drift, EQ, ALSA and hardware."
+}

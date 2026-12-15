@@ -1,0 +1,7 @@
+{
+  "profile_count": 16,
+  "failure_count": 0,
+  "failures": [],
+  "passed": true,
+  "scope": "finite coefficients, interpolation gain, polyphase continuity only; not source curve fit or DAC hardware validation"
+}

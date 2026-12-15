@@ -1,0 +1,333 @@
+{
+  "generated_utc": "2026-11-10T13:01:27Z",
+  "gain_measure_db": -12.0,
+  "filters": {
+    "x16_lin_2048.caf": {
+      "sha256": "ab431dacd0242ff32d1075ac6cb8d378637f610aba94dd35baaaec5974972a1d",
+      "size": 16412,
+      "oversampling": 16,
+      "taps_per_phase": 128,
+      "total_taps": 2048,
+      "phase": "lineare",
+      "fs_in": 44100,
+      "fs_out": 705600,
+      "delay_ms": 1.451,
+      "delay_src": "calcolato dai coefficienti (baricentro dell'energia)",
+      "design": {
+        "stopband_peak_db": -142.2,
+        "stopband_from_hz": 24100.0,
+        "ripple_db_0_20k": 0.0,
+        "gain_at_20k_db": -0.0,
+        "src": "calcolato dai coefficienti (FFT 2^20)"
+      },
+      "step": {
+        "overshoot_pct": 14.1,
+        "pre_ringing_db": -41.9,
+        "post_ringing_db": -41.9,
+        "src": "modello esatto del filtro (coincide col motore a 0.5 LSB32), gradino a 44.1 kHz"
+      },
+      "peak": {
+        "l1_bound_db": 9.75,
+        "eq_off": {
+          "square_worst_db": 4.17,
+          "noise_drive2_db": 3.4,
+          "noise_drive4_db": 4.8,
+          "loud_masters_db": 4.8,
+          "extreme_db": 6.51,
+          "recommended_effective_gain_db": -5.5
+        },
+        "eq_amir": {
+          "square_worst_db": 5.1,
+          "noise_drive2_db": 3.85,
+          "noise_drive4_db": 5.7,
+          "loud_masters_db": 5.7,
+          "extreme_db": 6.76,
+          "recommended_effective_gain_db": -6.5
+        },
+        "src": "MISURATO con il motore su segnali di test sintetici"
+      },
+      "display_name": "LinearPoint-16x · 2048"
+    },
+    "x16_min_2048.caf": {
+      "sha256": "293b2407eccda908b65880965769f1db95248f1877f3e627d594fc3df3a6fc08",
+      "size": 16412,
+      "oversampling": 16,
+      "taps_per_phase": 128,
+      "total_taps": 2048,
+      "phase": "minima",
+      "fs_in": 44100,
+      "fs_out": 705600,
+      "delay_ms": 0.16,
+      "delay_src": "calcolato dai coefficienti (baricentro dell'energia)",
+      "design": {
+        "stopband_peak_db": -142.2,
+        "stopband_from_hz": 24100.0,
+        "ripple_db_0_20k": 0.0,
+        "gain_at_20k_db": -0.0,
+        "src": "calcolato dai coefficienti (FFT 2^20)"
+      },
+      "step": {
+        "overshoot_pct": 27.2,
+        "pre_ringing_db": -600.0,
+        "post_ringing_db": -24.8,
+        "src": "modello esatto del filtro (coincide col motore a 0.5 LSB32), gradino a 44.1 kHz"
+      },
+      "peak": {
+        "l1_bound_db": 12.54,
+        "eq_off": {
+          "square_worst_db": 5.66,
+          "noise_drive2_db": 4.34,
+          "noise_drive4_db": 6.33,
+          "loud_masters_db": 6.33,
+          "extreme_db": 8.09,
+          "recommended_effective_gain_db": -7.0
+        },
+        "eq_amir": {
+          "square_worst_db": 6.33,
+          "noise_drive2_db": 4.96,
+          "noise_drive4_db": 6.7,
+          "loud_masters_db": 6.7,
+          "extreme_db": 8.6,
+          "recommended_effective_gain_db": -7.5
+        },
+        "src": "MISURATO con il motore su segnali di test sintetici"
+      },
+      "display_name": "TrueTransient-16x · 2048"
+    },
+    "x8_lin_1024.caf": {
+      "sha256": "8808089e41a9730fb3eb1e8314151316a5a7bb54275c109d2ed72b090672bcba",
+      "size": 8220,
+      "oversampling": 8,
+      "taps_per_phase": 128,
+      "total_taps": 1024,
+      "phase": "lineare",
+      "fs_in": 44100,
+      "fs_out": 352800,
+      "delay_ms": 1.45,
+      "delay_src": "calcolato dai coefficienti (baricentro dell'energia)",
+      "design": {
+        "stopband_peak_db": -142.2,
+        "stopband_from_hz": 24100.0,
+        "ripple_db_0_20k": 0.0,
+        "gain_at_20k_db": -0.0,
+        "src": "calcolato dai coefficienti (FFT 2^20)"
+      },
+      "step": {
+        "overshoot_pct": 14.1,
+        "pre_ringing_db": -41.9,
+        "post_ringing_db": -41.9,
+        "src": "modello esatto del filtro (coincide col motore a 0.5 LSB32), gradino a 44.1 kHz"
+      },
+      "peak": {
+        "l1_bound_db": 9.67,
+        "eq_off": {
+          "square_worst_db": 3.97,
+          "noise_drive2_db": 3.37,
+          "noise_drive4_db": 4.75,
+          "loud_masters_db": 4.75,
+          "extreme_db": 6.45,
+          "recommended_effective_gain_db": -5.5
+        },
+        "eq_amir": {
+          "square_worst_db": 5.1,
+          "noise_drive2_db": 3.86,
+          "noise_drive4_db": 5.71,
+          "loud_masters_db": 5.71,
+          "extreme_db": 6.73,
+          "recommended_effective_gain_db": -6.5
+        },
+        "src": "MISURATO con il motore su segnali di test sintetici"
+      },
+      "display_name": "LinearPoint-8x · 1024"
+    },
+    "x8_lin_4096.caf": {
+      "sha256": "4e1b05a8bedf95451d664fa3f3322d79b5b0cade1966731404fba927b7aaeb1e",
+      "size": 32796,
+      "oversampling": 8,
+      "taps_per_phase": 512,
+      "total_taps": 4096,
+      "phase": "lineare",
+      "fs_in": 44100,
+      "fs_out": 352800,
+      "delay_ms": 5.804,
+      "delay_src": "calcolato dai coefficienti (baricentro dell'energia)",
+      "design": {
+        "stopband_peak_db": -154.1,
+        "stopband_from_hz": 24100.0,
+        "ripple_db_0_20k": 0.0,
+        "gain_at_20k_db": 0.0,
+        "src": "calcolato dai coefficienti (FFT 2^20)"
+      },
+      "step": {
+        "overshoot_pct": 14.1,
+        "pre_ringing_db": -39.2,
+        "post_ringing_db": -39.2,
+        "src": "modello esatto del filtro (coincide col motore a 0.5 LSB32), gradino a 44.1 kHz"
+      },
+      "peak": {
+        "l1_bound_db": 11.85,
+        "eq_off": {
+          "square_worst_db": 3.97,
+          "noise_drive2_db": 3.36,
+          "noise_drive4_db": 4.82,
+          "loud_masters_db": 4.82,
+          "extreme_db": 6.45,
+          "recommended_effective_gain_db": -5.5
+        },
+        "eq_amir": {
+          "square_worst_db": 5.1,
+          "noise_drive2_db": 3.9,
+          "noise_drive4_db": 5.69,
+          "loud_masters_db": 5.69,
+          "extreme_db": 6.83,
+          "recommended_effective_gain_db": -6.5
+        },
+        "src": "MISURATO con il motore su segnali di test sintetici"
+      },
+      "display_name": "LinearPoint-8x · 4096"
+    },
+    "x8_min_1024.caf": {
+      "sha256": "f2debfc228ad34816490fe15333526bd4d6eb3ea46d01c6b6b77c0eabc6c3909",
+      "size": 8220,
+      "oversampling": 8,
+      "taps_per_phase": 128,
+      "total_taps": 1024,
+      "phase": "minima",
+      "fs_in": 44100,
+      "fs_out": 352800,
+      "delay_ms": 0.159,
+      "delay_src": "calcolato dai coefficienti (baricentro dell'energia)",
+      "design": {
+        "stopband_peak_db": -142.2,
+        "stopband_from_hz": 24100.0,
+        "ripple_db_0_20k": 0.0,
+        "gain_at_20k_db": -0.0,
+        "src": "calcolato dai coefficienti (FFT 2^20)"
+      },
+      "step": {
+        "overshoot_pct": 27.2,
+        "pre_ringing_db": -600.0,
+        "post_ringing_db": -24.8,
+        "src": "modello esatto del filtro (coincide col motore a 0.5 LSB32), gradino a 44.1 kHz"
+      },
+      "peak": {
+        "l1_bound_db": 12.55,
+        "eq_off": {
+          "square_worst_db": 5.65,
+          "noise_drive2_db": 4.34,
+          "noise_drive4_db": 6.34,
+          "loud_masters_db": 6.34,
+          "extreme_db": 8.08,
+          "recommended_effective_gain_db": -7.0
+        },
+        "eq_amir": {
+          "square_worst_db": 6.32,
+          "noise_drive2_db": 4.96,
+          "noise_drive4_db": 6.69,
+          "loud_masters_db": 6.69,
+          "extreme_db": 8.6,
+          "recommended_effective_gain_db": -7.5
+        },
+        "src": "MISURATO con il motore su segnali di test sintetici"
+      },
+      "display_name": "AuraCausal-8x · 1024"
+    },
+    "x2_lin_1024.caf": {
+      "sha256": "8fec653486bafa7b18d3affd1bf48e65a6493491825d738970a270da87b953ba",
+      "size": 8220,
+      "oversampling": 2,
+      "taps_per_phase": 512,
+      "total_taps": 1024,
+      "phase": "lineare",
+      "fs_in": 44100,
+      "fs_out": 88200,
+      "delay_ms": 5.799,
+      "delay_src": "calcolato dai coefficienti (baricentro dell energia), generato offline localmente con tools/design_filter.py il 2026-12-13, verifica OK",
+      "status": "design_only",
+      "placeholder": false,
+      "design": {
+        "stopband_peak_db": -154.5,
+        "stopband_from_hz": 24100.0,
+        "ripple_db_0_20k": 0.0,
+        "gain_at_20k_db": 0.0,
+        "src": "calcolato dai coefficienti (FFT 2^20), tools/measure_x2_and_mod_equiv.py"
+      },
+      "step": {
+        "overshoot_pct": 12.0,
+        "pre_ringing_db": -13.2,
+        "post_ringing_db": -13.2,
+        "src": "modello esatto del filtro (gradino a 44.1 kHz), misurato offline"
+      },
+      "peak": {
+        "l1_bound_db": 9.87,
+        "eq_off": {
+          "square_worst_db": 3.11,
+          "noise_drive2_db": 2.66,
+          "noise_drive4_db": 3.8,
+          "loud_masters_db": 3.8,
+          "extreme_db": 5.17,
+          "recommended_effective_gain_db": -4.5
+        },
+        "eq_amir": {
+          "square_worst_db": 3.88,
+          "noise_drive2_db": 3.05,
+          "noise_drive4_db": 4.78,
+          "loud_masters_db": 4.78,
+          "extreme_db": 6.08,
+          "recommended_effective_gain_db": -5.5
+        },
+        "src": "limite assoluto L1 dai coefficienti; picchi misurati offline con il modello float64 esatto polifase (validato golden <=0.5 LSB32 vs motore reale), stessa metodologia di build_catalog.py, tools/measure_x2_peaks_offline.py 2026-12-13; conferma su binario motore VM42 ancora pendente"
+      },
+      "display_name": "LinearPoint-2x - 1024"
+    },
+    "x2_min_1024.caf": {
+      "sha256": "e49adb11a4184a12ded90f11563e608ac1ba1aa750b2cf73f257d64c8277e528",
+      "size": 8220,
+      "oversampling": 2,
+      "taps_per_phase": 512,
+      "total_taps": 1024,
+      "phase": "minima",
+      "fs_in": 44100,
+      "fs_out": 88200,
+      "delay_ms": 0.199,
+      "delay_src": "calcolato dai coefficienti (baricentro dell energia), generato offline localmente con tools/design_filter.py il 2026-12-13, verifica OK",
+      "status": "design_only",
+      "placeholder": false,
+      "design": {
+        "stopband_peak_db": -154.5,
+        "stopband_from_hz": 24100.0,
+        "ripple_db_0_20k": 0.0,
+        "gain_at_20k_db": -0.0,
+        "src": "calcolato dai coefficienti (FFT 2^20), tools/measure_x2_and_mod_equiv.py"
+      },
+      "step": {
+        "overshoot_pct": 26.9,
+        "pre_ringing_db": -600.0,
+        "post_ringing_db": -11.4,
+        "src": "modello esatto del filtro (gradino a 44.1 kHz), misurato offline"
+      },
+      "peak": {
+        "l1_bound_db": 15.09,
+        "eq_off": {
+          "square_worst_db": 5.47,
+          "noise_drive2_db": 4.39,
+          "noise_drive4_db": 6.27,
+          "loud_masters_db": 6.27,
+          "extreme_db": 8.61,
+          "recommended_effective_gain_db": -7.0
+        },
+        "eq_amir": {
+          "square_worst_db": 6.35,
+          "noise_drive2_db": 4.34,
+          "noise_drive4_db": 6.39,
+          "loud_masters_db": 6.39,
+          "extreme_db": 8.2,
+          "recommended_effective_gain_db": -7.0
+        },
+        "src": "limite assoluto L1 dai coefficienti; picchi misurati offline con il modello float64 esatto polifase (validato golden <=0.5 LSB32 vs motore reale), stessa metodologia di build_catalog.py, tools/measure_x2_peaks_offline.py 2026-12-13; conferma su binario motore VM42 ancora pendente"
+      },
+      "display_name": "TrueTransient-2x - 1024"
+    }
+  },
+  "method": "- limite assoluto: norma L1 delle fasi (nessun segnale entro +-FS puo' superarlo; irrealistico per audio)\n  - picco 'master loud': massimo, misurato con il MOTORE REALE, fra onde quadre a fondo scala di molti periodi e rumore clippato (drive 2 e 4)\n  - picco 'estremo': rumore clippato duro (drive 16), indicato a parte\n  - consigliato = -(picco master loud + 0.5 dB di margine), arrotondato per eccesso a 0.5 dB, separatamente per EQ spento e acceso.\nSegnali di TEST, non musica: la verifica con musica vera si fa in ascolto con i picchi massimi (peak-hold) e il contatore di clip della UI."
+}

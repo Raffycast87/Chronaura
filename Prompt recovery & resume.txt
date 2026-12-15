@@ -1,0 +1,116 @@
+# CHRONAURA — RECOVER & RESUME EXECUTION
+## Persistent Checkpoint Recovery Protocol
+
+La sessione precedente di sviluppo ChronAura è stata interrotta. Recupera lo stato persistente e riprendi esattamente dal punto registrato nei Phase Tracker.
+
+Non ricominciare da zero.
+
+### 1. DOCUMENTI DA LEGGERE
+
+Leggi in quest'ordine:
+
+1. `CHRON AURA_RECOVERY_AND_RESUME_GUIDE.md`
+2. `CHRON AURA_MASTER_EXECUTION_LEDGER.md`
+3. `docs/execution/PHASE_INDEX.md`
+4. `docs/execution/01_GUI_STUDIO.md`
+5. `docs/execution/02_ENGINE_AUDIO_CHAIN.md`
+6. `docs/execution/03_CPU_RESOURCE_MANAGER.md`
+7. `docs/execution/04_INTEGRATION_SANDBOX.md`
+8. `docs/execution/05_RELEASE_QUALIFICATION.md`
+9. I quattro file `.clinerules/`.
+
+Leggi anche gli eventuali checkpoint storici pertinenti.
+
+Se un documento non esiste, segnalalo senza inventarne il contenuto.
+
+### 2. RECUPERA L'ULTIMO CHECKPOINT
+
+Per ciascun filone individua:
+
+- Ultimo step completato.
+- Step attualmente in corso.
+- Prossimo step.
+- Ultimo checkpoint valido.
+- Data e ora del checkpoint.
+- File modificati.
+- Test eseguiti.
+- Evidenze disponibili.
+- Attività incomplete.
+- Blocchi e dipendenze.
+
+I filoni GUI & Studio ed Engine & Audio Chain devono essere recuperati indipendentemente.
+
+Se esistono più checkpoint, utilizza quello più recente che risulta integro e coerente con il repository.
+
+### 3. VERIFICA REALE
+
+Prima di continuare:
+
+- Verifica la root del repository.
+- Controlla Git e le modifiche locali.
+- Confronta Tracker, Ledger e codice.
+- Verifica che gli step dichiarati completati siano effettivamente presenti.
+- Controlla se le modifiche successive hanno invalidato test o verifiche precedenti.
+- Individua eventuali operazioni interrotte a metà.
+
+Non cancellare, sovrascrivere o ripristinare modifiche non riconosciute.
+
+Se checkpoint e repository non coincidono, prevale lo stato effettivo del repository, ma conserva lo storico e registra la discrepanza.
+
+### 4. REGOLE ANTI-REGRESSIONE
+
+- Non ripetere attività già VERIFIED senza motivazione.
+- Non azzerare lo storico.
+- Non cambiare gli ID degli step.
+- Non ricominciare dall'inizio.
+- Non promuovere attività a VERIFIED senza prove.
+- Non considerare un'attività completata soltanto perché descritta in un documento.
+- Non eseguire nuovamente test già validi se il codice interessato non è cambiato.
+
+### 5. RIPRESA
+
+Riprendi dal primo step realmente incompleto.
+
+Mantieni attivi entrambi i filoni:
+
+A. GUI & Studio.
+B. Engine & Audio Chain.
+
+Rispetta i ruoli dei quattro agenti e le responsabilità dell'Orchestratore come Project Controller.
+
+Non limitarti a un rapporto di recupero: continua lo sviluppo dopo aver verificato il checkpoint.
+
+### 6. CHECKPOINT DURANTE LA RIPRESA
+
+Durante il lavoro:
+
+- Aggiorna i Phase Tracker dopo ogni step.
+- Registra file, risultati, test ed evidenze.
+- Aggiorna `CURRENT EXECUTION POSITION`.
+- Aggiorna il Master Ledger quando necessario.
+- Conserva lo storico dei checkpoint.
+- Mantieni indipendenti le posizioni dei due filoni.
+
+Prima di una nuova interruzione, esegui nuovamente la procedura completa di chiusura sessione prevista dal prompt iniziale.
+
+### 7. VINCOLI
+
+- Nessun intervento su VM42 o hardware reale.
+- Nessuna modifica sonora non verificata.
+- Nessun refactoring distruttivo.
+- Nessuna eliminazione di funzionalità senza autorizzazione.
+- Rispetta gli ambienti WinPython e WSL2 già definiti.
+
+### 8. REPORT
+
+Comunica sinteticamente:
+
+1. Checkpoint recuperato.
+2. Ultimo step verificato.
+3. Step da cui riprendi.
+4. Eventuali discrepanze tra documentazione e repository.
+5. Attività completate nella sessione attuale.
+
+Non produrre un nuovo audit generale.
+
+**ISTRUZIONE FINALE: LEGGI IL CHECKPOINT, VERIFICA IL REPOSITORY E CONTINUA DAL PUNTO ESATTO. NON RIPARTIRE DA ZERO.**

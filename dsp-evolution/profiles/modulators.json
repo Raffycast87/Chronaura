@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "catalog_version": "2.3.0-rc3",
+  "profiles": [
+    {
+      "id": "ca.ref.05",
+      "label": "NoiseLoop-5",
+      "description": "Noise shaper Sigma-Delta 1-bit a retroazione, quinto ordine. Derivazione CLANS; nome storico mantenuto come alias.",
+      "family": "reference",
+      "order": 5,
+      "implementation": "paired SSE2 stereo",
+      "validation": "reference scalar comparison bit-identical over 500,000 stereo clocks; x8/x16 DoP tests pass",
+      "virtual_validation": "pass",
+      "validation_scope": "Linux container; Haswell-target ISA flags; fake ALSA; host timing is not a Celeron performance guarantee",
+      "legacy_names": [
+        "CLANS-5",
+        "Reference 05",
+        "reference-05"
+      ]
+    },
+    {
+      "id": "ca.temporal.07",
+      "label": "AccuMath",
+      "description": "Profilo adattivo di ordine 7. Non presentato come Chord WTA: la fusione PureLinear/AccuMath richiede ancora un algoritmo distinto e verificato.",
+      "family": "adaptive-temporal",
+      "order": 7,
+      "implementation": "paired SSE2 stereo order 7",
+      "validation": "reference scalar comparison bit-identical over 240,000 emitted stereo pairs; long-run profile tests pass",
+      "virtual_validation": "pass",
+      "validation_scope": "Linux container; Haswell-target ISA flags; fake ALSA; host timing is not a Celeron performance guarantee",
+      "legacy_names": [
+        "AccuMath",
+        "Temporal 07",
+        "AccuMath-7"
+      ]
+    },
+    {
+      "id": "ca.dynamic.05",
+      "label": "Kinetic Chaos",
+      "description": "Modulatore adattivo dinamico di ordine 5 con previsione di picco.",
+      "family": "adaptive-dynamic",
+      "order": 5,
+      "implementation": "paired SSE2 stereo order 5",
+      "validation": "reference scalar comparison bit-identical over 240,000 emitted stereo pairs; long-run profile tests pass",
+      "virtual_validation": "pass",
+      "validation_scope": "Linux container; Haswell-target ISA flags; fake ALSA; host timing is not a Celeron performance guarantee",
+      "legacy_names": [
+        "Kinetic-Chaos-5",
+        "Dynamic 05"
+      ]
+    },
+    {
+      "id": "ca.multistage.32",
+      "label": "Cascade Matrix",
+      "description": "Architettura multistadio MASH 3+2 con percorso stereo SSE2.",
+      "family": "multistage",
+      "order": 3,
+      "implementation": "paired SSE2 stereo MASH/reconstruction/1-bit stages",
+      "validation": "reference scalar comparison bit-identical over 500,000 stereo clocks; x8/x16 DoP tests pass",
+      "virtual_validation": "pass",
+      "validation_scope": "Linux container; Haswell-target ISA flags; fake ALSA; host timing is not a Celeron performance guarantee",
+      "legacy_names": [
+        "CascadeMatrix MASH 3+2",
+        "Multistage 32",
+        "MASH32"
+      ]
+    },
+    {
+      "id": "ca.feedback.05",
+      "label": "Velvet Analog",
+      "description": "Modulatore a retroazione d’errore con stato indipendente per canale.",
+      "family": "error-feedback",
+      "order": 5,
+      "implementation": "paired SSE2 stereo",
+      "validation": "reference scalar comparison bit-identical over 500,000 stereo clocks; x8/x16 DoP tests pass",
+      "virtual_validation": "pass",
+      "validation_scope": "Linux container; Haswell-target ISA flags; fake ALSA; host timing is not a Celeron performance guarantee",
+      "legacy_names": [
+        "VelvetAnalog-5",
+        "Feedback 05"
+      ]
+    }
+  ],
+  "migration": {
+    "aliases_supported": true,
+    "retired_profile": "retired.legacy-adaptive-order5",
+    "policy": "internal namespaced IDs are stable dispatch keys; Studio, runtime status and engine logs display the five canonical ChronAura names; human-readable Studio labels are accepted at the API boundary; retired historical synonyms remain migration aliases pending a separately tested deprecation"
+  },
+  "naming_policy": "Studio, engine status and engine logs display the five canonical ChronAura labels: NoiseLoop-5, AccuMath, Kinetic Chaos, Cascade Matrix, Velvet Analog. Studio labels are accepted at the API boundary; retired historical synonyms remain migration aliases pending a separately tested deprecation. Internal IDs and coefficient/state implementations are unchanged."
+}

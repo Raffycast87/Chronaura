@@ -1,0 +1,32 @@
+{
+  "schema": "chronaura-dot8-sse2-microbenchmark/1",
+  "host": {
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "architecture": "x86_64",
+    "build_isa": "x86-64 + SSE2; AVX/AVX2/FMA disabled"
+  },
+  "method": "300000 dot products per repeat, 7 repeats, median elapsed time; 256 distinct input/coefficient windows; scalar vectorization disabled in reference; exact result equality checked for all 256 windows",
+  "results": [
+    {
+      "taps": 128,
+      "iterations": 300000,
+      "scalar_median_ms": 12.622747,
+      "sse2_median_ms": 7.375117,
+      "speedup": 1.711532,
+      "bit_exact": true
+    },
+    {
+      "taps": 512,
+      "iterations": 300000,
+      "scalar_median_ms": 45.608227,
+      "sse2_median_ms": 26.717727,
+      "speedup": 1.70704,
+      "bit_exact": true
+    }
+  ],
+  "limitations": [
+    "isolated kernel microbenchmark, not full Engine throughput",
+    "host is AMD EPYC, not ASUS VM42 Celeron 2957U",
+    "does not qualify CPU deadline, thermals, ALSA or XRUN behavior"
+  ]
+}

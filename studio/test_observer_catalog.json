@@ -1,0 +1,255 @@
+{
+  "schema": "chronaura-test-catalog/1",
+  "evidence_date": "2026-11-12",
+  "evidence_source": "MD superati/TEST_STATUS_REV_T.md",
+  "evidence_host": "Linux x86_64",
+  "tests": [
+    {
+      "id": "unified-release-checks",
+      "name": "Unified offline release checks",
+      "area": "Test suite integrata",
+      "stage": "software",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN come suite unificata tracciata",
+      "scope": "Comprende controlli software, fake backend e snapshot storici; non qualifica hardware e non deve promuovere i report storici."
+    },
+    {
+      "id": "test-observer-unit",
+      "name": "Test Observer · regressioni unit",
+      "area": "Studio / osservabilità test",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "4/4",
+      "evidence_date": "2026-11-13",
+      "evidence_host": "Windows · WinPython 3.12.4",
+      "scope": "Stato RUNNING/PASS, conteggi, separazione output grezzo, catalogo sconosciuto, report invalido e run stale."
+    },
+    {
+      "id": "cpu-scheduler-policy",
+      "name": "Adaptive Core Scheduler · policy e parser",
+      "area": "Engine / scheduling CPU",
+      "stage": "software-native",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN · CMake/toolchain non disponibile",
+      "evidence_date": "2026-11-13",
+      "evidence_host": "Windows · workspace RC3",
+      "scope": "Test C++ registrato per profili 1/2/3+ core, topologia incompleta, override manuali e parsing CPU list; non compilato in questa sessione e non è qualifica hardware."
+    },
+    {
+      "id": "sandbox-real-parity",
+      "name": "Parità Sandbox / percorso reale",
+      "area": "Studio / backend / Engine",
+      "stage": "software-native",
+      "reported_status": "PARTIAL",
+      "reported_result": "PARZIALE",
+      "scope": "Matrice documentata; alcune modalità Sandbox non hanno ancora una controparte runtime."
+    },
+    {
+      "id": "rev-t-launcher-contracts",
+      "name": "Launcher Revision T · test di contratto",
+      "area": "Workstation / launcher",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "3/3",
+      "scope": "Contratto statico launcher, percorso WinPython e impostazioni VS Code; non è un'esecuzione Windows nativa."
+    },
+    {
+      "id": "root-tests",
+      "name": "Suite root",
+      "area": "Sicurezza / packaging / release",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "26/26",
+      "scope": "Test software riportati nel report Revision T."
+    },
+    {
+      "id": "studio-tests",
+      "name": "Suite Studio",
+      "area": "Studio / backend API",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "26/26",
+      "scope": "Inventory, policy componenti, CPU budget, Ed25519 e contratti sorgente WASAPI."
+    },
+    {
+      "id": "vdl-tests",
+      "name": "Virtual DAC Lab",
+      "area": "Lab offline",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "19/19",
+      "scope": "Worker offline, manifest, API e pipeline candidati; non qualifica l'Engine o l'hardware."
+    },
+    {
+      "id": "platform-tests",
+      "name": "Suite platform",
+      "area": "Compatibilità piattaforme",
+      "stage": "software-mocked",
+      "reported_status": "PASS",
+      "reported_result": "8/8",
+      "scope": "Branch Windows mock/capability e inventory Linux; non equivale a test Windows nativo."
+    },
+    {
+      "id": "studio-api-smoke",
+      "name": "Studio API smoke",
+      "area": "Studio / API",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "PASS",
+      "scope": "Server locale, health, capabilities, profili, staged config e asset."
+    },
+    {
+      "id": "python-compileall",
+      "name": "Python compileall",
+      "area": "Validazione sorgenti",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "PASS",
+      "scope": "studio/ e tests/."
+    },
+    {
+      "id": "javascript-syntax",
+      "name": "JavaScript syntax",
+      "area": "Validazione frontend",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "PASS",
+      "scope": "node --check su studio/assets/js/studio.js."
+    },
+    {
+      "id": "json-metadata",
+      "name": "Metadati JSON e VS Code",
+      "area": "Workspace / configurazione",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "PASS",
+      "scope": "PACKAGE_VERSION.json e configurazione .vscode."
+    },
+    {
+      "id": "zip-sha",
+      "name": "Integrità ZIP e SHA-256",
+      "area": "Packaging",
+      "stage": "software",
+      "reported_status": "PASS",
+      "reported_result": "PASS",
+      "scope": "Integrità archivio e manifest interno; non prova installazione sul target."
+    },
+    {
+      "id": "windows-powershell",
+      "name": "Launcher PowerShell nativo",
+      "area": "Workstation Windows",
+      "stage": "native",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN",
+      "scope": "PowerShell 5.1/7 sulla workstation Windows."
+    },
+    {
+      "id": "winpython-portable",
+      "name": "WinPython portable effettivo",
+      "area": "Workstation Windows",
+      "stage": "native",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN",
+      "scope": "Avvio con WinPython 3.12.4 sulla workstation dell'utente."
+    },
+    {
+      "id": "alsa-native-build",
+      "name": "Build e probe ALSA nativi",
+      "area": "Backend audio Linux",
+      "stage": "native",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN",
+      "scope": "Build con header/librerie di sistema e test su endpoint reale."
+    },
+    {
+      "id": "wasapi-msvc-build",
+      "name": "Build WASAPI / MSVC",
+      "area": "Backend audio Windows",
+      "stage": "native",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN",
+      "scope": "Build Visual Studio/SDK e probe su endpoint Windows reale."
+    },
+    {
+      "id": "realtime-audit",
+      "name": "Audit realtime Engine e backend",
+      "area": "Core / Engine",
+      "stage": "software-native",
+      "reported_status": "PARTIAL",
+      "reported_result": "PARZIALE",
+      "scope": "Audit thread, callback, allocazioni, I/O, logging, lock, hot-swap e recovery."
+    },
+    {
+      "id": "dsp-numerical-gates",
+      "name": "Gate numerici CAF/EQ e modulatori",
+      "area": "Core DSP",
+      "stage": "software-native",
+      "reported_status": "PARTIAL",
+      "reported_result": "PARZIALE",
+      "scope": "Stabilità, overload/recovery, limit cycle e confronti scalar/SSE2."
+    },
+    {
+      "id": "clock-endpoint-recovery",
+      "name": "Clock, drift e recovery endpoint",
+      "area": "Backend / clock",
+      "stage": "hardware",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN su hardware",
+      "scope": "Misure di drift, invalidazione endpoint, recupero, XRUN e transienti."
+    },
+    {
+      "id": "vm42-audio-qualification",
+      "name": "Qualifica VM42 e catena audio",
+      "area": "Engine / hardware",
+      "stage": "hardware",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN",
+      "scope": "VM42, X-Fi HD, E30, timing, clock, XRUN, recovery e durata."
+    },
+    {
+      "id": "target-install-rollback",
+      "name": "Installazione target e rollback",
+      "area": "Packaging / rilascio",
+      "stage": "hardware",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN",
+      "scope": "Installazione isolata, permessi, systemd/autostart, rollback e non interferenza con installazioni preesistenti."
+    },
+    {
+      "id": "studio-lan-security",
+      "name": "Qualifica sicurezza Studio LAN",
+      "area": "Sicurezza / deployment",
+      "stage": "deployment",
+      "reported_status": "NOT_RUN",
+      "reported_result": "NOT RUN",
+      "scope": "TLS/CA, autenticazione, Origin/CSRF, permessi e firewall."
+    },
+    {
+      "id": "pcm-direct-runtime",
+      "name": "PCM Direct Auto runtime",
+      "area": "Engine / backend audio",
+      "stage": "implementation",
+      "reported_status": "NOT_IMPLEMENTED",
+      "reported_result": "DA IMPLEMENTARE",
+      "scope": "La modalità è disponibile solo nella Sandbox; il runtime rifiuta pcm_direct."
+    },
+    {
+      "id": "pcm-direct-clock",
+      "name": "Clock compensation PCM Direct",
+      "area": "Clock / ASRC",
+      "stage": "implementation",
+      "reported_status": "NOT_IMPLEMENTED",
+      "reported_result": "DA IMPLEMENTARE",
+      "scope": "Compensazione clock specifica per PCM Direct non implementata."
+    },
+    {
+      "id": "runtime-profile-fingerprint",
+      "name": "Fingerprint host runtime canonicale",
+      "area": "Trust / componenti",
+      "stage": "implementation",
+      "reported_status": "PARTIAL",
+      "reported_result": "PARZIALE",
+      "scope": "Il verifier è presente; il fingerprint host C++ e la qualifica deployment restano incompleti."
+    }
+  ]
+}

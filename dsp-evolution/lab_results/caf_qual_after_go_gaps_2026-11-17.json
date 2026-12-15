@@ -1,0 +1,155 @@
+{
+  "schema": "chronaura-caf-spectral-qualification/1",
+  "method": "phase-major coefficient ordering reconstructed to runtime t-major output impulse",
+  "nfft": 1048576,
+  "filters": [
+    {
+      "file": "x8_lin_1024.caf",
+      "L": 8,
+      "T": 128,
+      "fs_in": 44100,
+      "fs_out": 352800,
+      "phase": "linear",
+      "passband_hz": [
+        0,
+        20000
+      ],
+      "stopband_from_hz": 24100,
+      "passband_ripple_db": 1.4053059948135788e-06,
+      "stopband_peak_db": -142.19418002947563,
+      "phase_sum_min": 0.9999999942930773,
+      "phase_sum_max": 1.0000000079457998,
+      "max_phase_l1": 3.044929491691563,
+      "global_l1": 18.78909095344143,
+      "energy_centroid_delay_output_samples": 511.5,
+      "energy_centroid_delay_ms": 1.4498299319727892,
+      "checks": {
+        "finite_coefficients": true,
+        "phase_dc_sums_within_0_01": true,
+        "passband_ripple_le_0_001_db": true,
+        "stopband_peak_le_minus_140_db": true
+      },
+      "pass": true
+    },
+    {
+      "file": "x8_min_1024.caf",
+      "L": 8,
+      "T": 128,
+      "fs_in": 44100,
+      "fs_out": 352800,
+      "phase": "minimum",
+      "passband_hz": [
+        0,
+        20000
+      ],
+      "stopband_from_hz": 24100,
+      "passband_ripple_db": 1.4081484439524724e-06,
+      "stopband_peak_db": -142.19419904187777,
+      "phase_sum_min": 0.9999999945452,
+      "phase_sum_max": 1.0000000084315823,
+      "max_phase_l1": 4.239106496841391,
+      "global_l1": 32.173763815922406,
+      "energy_centroid_delay_output_samples": 55.93586126819629,
+      "energy_centroid_delay_ms": 0.15854835960373098,
+      "checks": {
+        "finite_coefficients": true,
+        "phase_dc_sums_within_0_01": true,
+        "passband_ripple_le_0_001_db": true,
+        "stopband_peak_le_minus_140_db": true
+      },
+      "pass": true
+    },
+    {
+      "file": "x8_lin_4096.caf",
+      "L": 8,
+      "T": 512,
+      "fs_in": 44100,
+      "fs_out": 352800,
+      "phase": "linear",
+      "passband_hz": [
+        0,
+        20000
+      ],
+      "stopband_from_hz": 24100,
+      "passband_ripple_db": 3.435151060281853e-07,
+      "stopband_peak_db": -154.06780025216983,
+      "phase_sum_min": 0.999999998003704,
+      "phase_sum_max": 1.000000002623763,
+      "max_phase_l1": 3.911011356930767,
+      "global_l1": 23.315336034970045,
+      "energy_centroid_delay_output_samples": 2047.4999999999995,
+      "energy_centroid_delay_ms": 5.803571428571427,
+      "checks": {
+        "finite_coefficients": true,
+        "phase_dc_sums_within_0_01": true,
+        "passband_ripple_le_0_001_db": true,
+        "stopband_peak_le_minus_140_db": true,
+        "long_filter_stopband_le_minus_150_db": true
+      },
+      "pass": true
+    },
+    {
+      "file": "x16_lin_2048.caf",
+      "L": 16,
+      "T": 128,
+      "fs_in": 44100,
+      "fs_out": 705600,
+      "phase": "linear",
+      "passband_hz": [
+        0,
+        20000
+      ],
+      "stopband_from_hz": 24100,
+      "passband_ripple_db": 1.405794350971001e-06,
+      "stopband_peak_db": -142.1821731722652,
+      "phase_sum_min": 0.999999993609316,
+      "phase_sum_max": 1.000000010498571,
+      "max_phase_l1": 3.0740275426093637,
+      "global_l1": 37.47283712610415,
+      "energy_centroid_delay_output_samples": 1023.4999999999999,
+      "energy_centroid_delay_ms": 1.4505385487528344,
+      "checks": {
+        "finite_coefficients": true,
+        "phase_dc_sums_within_0_01": true,
+        "passband_ripple_le_0_001_db": true,
+        "stopband_peak_le_minus_140_db": true
+      },
+      "pass": true
+    },
+    {
+      "file": "x16_min_2048.caf",
+      "L": 16,
+      "T": 128,
+      "fs_in": 44100,
+      "fs_out": 705600,
+      "phase": "minimum",
+      "passband_hz": [
+        0,
+        20000
+      ],
+      "stopband_from_hz": 24100,
+      "passband_ripple_db": 4.401199215374378e-06,
+      "stopband_peak_db": -142.18105585572738,
+      "phase_sum_min": 0.9999999934942483,
+      "phase_sum_max": 1.000000009163919,
+      "max_phase_l1": 4.237638993091588,
+      "global_l1": 64.31132038346159,
+      "energy_centroid_delay_output_samples": 112.95455098318067,
+      "energy_centroid_delay_ms": 0.16008298041833996,
+      "checks": {
+        "finite_coefficients": true,
+        "phase_dc_sums_within_0_01": true,
+        "passband_ripple_le_0_001_db": true,
+        "stopband_peak_le_minus_140_db": true
+      },
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "limitations": [
+    "offline coefficient analysis only",
+    "no real-time CPU/deadline qualification",
+    "no physical DAC/audio qualification",
+    "48 kHz CAF intentionally on standby"
+  ]
+}

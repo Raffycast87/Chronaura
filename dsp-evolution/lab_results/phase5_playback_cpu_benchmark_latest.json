@@ -1,0 +1,38 @@
+{
+  "schema": "chronaura-playback-eq-bypass-benchmark/1",
+  "sample_rate": 44100,
+  "audio_seconds_per_trial": 1,
+  "repeats": 16,
+  "warmups": 3,
+  "caf": "x8_lin_1024.caf",
+  "output_bit_identical": true,
+  "legacy_warm_eq": {
+    "p50_ms": 19.0953695,
+    "p95_ms": 21.46682875,
+    "p99_ms": 21.92738095,
+    "max_ms": 22.042519,
+    "throughput_x": 52.368716929
+  },
+  "static_eq_off_fastpath": {
+    "p50_ms": 19.3809205,
+    "p95_ms": 21.74486025,
+    "p99_ms": 21.84706245,
+    "max_ms": 21.872613,
+    "throughput_x": 51.5971364724
+  },
+  "p50_speedup_percent": -1.47336139168,
+  "scope": "host-specific one-second C++ DSP playback render, EQ OFF; no device I/O; not VM42 qualification",
+  "generated_at": "2026-11-17T11:24:38.237268+00:00",
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "processor": "",
+    "machine": "x86_64"
+  },
+  "filter_sha256": "8808089e41a9730fb3eb1e8314151316a5a7bb54275c109d2ed72b090672bcba",
+  "source_sha256": {
+    "dsp-evolution/src/dsp.hpp": "fe677f26f90a55a44c69cdfc6fb49091eaa571b4afaaf6b54208222b41405587",
+    "dsp-evolution/tools/playback_wav_renderer.cpp": "787a56a3d6c23861c40445c01b5918c1d7a6e1ab2592a2a2730f1c87c0cead55",
+    "dsp-evolution/experiments/bench_playback_eq_bypass.cpp": "54dd38d370a3356601d12fb2be03fe756a5b98a3a542dc04f149c49e422932a4"
+  },
+  "status": "PASS"
+}

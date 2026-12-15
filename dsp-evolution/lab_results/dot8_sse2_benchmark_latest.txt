@@ -1,0 +1,2 @@
+taps=128 iterations=300000 scalar_median_ms=12.622747 sse2_median_ms=7.375117 speedup=1.711532 bit_exact=true
+taps=512 iterations=300000 scalar_median_ms=45.608227 sse2_median_ms=26.717727 speedup=1.707040 bit_exact=true

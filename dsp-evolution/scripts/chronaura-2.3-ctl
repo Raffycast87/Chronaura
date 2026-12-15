@@ -1,0 +1,623 @@
+#!/usr/bin/env python3
+"""Narrow root-owned command broker for ChronAura Studio. No shell, no free-form args."""
+from __future__ import annotations
+import json, math, os, re, shutil, stat, subprocess, sys, tempfile
+from pathlib import Path
+
+UNIT='chronaura-2.3-engine.service'
+CONFIG=Path('/etc/chronaura-2.3/chronaura.conf')
+STAGED=Path('/var/lib/chronaura-studio/staged.json')
+FILTER_ROOT=Path('/opt/chronaura-2.3/dsp-evolution/filters')
+COMP_ROOT=Path('/var/lib/chronaura-studio/components')
+CPU_ASSIGNMENT_KEYS={'cpu_capture','cpu_dsp','cpu_control'}
+CPU_PRIORITY_KEYS={'rt_capture','rt_dsp'}
+CPU_CONFIG_KEYS=CPU_ASSIGNMENT_KEYS|CPU_PRIORITY_KEYS
+STAGED_CONFIG_KEYS={
+    'path_mode','capture_rate','capture_match','capture_dev','playback_match','playback_dev',
+    'direct_eq','direct_asrc','direct_clock_monitor','filter','output_mode','dsd_modulator',
+    'eq','gain_db','drift','bits','pcm_container_bits','dither','dither_mode',
+    'eq_auto_headroom','component_target_fingerprint','mc','mc_capture_device',
+    'mc_playback_device','mc_sample_rate','mc_period_frames','mc_buffer_frames',
+}|CPU_CONFIG_KEYS
+MC_CONFIG=Path('/etc/chronaura-2.3/chronaura-mc.conf')
+MC_UNIT='chronaura-2.3-mc-engine.service'
+STAGED_METADATA_KEYS={
+    'saved_at','state','applied_at','cpu_rollback','cpu_rollback_state',
+    'cpu_state','cpu_applied_at','cpu_rolled_back_at'
+}
+
+
+def run(*args):
+    return subprocess.run(['systemctl',*args],capture_output=True,text=True,timeout=8,check=False)
+
+
+def _check_no_symlink_chain(path: Path) -> None:
+    """Reject symlinks in every existing path component, including parents."""
+    absolute = Path(os.path.abspath(path))
+    chain = list(reversed(absolute.parents)) + [absolute]
+    for index, item in enumerate(chain):
+        try:
+            info = os.lstat(item)
+        except FileNotFoundError:
+            if index != len(chain) - 1:
+                raise RuntimeError(f"percorso padre assente: {item}")
+            raise
+        if stat.S_ISLNK(info.st_mode):
+            raise RuntimeError(f"symlink non ammesso nel percorso: {item}")
+        if index < len(chain) - 1 and not stat.S_ISDIR(info.st_mode):
+            raise RuntimeError(f"componente del percorso non directory: {item}")
+
+
+def _read_regular_bytes(path: Path, max_bytes: int) -> bytes:
+    _check_no_symlink_chain(path)
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0)
+    fd = os.open(path, flags)
+    try:
+        before = os.fstat(fd)
+        if not stat.S_ISREG(before.st_mode) or before.st_size < 0 or before.st_size > max_bytes:
+            raise RuntimeError(f"file non regolare o troppo grande: {path}")
+        chunks=[]; remaining=max_bytes + 1
+        while remaining:
+            block=os.read(fd, min(65536, remaining))
+            if not block: break
+            chunks.append(block); remaining-=len(block)
+        data=b''.join(chunks)
+        after=os.fstat(fd)
+        if len(data) != before.st_size or (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns) != (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):
+            raise RuntimeError(f"file modificato durante la lettura: {path}")
+        return data
+    finally:
+        os.close(fd)
+
+
+def _no_duplicates(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result: raise ValueError(f"chiave JSON duplicata: {key}")
+        result[key]=value
+    return result
+
+
+def _strict_json(data: bytes):
+    value=json.loads(data.decode('utf-8'), object_pairs_hook=_no_duplicates,
+                     parse_constant=lambda token: (_ for _ in ()).throw(ValueError(f"numero JSON non ammesso: {token}")))
+    def check(node, depth=0):
+        if depth > 32: raise ValueError('annidamento JSON eccessivo')
+        if isinstance(node, float) and not math.isfinite(node): raise ValueError('numero JSON non finito')
+        if isinstance(node, dict):
+            if len(node)>100000: raise ValueError('oggetto JSON troppo grande')
+            for key,item in node.items(): check(key,depth+1); check(item,depth+1)
+        elif isinstance(node,list):
+            if len(node)>100000: raise ValueError('array JSON troppo grande')
+            for item in node: check(item,depth+1)
+        elif isinstance(node,str) and len(node)>262144: raise ValueError('stringa JSON troppo lunga')
+    check(value)
+    return value
+
+
+def _atomic_replace(path: Path, data: bytes) -> None:
+    _check_no_symlink_chain(path)
+    original=os.lstat(path)
+    fd,tmp=tempfile.mkstemp(prefix=f'{path.name}-',dir=str(path.parent))
+    try:
+        with os.fdopen(fd,'wb') as stream:
+            stream.write(data); stream.flush(); os.fsync(stream.fileno())
+        os.chown(tmp,original.st_uid,original.st_gid)
+        os.chmod(tmp,original.st_mode & 0o777)
+        os.replace(tmp,path)
+    finally:
+        try: os.unlink(tmp)
+        except FileNotFoundError: pass
+
+
+def _write_staged(body: dict) -> None:
+    _atomic_replace(STAGED,(json.dumps(body,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
+
+
+def _config_map(config_text: str) -> dict:
+    active={}
+    for line in config_text.splitlines():
+        line=line.strip()
+        if line and not line.startswith('#') and '=' in line:
+            key,value=line.split('=',1)
+            active[key.strip()]=value.split('#',1)[0].strip()
+    return active
+
+
+def _config_with_values(config_text: str, values: dict) -> str:
+    original=config_text.splitlines()
+    found=set(); out=[]
+    for line in original:
+        stripped=line.strip()
+        if not stripped or stripped.startswith('#') or '=' not in line:
+            out.append(line); continue
+        key=line.split('=',1)[0].strip()
+        if key in values:
+            found.add(key)
+            if values[key] is not None:
+                out.append(f'{key} = {values[key]}')
+        else:
+            out.append(line)
+    for key,value in values.items():
+        if key not in found and value is not None:
+            out.append(f'{key} = {value}')
+    return '\n'.join(out)+'\n'
+
+
+def _validate_cpu_values(body: dict, selected_keys: set) -> dict:
+    values={}
+    for key in CPU_ASSIGNMENT_KEYS.intersection(selected_keys):
+        value=body[key]
+        if value=='auto':
+            values[key]='auto'
+            continue
+        if type(value) is int:
+            cpu=value
+        elif isinstance(value,str) and re.fullmatch(r'-?\d+',value):
+            cpu=int(value)
+        else:
+            raise RuntimeError(key+' deve essere auto, -1 o un ID CPU intero')
+        if not -1<=cpu<=1023:
+            raise RuntimeError(key+' fuori intervallo; ammessi auto, -1 o 0..1023')
+        values[key]=str(cpu)
+    for key in CPU_PRIORITY_KEYS.intersection(selected_keys):
+        value=body[key]
+        if type(value) is int:
+            priority=value
+        elif isinstance(value,str) and re.fullmatch(r'\d+',value):
+            priority=int(value)
+        else:
+            raise RuntimeError(key+' deve essere un intero 0..99')
+        if not 0<=priority<=99:
+            raise RuntimeError(key+' fuori intervallo 0..99')
+        values[key]=str(priority)
+    return values
+
+
+def _validate_mc_block(body: dict) -> str:
+    """Validate the staged 'mc' dict fail-closed; return the rendered line.
+
+    Mirrors studio/multichannel.py + chronaura_mc_engine.cpp parse_mc_block:
+    unknown keys, channels==2, out-of-range gain/delay/crossover, or a
+    topology/channel mismatch raise RuntimeError before any file write.
+    """
+    raw=body.get('mc')
+    if not isinstance(raw,dict): raise RuntimeError("blocco multicanale 'mc' non valido: atteso un oggetto JSON")
+    allowed={'channels','layout','topology','crossover_hz','lfe_gain_db','channel_gain_db','channel_delay_samples','sample_rate','output_channels','matrix_high','matrix_low','playback_endpoint','playback_devices','output_assignment'}
+    unknown=set(raw)-allowed
+    if unknown: raise RuntimeError('chiavi multicanale sconosciute: '+', '.join(sorted(map(str,unknown))))
+    channels=raw.get('channels')
+    if not isinstance(channels,int) or isinstance(channels,bool):
+        raise RuntimeError('mc.channels mancante o non intero: obbligatorio (3..8)')
+    if channels==2:
+        raise RuntimeError('mc.channels=2 appartiene al motore stereo qualificato (chronaura_engine); il motore multicanale richiede >=3')
+    if channels<3 or channels>8: raise RuntimeError('mc.channels fuori range supportato (3..8)')
+    layout=raw.get('layout')
+    _topo_pre=raw.get('topology','identity')
+    if layout=='2.0' and _topo_pre!='matrix':
+        raise RuntimeError("mc.layout='2.0' ammesso solo con topology='matrix' (downmix stereo esplicito, output_channels=2)")
+    _allowed_layouts=('2.1','2.2','3.0','3.1','3.2','4.0','4.1','4.2','5.0','5.1','5.2','6.1','7.0','7.1')+(('2.0',) if _topo_pre=='matrix' else ())
+    if layout is not None and layout not in _allowed_layouts:
+        raise RuntimeError(f'mc.layout non supportato: {layout!r}')
+    if layout is not None and _topo_pre!='matrix':
+        _bp,_sp=str(layout).split('.')
+        if int(_bp)+int(_sp)!=channels:
+            raise RuntimeError(f'mc.layout={layout!r} incoerente con mc.channels={channels} (attesi {int(_bp)+int(_sp)} canali)')
+    topology=_topo_pre
+    if topology not in ('identity','bass_management','downmix_stereo','matrix'):
+        raise RuntimeError(f'mc.topology non supportata: {topology!r}')
+    if topology in ('bass_management','downmix_stereo') and channels!=6:
+        raise RuntimeError(f'mc.topology={topology} richiede channels=6 (layout 5.1)')
+    output_channels=raw.get('output_channels')
+    matrix_high=matrix_low=None
+    if topology=='matrix':
+        if not isinstance(output_channels,int) or isinstance(output_channels,bool) or not (1<=output_channels<=8):
+            raise RuntimeError('mc.output_channels non valido (1..8) per topology=matrix')
+        if layout is not None:
+            _bp,_sp=str(layout).split('.')
+            if int(_bp)+int(_sp)!=output_channels:
+                raise RuntimeError(f'mc.layout={layout!r} incoerente con mc.output_channels={output_channels}')
+        if layout=='2.0' and output_channels!=2:
+            raise RuntimeError("mc.layout='2.0' richiede output_channels=2 (downmix stereo esplicito MC-ROUTE-01)")
+        def _mat(value,label):
+            if value is None: raise RuntimeError(f'mc.{label} mancante per topology=matrix')
+            if not isinstance(value,list) or len(value)!=output_channels:
+                raise RuntimeError(f'mc.{label} deve avere {output_channels} righe (output_channels)')
+            out=[]
+            for r,row in enumerate(value):
+                if not isinstance(row,list) or len(row)!=channels:
+                    raise RuntimeError(f'mc.{label}[{r}] deve avere {channels} colonne (channels)')
+                orow=[]
+                for c,v in enumerate(row):
+                    if not isinstance(v,(int,float)) or isinstance(v,bool) or not math.isfinite(float(v)) or abs(float(v))>4.0:
+                        raise RuntimeError(f'mc.{label}[{r}][{c}] fuori range (|coeff| <= 4)')
+                    orow.append(float(v))
+                out.append(orow)
+            return out
+        matrix_high=_mat(raw.get('matrix_high'),'matrix_high')
+        matrix_low=_mat(raw.get('matrix_low'),'matrix_low')
+    elif output_channels is not None:
+        raise RuntimeError('mc.output_channels ammesso solo con topology=matrix')
+    crossover=raw.get('crossover_hz',80.0)
+    if topology=='matrix':
+        if raw.get('crossover_hz') is None:
+            crossover=None
+        else:
+            if not isinstance(crossover,(int,float)) or isinstance(crossover,bool) or not math.isfinite(float(crossover)) or not (10.0<=float(crossover)<200000.0):
+                raise RuntimeError('mc.crossover_hz fuori range valido')
+            crossover=float(crossover)
+            if not any(any(v!=0.0 for v in row) for row in matrix_low):
+                raise RuntimeError('mc.crossover_hz presente ma matrix_low e nulla')
+    if topology=='bass_management':
+        if not isinstance(crossover,(int,float)) or isinstance(crossover,bool) or not math.isfinite(float(crossover)) or not (10.0<=float(crossover)<200000.0):
+            raise RuntimeError('mc.crossover_hz fuori range valido')
+        crossover=float(crossover)
+    sample_rate=raw.get('sample_rate')
+    if sample_rate is not None:
+        if not isinstance(sample_rate,int) or isinstance(sample_rate,bool) or not (8000<=sample_rate<=192000):
+            raise RuntimeError('mc.sample_rate fuori range (8000..192000)')
+        if topology in ('bass_management','matrix') and crossover is not None and not crossover<0.45*sample_rate:
+            raise RuntimeError('mc.crossover_hz fuori range valido per sample_rate')
+    lfe_gain=raw.get('lfe_gain_db',0.0)
+    if not isinstance(lfe_gain,(int,float)) or isinstance(lfe_gain,bool) or not math.isfinite(float(lfe_gain)) or not (-60.0<=float(lfe_gain)<=12.0):
+        raise RuntimeError('mc.lfe_gain_db fuori range (-60..+12)')
+    def _indexed(value,label,kind):
+        if value is None: return {}
+        if not isinstance(value,dict): raise RuntimeError(f'mc.{label} deve essere un oggetto {{indice: valore}}')
+        out={}
+        for key,item in value.items():
+            try: idx=int(key)
+            except (TypeError,ValueError): raise RuntimeError(f'mc.{label}: indice non valido: {key!r}')
+            if not (0<=idx<channels): raise RuntimeError(f'mc.{label}[{idx}] fuori range canali (0..{channels-1})')
+            if kind=='gain':
+                if not isinstance(item,(int,float)) or isinstance(item,bool) or not math.isfinite(float(item)) or not (-60.0<=float(item)<=12.0):
+                    raise RuntimeError(f'mc.{label}[{idx}] fuori range (-60..+12)')
+                out[idx]=float(item)
+            else:
+                if not isinstance(item,int) or isinstance(item,bool) or not (0<=item<=8191):
+                    raise RuntimeError(f'mc.{label}[{idx}] fuori range (0..8191)')
+                out[idx]=int(item)
+        return out
+    gains=_indexed(raw.get('channel_gain_db'),'channel_gain_db','gain')
+    delays=_indexed(raw.get('channel_delay_samples'),'channel_delay_samples','delay')
+    # MC-PATCH-01/MC-ENG-02 mirror: exactly one binding form + assignment.
+    _pe=raw.get('playback_endpoint'); _pdevs=raw.get('playback_devices'); _oa=raw.get('output_assignment')
+    if _pe is not None and _pdevs is not None:
+        raise RuntimeError('mc.playback_endpoint e mc.playback_devices sono alternativi')
+    if _oa is None and (_pe is not None or _pdevs is not None):
+        raise RuntimeError('mc.output_assignment richiesto insieme alla forma di binding playback')
+    if _oa is not None and _pe is None and _pdevs is None:
+        raise RuntimeError('mc.output_assignment richiede mc.playback_endpoint oppure mc.playback_devices')
+    _oa_out={}
+    if _oa is not None:
+        _oc=output_channels if (topology=='matrix' and output_channels) else (2 if topology=='downmix_stereo' else channels)
+        if not isinstance(_oa,dict):
+            raise RuntimeError('mc.output_assignment deve essere un oggetto {indice: ...}')
+        if _pdevs is not None:
+            if not isinstance(_pdevs,list) or not (2<=len(_pdevs)<=8) or any(not isinstance(_d,str) or not _d.strip() for _d in _pdevs) or len(set(_pdevs))!=len(_pdevs):
+                raise RuntimeError('mc.playback_devices non valido: lista 2..8 di endpoint distinti (indice 0 = master)')
+            _used=set()
+            for _k,_v in _oa.items():
+                try: _ki=int(_k)
+                except (TypeError,ValueError): raise RuntimeError(f'mc.output_assignment: indice non valido: {_k!r}')
+                if not (0<=_ki<_oc): raise RuntimeError(f'mc.output_assignment[{_ki}] fuori range canali output (0..{_oc-1})')
+                if not isinstance(_v,dict) or set(_v)!={'endpoint','slot'}:
+                    raise RuntimeError(f'mc.output_assignment[{_ki}] multi-device: deve essere {{endpoint, slot}}')
+                if _v['endpoint'] not in _pdevs:
+                    raise RuntimeError(f'mc.output_assignment[{_ki}].endpoint non presente in mc.playback_devices')
+                _slot=_v['slot']
+                if not isinstance(_slot,int) or isinstance(_slot,bool) or not (0<=_slot<=7):
+                    raise RuntimeError(f'mc.output_assignment[{_ki}] slot fuori range (0..7)')
+                if (_v['endpoint'],_slot) in _used:
+                    raise RuntimeError('mc.output_assignment: slot hardware duplicati')
+                _used.add((_v['endpoint'],_slot))
+                _oa_out[_ki]={'endpoint':_v['endpoint'],'slot':_slot}
+        else:
+            if not isinstance(_pe,str) or not _pe.strip():
+                raise RuntimeError('mc.playback_endpoint non valido')
+            for _k,_v in _oa.items():
+                try: _ki=int(_k)
+                except (TypeError,ValueError): raise RuntimeError(f'mc.output_assignment: indice non valido: {_k!r}')
+                if not (0<=_ki<_oc): raise RuntimeError(f'mc.output_assignment[{_ki}] fuori range canali output (0..{_oc-1})')
+                if not isinstance(_v,int) or isinstance(_v,bool) or not (0<=_v<=7):
+                    raise RuntimeError(f'mc.output_assignment[{_ki}] slot fuori range (0..7)')
+                _oa_out[_ki]=_v
+            if len(set(_oa_out.values()))!=len(_oa_out):
+                raise RuntimeError('mc.output_assignment: slot hardware duplicati')
+    parts=[f'channels={channels}']
+    if topology=='bass_management':
+        parts.append('bass_management=1'); parts.append(f'crossover_hz={crossover:g}')
+    elif topology=='downmix_stereo':
+        parts.append('downmix=stereo')
+    elif topology=='matrix':
+        parts.append(f'output_channels={output_channels}')
+        if crossover is not None:
+            parts.append(f'crossover_hz={crossover:g}')
+        for _mat_rows,_pfx in ((matrix_high,'mh'),(matrix_low,'ml')):
+            for _r,_row in enumerate(_mat_rows):
+                for _c,_v in enumerate(_row):
+                    if _v!=0.0:
+                        parts.append(f'{_pfx}{_r}_{_c}={_v:g}')
+    if float(lfe_gain):
+        parts.append(f'lfe_gain_db={float(lfe_gain):g}')
+    for idx,gain in sorted(gains.items()): parts.append(f'ch{idx}_gain_db={gain:g}')
+    for idx,delay in sorted(delays.items()): parts.append(f'ch{idx}_delay={delay}')
+    if _pdevs is not None:
+        parts.append('playback_devices='+'|'.join(_pdevs))
+        _dev_idx={_e:_i for _i,_e in enumerate(_pdevs)}
+        for idx,_entry in sorted(_oa_out.items()): parts.append(f"oa{idx}={_dev_idx[_entry['endpoint']]}.{_entry['slot']}")
+    elif _pe is not None:
+        parts.append(f'playback_endpoint={_pe}')
+        for idx,slot in sorted(_oa_out.items()): parts.append(f'oa{idx}={slot}')
+    return 'mc = '+'; '.join(parts)
+
+
+def valid_component_path(value, folder, suffix):
+    try:
+        raw=Path(value)
+        root=COMP_ROOT/folder
+        if not raw.is_absolute() or '..' in raw.parts or raw.suffix != suffix:
+            return False
+        if root not in raw.parents:
+            return False
+        _check_no_symlink_chain(root)
+        _check_no_symlink_chain(raw)
+        info=os.lstat(raw)
+        if not stat.S_ISREG(info.st_mode):
+            return False
+        return True
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
+def apply_staged():
+    active=run('is-active',UNIT)
+    if active.returncode==0 and active.stdout.strip()=='active':
+        raise RuntimeError('fermare il motore prima di applicare la configurazione staged')
+    body=_strict_json(_read_regular_bytes(STAGED, 2_000_000))
+    if not isinstance(body,dict): raise RuntimeError('staged.json non valido')
+    if set(body)-STAGED_CONFIG_KEYS-STAGED_METADATA_KEYS:
+        raise RuntimeError('chiavi staged non ammesse: '+', '.join(sorted(set(body)-STAGED_CONFIG_KEYS-STAGED_METADATA_KEYS)))
+    values={}
+    if 'path_mode' in body:
+        if body['path_mode'] not in ('fir','direct'): raise RuntimeError('path_mode non valido')
+        values['path_mode']=body['path_mode']
+    if 'output_mode' in body:
+        if body['output_mode'] not in ('pcm','dsd256'): raise RuntimeError('output_mode non valido')
+        values['output_mode']=body['output_mode']
+    if 'capture_rate' in body:
+        v=int(body['capture_rate'])
+        if not 8000<=v<=192000: raise RuntimeError('capture_rate fuori range')
+        values['capture_rate']=str(v)
+    for key in ('capture_match','playback_match'):
+        if key in body:
+            value=body[key]
+            if not isinstance(value,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',value):
+                raise RuntimeError(key+' non è un ALSA card ID valido')
+            values[key]=value
+    for key in ('capture_dev','playback_dev'):
+        if key in body:
+            value=int(body[key])
+            if not 0<=value<=31: raise RuntimeError(key+' fuori range (0..31)')
+            values[key]=str(value)
+    if 'component_target_fingerprint' in body:
+        v=body['component_target_fingerprint']
+        if not isinstance(v,str) or not re.fullmatch(r'[0-9a-f]{64}',v): raise RuntimeError('component_target_fingerprint non valido')
+        values['component_target_fingerprint']=v
+    if 'filter' in body:
+        v=str(body['filter'])
+        if v.endswith('.caf') and '/' not in v and '\\' not in v and re.fullmatch(r'[A-Za-z0-9_.-]{5,96}',v):
+            p=FILTER_ROOT/v
+            _check_no_symlink_chain(FILTER_ROOT); _check_no_symlink_chain(p)
+            if not stat.S_ISREG(os.lstat(p).st_mode): raise RuntimeError('filtro runtime non trovato')
+            v=str(p)
+        elif not valid_component_path(v,'filters','.caf'):
+            raise RuntimeError('percorso filtro non approvato nel Component Manager')
+        values['filter']=v
+    if 'eq' in body:
+        v=str(body['eq'])
+        if v not in ('off','amir','q-acoustics-3020i-asr-amir') and not valid_component_path(v,'eq','.caeq'):
+            raise RuntimeError('EQ non approvato nel Component Manager')
+        values['eq']=v
+    if 'dsd_modulator' in body:
+        v=str(body['dsd_modulator'])
+        if v not in ('ca.ref.05','ca.temporal.07','ca.dynamic.05','ca.multistage.32','ca.feedback.05'):
+            raise RuntimeError('profilo modulatore non in whitelist')
+        values['dsd_modulator']=v
+    if 'bits' in body:
+        v=int(body['bits'])
+        if v not in (16,24,32): raise RuntimeError('bits ammessi: 16, 24 o 32')
+        values['bits']=str(v)
+    if 'pcm_container_bits' in body:
+        v=int(body['pcm_container_bits'])
+        if v not in (16,24,32): raise RuntimeError('pcm_container_bits ammessi: 16, 24 o 32')
+        values['pcm_container_bits']=str(v)
+    if 'gain_db' in body:
+        v=float(body['gain_db'])
+        if not (-60<=v<=0): raise RuntimeError('gain_db fuori range')
+        values['gain_db']=f'{v:.2f}'
+    if 'dither' in body and 'dither_mode' in body:
+        raise RuntimeError('usare dither_mode oppure il vecchio boolean dither, non entrambi')
+    if 'dither_mode' in body:
+        v=body['dither_mode']
+        if v not in ('off','tpdf','hp_tpdf','tpdf_ns1','tpdf_ns2','hp_tpdf_ns1','hp_tpdf_ns2'): raise RuntimeError('dither_mode non riconosciuto')
+        values['dither_mode']=v
+        values['dither']='on' if v!='off' else 'off'
+    for key in ('dither','drift','direct_asrc','direct_clock_monitor','eq_auto_headroom'):
+        if key in body:
+            if not isinstance(body[key],bool): raise RuntimeError(key+' deve essere booleano')
+            values[key]='on' if body[key] else 'off'
+    if 'direct_eq' in body:
+        v=str(body['direct_eq'])
+        if v not in ('off','amir','q-acoustics-3020i-asr-amir') and not valid_component_path(v,'eq','.caeq'):
+            raise RuntimeError('direct_eq non valido o non approvato nel Component Manager')
+        values['direct_eq']=v
+    mc_values=None
+    if 'mc' in body:
+        mc_line=_validate_mc_block(body)
+        mc_values={'mc':mc_line.split('=',1)[1].strip()}
+        for _k in ('mc_capture_device','mc_playback_device'):
+            if _k in body:
+                _v=body[_k]
+                if not isinstance(_v,str) or not re.fullmatch(r'[A-Za-z0-9_:.\-,]{1,128}',_v):
+                    raise RuntimeError(_k+' non valido (nome device ALSA atteso)')
+                mc_values[_k]=_v
+        if 'mc_sample_rate' in body:
+            _v=int(body['mc_sample_rate'])
+            if not 8000<=_v<=192000: raise RuntimeError('mc_sample_rate fuori range (8000..192000)')
+            mc_values['mc_sample_rate']=str(_v)
+        elif isinstance(body.get('mc'),dict) and body['mc'].get('sample_rate') is not None:
+            mc_values['mc_sample_rate']=str(int(body['mc']['sample_rate']))
+        for _k in ('mc_period_frames','mc_buffer_frames'):
+            if _k in body:
+                _v=int(body[_k])
+                if not 16<=_v<=65536: raise RuntimeError(_k+' fuori range (16..65536)')
+                mc_values[_k]=str(_v)
+    values.update(_validate_cpu_values(body,CPU_CONFIG_KEYS.intersection(body)))
+    # Check the effective combination, not only the keys present in this staged patch.
+    config_text=_read_regular_bytes(CONFIG, 1_000_000).decode('utf-8',errors='strict')
+    active=_config_map(config_text)
+    effective={**active,**{k:str(v) for k,v in values.items()}}
+    if effective.get('path_mode','fir')=='direct' and effective.get('output_mode','pcm') not in ('pcm','dsd256'): raise RuntimeError('Direct Path richiede output_mode=pcm oppure dsd256')
+    if effective.get('path_mode','fir')=='direct' and effective.get('output_mode','pcm')=='dsd256':
+        try: _cap=int(effective.get('capture_rate'))
+        except (TypeError,ValueError): _cap=None
+        if _cap not in (44100,88200,176400): raise RuntimeError('Direct 1:1 -> DSD256 richiede capture_rate 44100, 88200 o 176400 Hz')
+    if effective.get('path_mode','fir')!='direct' and effective.get('output_mode','pcm')=='pcm':
+        valid_bits=int(effective.get('bits','24'))
+        container_bits=int(effective.get('pcm_container_bits','32'))
+        if (valid_bits,container_bits) not in {(16,16),(16,24),(16,32),(24,24),(24,32),(32,32)}:
+            raise RuntimeError('precisione PCM non compatibile con il contenitore selezionato')
+    cpu_values=CPU_CONFIG_KEYS.intersection(values)
+    if cpu_values:
+        body['cpu_rollback']={key:active.get(key) for key in sorted(CPU_CONFIG_KEYS)}
+        body['cpu_rollback_state']='available'
+        body['cpu_state']='applying'
+        _write_staged(body)
+    _atomic_replace(CONFIG,_config_with_values(config_text,values).encode('utf-8'))
+    if mc_values is not None:
+        try: _mc_text=_read_regular_bytes(MC_CONFIG,1_000_000).decode('utf-8',errors='strict')
+        except FileNotFoundError: _mc_text=''
+        _atomic_replace(MC_CONFIG,_config_with_values(_mc_text,mc_values).encode('utf-8'))
+        values['mc']='rendered'
+    body['state']='applied'
+    body['applied_at']=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()
+    if cpu_values:
+        body['cpu_state']='applied'
+        body['cpu_applied_at']=body['applied_at']
+    staged_state_updated=True
+    staged_state_warning=None
+    try:
+        _write_staged(body)
+    except (OSError,ValueError,TypeError) as exc:
+        staged_state_updated=False
+        staged_state_warning=f'configurazione applicata ma stato staged non aggiornato: {exc}'
+    print(json.dumps({'ok':True,'applied_keys':sorted(values),'requires_engine_restart':True,
+                      'staged_state_updated':staged_state_updated,'warning':staged_state_warning}))
+
+
+def apply_cpu_staged():
+    active_service=run('is-active',UNIT)
+    if active_service.returncode==0 and active_service.stdout.strip()=='active':
+        raise RuntimeError('fermare il motore prima di applicare la configurazione CPU staged')
+    body=_strict_json(_read_regular_bytes(STAGED,2_000_000))
+    if not isinstance(body,dict): raise RuntimeError('staged.json non valido')
+    rejected=set(body)-STAGED_CONFIG_KEYS-STAGED_METADATA_KEYS
+    if rejected: raise RuntimeError('chiavi staged non ammesse: '+', '.join(sorted(rejected)))
+    selected=CPU_CONFIG_KEYS.intersection(body)
+    if not selected: raise RuntimeError('nessuna configurazione CPU staged da applicare')
+    values=_validate_cpu_values(body,selected)
+    config_text=_read_regular_bytes(CONFIG,1_000_000).decode('utf-8',errors='strict')
+    active_config=_config_map(config_text)
+    body['cpu_rollback']={key:active_config.get(key) for key in sorted(CPU_CONFIG_KEYS)}
+    body['cpu_rollback_state']='available'
+    body['cpu_state']='applying'
+    _write_staged(body)
+    _atomic_replace(CONFIG,_config_with_values(config_text,values).encode('utf-8'))
+    applied_at=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()
+    body['cpu_state']='applied'
+    body['cpu_applied_at']=applied_at
+    try:
+        _write_staged(body)
+    except (OSError,ValueError,TypeError) as exc:
+        print(json.dumps({'ok':True,'applied_keys':sorted(values),'requires_engine_restart':True,
+                          'staged_state_updated':False,
+                          'warning':f'configurazione CPU applicata ma stato staged non aggiornato: {exc}'}))
+        return
+    print(json.dumps({'ok':True,'applied_keys':sorted(values),'requires_engine_restart':True,
+                      'cpu_state':'applied','staged_state_updated':True}))
+
+
+def rollback_cpu():
+    active_service=run('is-active',UNIT)
+    if active_service.returncode==0 and active_service.stdout.strip()=='active':
+        raise RuntimeError('fermare il motore prima del rollback CPU')
+    body=_strict_json(_read_regular_bytes(STAGED,2_000_000))
+    if not isinstance(body,dict): raise RuntimeError('staged.json non valido')
+    if body.get('cpu_rollback_state')!='available' or not isinstance(body.get('cpu_rollback'),dict):
+        raise RuntimeError('nessun rollback CPU disponibile')
+    previous=body['cpu_rollback']
+    if set(previous)!=CPU_CONFIG_KEYS:
+        raise RuntimeError('snapshot rollback CPU incompleto o non valido')
+    values={}
+    for key in CPU_ASSIGNMENT_KEYS:
+        value=previous[key]
+        if value is None:
+            values[key]=None
+        elif value=='auto':
+            values[key]='auto'
+        elif isinstance(value,str) and re.fullmatch(r'-?\d+',value) and -2<=int(value)<=1023:
+            values[key]='auto' if int(value)==-2 else value
+        else:
+            raise RuntimeError('snapshot rollback CPU non valido per '+key)
+    for key in CPU_PRIORITY_KEYS:
+        value=previous[key]
+        if value is None:
+            values[key]=None
+        elif isinstance(value,str) and re.fullmatch(r'\d+',value) and 0<=int(value)<=99:
+            values[key]=value
+        else:
+            raise RuntimeError('snapshot rollback CPU non valido per '+key)
+    config_text=_read_regular_bytes(CONFIG,1_000_000).decode('utf-8',errors='strict')
+    _atomic_replace(CONFIG,_config_with_values(config_text,values).encode('utf-8'))
+    body['cpu_rollback_state']='restored'
+    body['cpu_state']='rolled-back'
+    body['cpu_rolled_back_at']=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()
+    try:
+        _write_staged(body)
+    except (OSError,ValueError,TypeError) as exc:
+        print(json.dumps({'ok':True,'rolled_back_keys':sorted(values),'requires_engine_restart':True,
+                          'staged_state_updated':False,
+                          'warning':f'configurazione CPU ripristinata ma stato staged non aggiornato: {exc}'}))
+        return
+    print(json.dumps({'ok':True,'rolled_back_keys':sorted(values),'requires_engine_restart':True,
+                      'cpu_state':'rolled-back','staged_state_updated':True}))
+
+
+def main():
+    if os.geteuid()!=0: raise SystemExit('eseguire tramite sudo')
+    if len(sys.argv)!=2: raise SystemExit('uso: chronaura-2.3-ctl {start|stop|restart|status|apply-staged|apply-cpu-staged|rollback-cpu|mc-start|mc-stop|mc-restart|mc-status}')
+    action=sys.argv[1]
+    if action in ('mc-start','mc-stop','mc-restart'):
+        p=run(action[3:],MC_UNIT)
+        sys.stdout.write(p.stdout); sys.stderr.write(p.stderr)
+        return p.returncode
+    if action=='mc-status':
+        p=run('show',MC_UNIT,'--property=ActiveState,SubState,MainPID','--no-pager')
+        sys.stdout.write(p.stdout); sys.stderr.write(p.stderr)
+        return p.returncode
+    if action=='apply-staged': apply_staged(); return 0
+    if action=='apply-cpu-staged': apply_cpu_staged(); return 0
+    if action=='rollback-cpu': rollback_cpu(); return 0
+    if action=='status':
+        p=run('show',UNIT,'--property=ActiveState,SubState,MainPID','--no-pager')
+    elif action in ('start','stop','restart'):
+        p=run(action,UNIT)
+    else: raise SystemExit('azione non consentita')
+    sys.stdout.write(p.stdout); sys.stderr.write(p.stderr)
+    return p.returncode
+
+if __name__=='__main__':
+    try: raise SystemExit(main())
+    except (ValueError,KeyError,OSError,json.JSONDecodeError,RuntimeError,subprocess.TimeoutExpired) as e:
+        print(f'chronaura-2.3-ctl: {e}',file=sys.stderr); raise SystemExit(1)

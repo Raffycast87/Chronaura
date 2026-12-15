@@ -1,0 +1,1064 @@
+{
+  "schema": "chronaura-phase5-resource-benchmark/1",
+  "host": "",
+  "iterations": 64,
+  "warmup": 8,
+  "method": "steady_clock; single-thread C++ DSP and DSD256 DoP blocks; p50/p95/p99/max; no native audio device",
+  "rows": [
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x8_lin_1024.caf",
+      "profile": "none",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 4.052700594,
+      "single_core_load_max_pct": 4.791912891,
+      "dsp": {
+        "p50_ms": 0.103887,
+        "p95_ms": 0.1446377,
+        "p99_ms": 0.23525881,
+        "max_ms": 0.27817
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.103887,
+        "p95_ms": 0.1446377,
+        "p99_ms": 0.23525881,
+        "max_ms": 0.27817
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x8_lin_1024.caf",
+      "profile": "none",
+      "eq": "amir",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 4.88964297,
+      "single_core_load_max_pct": 7.517155078,
+      "dsp": {
+        "p50_ms": 0.1048335,
+        "p95_ms": 0.14907665,
+        "p99_ms": 0.28384322,
+        "max_ms": 0.43637
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.1048335,
+        "p95_ms": 0.14907665,
+        "p99_ms": 0.28384322,
+        "max_ms": 0.43637
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_1024.caf",
+      "profile": "ca.ref.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 30.79263465,
+      "single_core_load_max_pct": 31.19022457,
+      "dsp": {
+        "p50_ms": 0.0896755,
+        "p95_ms": 0.1238672,
+        "p99_ms": 0.16932849,
+        "max_ms": 0.230109
+      },
+      "dsd": {
+        "p50_ms": 1.4656175,
+        "p95_ms": 1.642471,
+        "p99_ms": 1.69797661,
+        "max_ms": 1.720312
+      },
+      "total": {
+        "p50_ms": 1.5618925,
+        "p95_ms": 1.7317255,
+        "p99_ms": 1.78750895,
+        "max_ms": 1.810589
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_1024.caf",
+      "profile": "ca.temporal.07",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 106.7625985,
+      "single_core_load_max_pct": 120.839702,
+      "dsp": {
+        "p50_ms": 0.0903615,
+        "p95_ms": 0.1278716,
+        "p99_ms": 0.3007525,
+        "max_ms": 0.500557
+      },
+      "dsd": {
+        "p50_ms": 4.177395,
+        "p95_ms": 4.6990493,
+        "p99_ms": 5.95294606,
+        "max_ms": 6.514174
+      },
+      "total": {
+        "p50_ms": 4.2826885,
+        "p95_ms": 4.79096295,
+        "p99_ms": 6.19755674,
+        "max_ms": 7.014731
+      },
+      "deadline_pass_p99_and_max": false
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_1024.caf",
+      "profile": "ca.dynamic.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 78.849159,
+      "single_core_load_max_pct": 79.86825246,
+      "dsp": {
+        "p50_ms": 0.0898155,
+        "p95_ms": 0.1008637,
+        "p99_ms": 0.13493621,
+        "max_ms": 0.140312
+      },
+      "dsd": {
+        "p50_ms": 3.9191335,
+        "p95_ms": 4.21889135,
+        "p99_ms": 4.47253039,
+        "max_ms": 4.504564
+      },
+      "total": {
+        "p50_ms": 4.0088945,
+        "p95_ms": 4.30881685,
+        "p99_ms": 4.57718474,
+        "max_ms": 4.636343
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_1024.caf",
+      "profile": "ca.multistage.32",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 79.28721825,
+      "single_core_load_max_pct": 102.5220435,
+      "dsp": {
+        "p50_ms": 0.089941,
+        "p95_ms": 0.1244222,
+        "p99_ms": 0.74826439,
+        "max_ms": 1.729897
+      },
+      "dsd": {
+        "p50_ms": 3.2335815,
+        "p95_ms": 3.5289881,
+        "p99_ms": 3.90635929,
+        "max_ms": 4.221496
+      },
+      "total": {
+        "p50_ms": 3.333728,
+        "p95_ms": 3.61856575,
+        "p99_ms": 4.60261403,
+        "max_ms": 5.951393
+      },
+      "deadline_pass_p99_and_max": false
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_1024.caf",
+      "profile": "ca.feedback.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 54.36829602,
+      "single_core_load_max_pct": 67.6885732,
+      "dsp": {
+        "p50_ms": 0.0895,
+        "p95_ms": 0.14865345,
+        "p99_ms": 0.18603869,
+        "max_ms": 0.238982
+      },
+      "dsd": {
+        "p50_ms": 1.5342505,
+        "p95_ms": 1.90524595,
+        "p99_ms": 2.97260511,
+        "max_ms": 3.840369
+      },
+      "total": {
+        "p50_ms": 1.6259695,
+        "p95_ms": 2.0057773,
+        "p99_ms": 3.15607342,
+        "max_ms": 3.929314
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x8_min_1024.caf",
+      "profile": "none",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 2.156538234,
+      "single_core_load_max_pct": 2.298057891,
+      "dsp": {
+        "p50_ms": 0.103342,
+        "p95_ms": 0.11797635,
+        "p99_ms": 0.1251868,
+        "max_ms": 0.133402
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.103342,
+        "p95_ms": 0.11797635,
+        "p99_ms": 0.1251868,
+        "max_ms": 0.133402
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x8_min_1024.caf",
+      "profile": "none",
+      "eq": "amir",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 2.146224175,
+      "single_core_load_max_pct": 2.155025742,
+      "dsp": {
+        "p50_ms": 0.104528,
+        "p95_ms": 0.1193427,
+        "p99_ms": 0.12458807,
+        "max_ms": 0.125099
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.104528,
+        "p95_ms": 0.1193427,
+        "p99_ms": 0.12458807,
+        "max_ms": 0.125099
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_min_1024.caf",
+      "profile": "ca.ref.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 35.03394922,
+      "single_core_load_max_pct": 37.14257039,
+      "dsp": {
+        "p50_ms": 0.0893755,
+        "p95_ms": 0.12147915,
+        "p99_ms": 0.20812361,
+        "max_ms": 0.209417
+      },
+      "dsd": {
+        "p50_ms": 1.411851,
+        "p95_ms": 1.6070524,
+        "p99_ms": 1.94376085,
+        "max_ms": 2.066236
+      },
+      "total": {
+        "p50_ms": 1.5019515,
+        "p95_ms": 1.7022857,
+        "p99_ms": 2.03371678,
+        "max_ms": 2.156122
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_min_1024.caf",
+      "profile": "ca.temporal.07",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 118.7365566,
+      "single_core_load_max_pct": 133.1158328,
+      "dsp": {
+        "p50_ms": 0.091393,
+        "p95_ms": 0.1446853,
+        "p99_ms": 0.39110314,
+        "max_ms": 0.725017
+      },
+      "dsd": {
+        "p50_ms": 4.0908035,
+        "p95_ms": 5.8712499,
+        "p99_ms": 6.80178418,
+        "max_ms": 7.636291
+      },
+      "total": {
+        "p50_ms": 4.191461,
+        "p95_ms": 6.0338754,
+        "p99_ms": 6.89264365,
+        "max_ms": 7.727359
+      },
+      "deadline_pass_p99_and_max": false
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_min_1024.caf",
+      "profile": "ca.dynamic.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 76.95339733,
+      "single_core_load_max_pct": 77.50826508,
+      "dsp": {
+        "p50_ms": 0.090187,
+        "p95_ms": 0.1352537,
+        "p99_ms": 0.1700042,
+        "max_ms": 0.194675
+      },
+      "dsd": {
+        "p50_ms": 3.876859,
+        "p95_ms": 4.17122275,
+        "p99_ms": 4.37639697,
+        "max_ms": 4.409901
+      },
+      "total": {
+        "p50_ms": 3.9714175,
+        "p95_ms": 4.263265,
+        "p99_ms": 4.46713599,
+        "max_ms": 4.499346
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_min_1024.caf",
+      "profile": "ca.multistage.32",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 66.69312526,
+      "single_core_load_max_pct": 67.2425775,
+      "dsp": {
+        "p50_ms": 0.090296,
+        "p95_ms": 0.13945355,
+        "p99_ms": 0.15630007,
+        "max_ms": 0.156937
+      },
+      "dsd": {
+        "p50_ms": 3.2793845,
+        "p95_ms": 3.5908388,
+        "p99_ms": 3.7813936,
+        "max_ms": 3.813889
+      },
+      "total": {
+        "p50_ms": 3.373286,
+        "p95_ms": 3.6800968,
+        "p99_ms": 3.87152836,
+        "max_ms": 3.903424
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_min_1024.caf",
+      "profile": "ca.feedback.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 42.30237823,
+      "single_core_load_max_pct": 53.2777268,
+      "dsp": {
+        "p50_ms": 0.089666,
+        "p95_ms": 0.13261865,
+        "p99_ms": 0.16320796,
+        "max_ms": 0.166552
+      },
+      "dsd": {
+        "p50_ms": 1.561646,
+        "p95_ms": 1.88039525,
+        "p99_ms": 2.34776421,
+        "max_ms": 3.003741
+      },
+      "total": {
+        "p50_ms": 1.6577315,
+        "p95_ms": 1.97354255,
+        "p99_ms": 2.45564826,
+        "max_ms": 3.092766
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x8_lin_4096.caf",
+      "profile": "none",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 8.286651327,
+      "single_core_load_max_pct": 8.441205117,
+      "dsp": {
+        "p50_ms": 0.354476,
+        "p95_ms": 0.45930925,
+        "p99_ms": 0.48103917,
+        "max_ms": 0.490011
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.354476,
+        "p95_ms": 0.45930925,
+        "p99_ms": 0.48103917,
+        "max_ms": 0.490011
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x8_lin_4096.caf",
+      "profile": "none",
+      "eq": "amir",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 8.276003416,
+      "single_core_load_max_pct": 8.76261832,
+      "dsp": {
+        "p50_ms": 0.3469295,
+        "p95_ms": 0.4374614,
+        "p99_ms": 0.48042106,
+        "max_ms": 0.508669
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.3469295,
+        "p95_ms": 0.4374614,
+        "p99_ms": 0.48042106,
+        "max_ms": 0.508669
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_4096.caf",
+      "profile": "ca.ref.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 36.25563205,
+      "single_core_load_max_pct": 36.60735832,
+      "dsp": {
+        "p50_ms": 0.327951,
+        "p95_ms": 0.4223351,
+        "p99_ms": 0.4800756,
+        "max_ms": 0.492285
+      },
+      "dsd": {
+        "p50_ms": 1.4495515,
+        "p95_ms": 1.6772272,
+        "p99_ms": 1.7444613,
+        "max_ms": 1.765119
+      },
+      "total": {
+        "p50_ms": 1.816141,
+        "p95_ms": 2.0212682,
+        "p99_ms": 2.10463533,
+        "max_ms": 2.125053
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_4096.caf",
+      "profile": "ca.temporal.07",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 100.7347678,
+      "single_core_load_max_pct": 107.5221221,
+      "dsp": {
+        "p50_ms": 0.3432985,
+        "p95_ms": 0.5505634,
+        "p99_ms": 0.81050522,
+        "max_ms": 1.091741
+      },
+      "dsd": {
+        "p50_ms": 4.252089,
+        "p95_ms": 4.7868965,
+        "p99_ms": 5.43805323,
+        "max_ms": 5.841933
+      },
+      "total": {
+        "p50_ms": 4.621943,
+        "p95_ms": 5.323468,
+        "p99_ms": 5.84764185,
+        "max_ms": 6.241647
+      },
+      "deadline_pass_p99_and_max": false
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_4096.caf",
+      "profile": "ca.dynamic.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 102.4925401,
+      "single_core_load_max_pct": 109.3070696,
+      "dsp": {
+        "p50_ms": 0.3495235,
+        "p95_ms": 0.55538105,
+        "p99_ms": 0.86428511,
+        "max_ms": 0.982475
+      },
+      "dsd": {
+        "p50_ms": 4.2222135,
+        "p95_ms": 4.82277375,
+        "p99_ms": 5.57009831,
+        "max_ms": 5.941964
+      },
+      "total": {
+        "p50_ms": 4.615313,
+        "p95_ms": 5.1805131,
+        "p99_ms": 5.94968033,
+        "max_ms": 6.345263
+      },
+      "deadline_pass_p99_and_max": false
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_4096.caf",
+      "profile": "ca.multistage.32",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 88.42020336,
+      "single_core_load_max_pct": 95.69906719,
+      "dsp": {
+        "p50_ms": 0.3510155,
+        "p95_ms": 0.42076675,
+        "p99_ms": 0.4944556,
+        "max_ms": 0.540307
+      },
+      "dsd": {
+        "p50_ms": 3.4250485,
+        "p95_ms": 3.87284275,
+        "p99_ms": 4.80492329,
+        "max_ms": 5.22464
+      },
+      "total": {
+        "p50_ms": 3.8067305,
+        "p95_ms": 4.2079117,
+        "p99_ms": 5.13278278,
+        "max_ms": 5.55532
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x8_lin_4096.caf",
+      "profile": "ca.feedback.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 50.11850409,
+      "single_core_load_max_pct": 61.69841508,
+      "dsp": {
+        "p50_ms": 0.342057,
+        "p95_ms": 0.4565849,
+        "p99_ms": 0.52011438,
+        "max_ms": 0.571884
+      },
+      "dsd": {
+        "p50_ms": 1.59389,
+        "p95_ms": 1.90803605,
+        "p99_ms": 2.56988129,
+        "max_ms": 3.222383
+      },
+      "total": {
+        "p50_ms": 1.9650615,
+        "p95_ms": 2.2685629,
+        "p99_ms": 2.90937348,
+        "max_ms": 3.581586
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x16_lin_2048.caf",
+      "profile": "none",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 5.64756159,
+      "single_core_load_max_pct": 6.737859844,
+      "dsp": {
+        "p50_ms": 0.203593,
+        "p95_ms": 0.270837,
+        "p99_ms": 0.32784031,
+        "max_ms": 0.391132
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.203593,
+        "p95_ms": 0.270837,
+        "p99_ms": 0.32784031,
+        "max_ms": 0.391132
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x16_lin_2048.caf",
+      "profile": "none",
+      "eq": "amir",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 6.375024165,
+      "single_core_load_max_pct": 6.799789336,
+      "dsp": {
+        "p50_ms": 0.20526,
+        "p95_ms": 0.32313815,
+        "p99_ms": 0.37006943,
+        "max_ms": 0.394727
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.20526,
+        "p95_ms": 0.32313815,
+        "p99_ms": 0.37006943,
+        "max_ms": 0.394727
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_lin_2048.caf",
+      "profile": "ca.ref.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 32.6432703,
+      "single_core_load_max_pct": 33.73203832,
+      "dsp": {
+        "p50_ms": 0.1757955,
+        "p95_ms": 0.23159325,
+        "p99_ms": 0.29694515,
+        "max_ms": 0.361517
+      },
+      "dsd": {
+        "p50_ms": 1.480594,
+        "p95_ms": 1.64492175,
+        "p99_ms": 1.71970803,
+        "max_ms": 1.781334
+      },
+      "total": {
+        "p50_ms": 1.665398,
+        "p95_ms": 1.83070585,
+        "p99_ms": 1.89493814,
+        "max_ms": 1.958141
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_lin_2048.caf",
+      "profile": "ca.temporal.07",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 84.45723042,
+      "single_core_load_max_pct": 84.63787418,
+      "dsp": {
+        "p50_ms": 0.176632,
+        "p95_ms": 0.25208645,
+        "p99_ms": 0.33885395,
+        "max_ms": 0.349208
+      },
+      "dsd": {
+        "p50_ms": 4.263456,
+        "p95_ms": 4.60828665,
+        "p99_ms": 4.70162293,
+        "max_ms": 4.738345
+      },
+      "total": {
+        "p50_ms": 4.4724525,
+        "p95_ms": 4.80151895,
+        "p99_ms": 4.90273265,
+        "max_ms": 4.913219
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_lin_2048.caf",
+      "profile": "ca.dynamic.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 89.54817283,
+      "single_core_load_max_pct": 93.22555676,
+      "dsp": {
+        "p50_ms": 0.1768725,
+        "p95_ms": 0.2427224,
+        "p99_ms": 0.25372546,
+        "max_ms": 0.256849
+      },
+      "dsd": {
+        "p50_ms": 4.0035185,
+        "p95_ms": 4.4671533,
+        "p99_ms": 5.01998341,
+        "max_ms": 5.233423
+      },
+      "total": {
+        "p50_ms": 4.184592,
+        "p95_ms": 4.64412785,
+        "p99_ms": 5.19826128,
+        "max_ms": 5.411733
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_lin_2048.caf",
+      "profile": "ca.multistage.32",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 102.7953736,
+      "single_core_load_max_pct": 111.7943958,
+      "dsp": {
+        "p50_ms": 0.1776335,
+        "p95_ms": 0.30964105,
+        "p99_ms": 0.51468029,
+        "max_ms": 0.696824
+      },
+      "dsd": {
+        "p50_ms": 3.639523,
+        "p95_ms": 5.09395615,
+        "p99_ms": 5.722542,
+        "max_ms": 6.176709
+      },
+      "total": {
+        "p50_ms": 3.8381485,
+        "p95_ms": 5.2820736,
+        "p99_ms": 5.96725978,
+        "max_ms": 6.489652
+      },
+      "deadline_pass_p99_and_max": false
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_lin_2048.caf",
+      "profile": "ca.feedback.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 59.27541775,
+      "single_core_load_max_pct": 67.47839191,
+      "dsp": {
+        "p50_ms": 0.1764415,
+        "p95_ms": 0.2866923,
+        "p99_ms": 1.20352578,
+        "max_ms": 2.159295
+      },
+      "dsd": {
+        "p50_ms": 1.7399105,
+        "p95_ms": 2.33774245,
+        "p99_ms": 2.77004863,
+        "max_ms": 2.986705
+      },
+      "total": {
+        "p50_ms": 1.946263,
+        "p95_ms": 2.71200535,
+        "p99_ms": 3.44093128,
+        "max_ms": 3.917113
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x16_min_2048.caf",
+      "profile": "none",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 41.66740283,
+      "single_core_load_max_pct": 45.06184512,
+      "dsp": {
+        "p50_ms": 0.20503,
+        "p95_ms": 1.95222035,
+        "p99_ms": 2.41878801,
+        "max_ms": 2.615835
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.20503,
+        "p95_ms": 1.95222035,
+        "p99_ms": 2.41878801,
+        "max_ms": 2.615835
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_24_tpdf",
+      "caf": "x16_min_2048.caf",
+      "profile": "none",
+      "eq": "amir",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 19.72191414,
+      "single_core_load_max_pct": 38.99011922,
+      "dsp": {
+        "p50_ms": 0.2049395,
+        "p95_ms": 0.29955465,
+        "p99_ms": 1.14485488,
+        "max_ms": 2.263372
+      },
+      "dsd": {
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      "total": {
+        "p50_ms": 0.2049395,
+        "p95_ms": 0.29955465,
+        "p99_ms": 1.14485488,
+        "max_ms": 2.263372
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_min_2048.caf",
+      "profile": "ca.ref.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 49.658846,
+      "single_core_load_max_pct": 66.83952762,
+      "dsp": {
+        "p50_ms": 0.1974285,
+        "p95_ms": 0.35019155,
+        "p99_ms": 1.07788042,
+        "max_ms": 2.226286
+      },
+      "dsd": {
+        "p50_ms": 1.5789625,
+        "p95_ms": 1.84789495,
+        "p99_ms": 1.94262429,
+        "max_ms": 2.045703
+      },
+      "total": {
+        "p50_ms": 1.804088,
+        "p95_ms": 2.068175,
+        "p99_ms": 2.88269038,
+        "max_ms": 3.880027
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_min_2048.caf",
+      "profile": "ca.temporal.07",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 86.06639118,
+      "single_core_load_max_pct": 86.99457129,
+      "dsp": {
+        "p50_ms": 0.176407,
+        "p95_ms": 0.24641125,
+        "p99_ms": 0.25872192,
+        "max_ms": 0.261315
+      },
+      "dsd": {
+        "p50_ms": 4.2293445,
+        "p95_ms": 4.7265212,
+        "p99_ms": 4.81324259,
+        "max_ms": 4.87442
+      },
+      "total": {
+        "p50_ms": 4.404509,
+        "p95_ms": 4.9445103,
+        "p99_ms": 4.99614425,
+        "max_ms": 5.050025
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_min_2048.caf",
+      "profile": "ca.dynamic.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 95.59239101,
+      "single_core_load_max_pct": 115.0183297,
+      "dsp": {
+        "p50_ms": 0.1762365,
+        "p95_ms": 0.26337295,
+        "p99_ms": 0.3281951,
+        "max_ms": 0.348878
+      },
+      "dsd": {
+        "p50_ms": 4.0162555,
+        "p95_ms": 4.47429375,
+        "p99_ms": 5.33153503,
+        "max_ms": 6.501205
+      },
+      "total": {
+        "p50_ms": 4.202723,
+        "p95_ms": 4.65432185,
+        "p99_ms": 5.54912746,
+        "max_ms": 6.676801
+      },
+      "deadline_pass_p99_and_max": false
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_min_2048.caf",
+      "profile": "ca.multistage.32",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 69.62503814,
+      "single_core_load_max_pct": 69.85360758,
+      "dsp": {
+        "p50_ms": 0.176131,
+        "p95_ms": 0.2942427,
+        "p99_ms": 0.34218044,
+        "max_ms": 0.347165
+      },
+      "dsd": {
+        "p50_ms": 3.452593,
+        "p95_ms": 3.7704959,
+        "p99_ms": 3.86490062,
+        "max_ms": 3.8801
+      },
+      "total": {
+        "p50_ms": 3.6407425,
+        "p95_ms": 3.9618092,
+        "p99_ms": 4.04172557,
+        "max_ms": 4.054994
+      },
+      "deadline_pass_p99_and_max": true
+    },
+    {
+      "kind": "pcm_to_dsd256_dop",
+      "caf": "x16_min_2048.caf",
+      "profile": "ca.feedback.05",
+      "eq": "off",
+      "iterations": 64,
+      "block_budget_ms": 5.804988662,
+      "single_core_load_p99_pct": 60.1968199,
+      "single_core_load_max_pct": 89.33273262,
+      "dsp": {
+        "p50_ms": 0.1763065,
+        "p95_ms": 0.2508369,
+        "p99_ms": 0.28224177,
+        "max_ms": 0.311802
+      },
+      "dsd": {
+        "p50_ms": 1.6083785,
+        "p95_ms": 2.16394285,
+        "p99_ms": 3.28721666,
+        "max_ms": 4.923338
+      },
+      "total": {
+        "p50_ms": 1.792021,
+        "p95_ms": 2.33829665,
+        "p99_ms": 3.49441857,
+        "max_ms": 5.185755
+      },
+      "deadline_pass_p99_and_max": true
+    }
+  ],
+  "limitations": [
+    "host-specific Sandbox timing, not VM42 timing unless run on VM42",
+    "no ALSA/WASAPI driver or physical DAC in loop",
+    "single-core block occupancy estimate, not OS scheduler CPU percentage",
+    "NR excluded: offline prototype",
+    "48 kHz CAF standby"
+  ],
+  "generated_at": "2026-11-17T09:34:03Z",
+  "host_facts": {
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "architecture": "x86_64",
+    "isa_flags": {
+      "sse2": true,
+      "ssse3": true,
+      "sse4_1": true,
+      "sse4_2": true,
+      "avx": true,
+      "avx2": true,
+      "fma": true
+    }
+  },
+  "source_sha256": {
+    "dsp-evolution/experiments/bench_phase5_resources.cpp": "d4ae6b0c977756ffa237e6f6fb9e5c3827c174960f9a35514c475d90e0b9bb6d",
+    "dsp-evolution/src/dsp.hpp": "865ddc2f064624b9a35c1a176f3aeada15725da0ee369a58aa2ab34e37314663",
+    "dsp-evolution/src/dsd_stream.hpp": "156797dd41ff10176d85f34d521559b624459259d72896d3f76f0fe91cec36db",
+    "dsp-evolution/src/dsd_modulator_profiles.hpp": "171255c2139c07d7661a8458e347e415dc5848b2c5b55d17d1d5354be91d3527",
+    "dsp-evolution/src/adaptive_stereo_sse2.hpp": "0d2325613af6b8b8c001f4f62b385dc211959925b9e08ab86dec6b81d5277b12",
+    "dsp-evolution/src/dsd_modulators_stereo_sse2.hpp": "e7ad7042d1f42db1b1406222aa9b8dd7af0ad2be4442259de4d0a0f8fee6eae5"
+  },
+  "caf_sha256": {
+    "x16_lin_2048.caf": "ab431dacd0242ff32d1075ac6cb8d378637f610aba94dd35baaaec5974972a1d",
+    "x16_min_2048.caf": "293b2407eccda908b65880965769f1db95248f1877f3e627d594fc3df3a6fc08",
+    "x8_lin_1024.caf": "8808089e41a9730fb3eb1e8314151316a5a7bb54275c109d2ed72b090672bcba",
+    "x8_lin_4096.caf": "4e1b05a8bedf95451d664fa3f3322d79b5b0cade1966731404fba927b7aaeb1e",
+    "x8_min_1024.caf": "f2debfc228ad34816490fe15333526bd4d6eb3ea46d01c6b6b77c0eabc6c3909"
+  },
+  "all_rows_within_block_budget": false,
+  "qualification_scope": "host-specific synthetic C++ Sandbox timing; not VM42 or native audio certification",
+  "state": "complete",
+  "release_qualified": false
+}

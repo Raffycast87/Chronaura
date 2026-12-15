@@ -1,0 +1,20 @@
+RUN ca.ref.05 352800 5s
+RESULT profile=ca.ref.05 input_rate=352800 audio_s=5 wall_s=1.297540294 realtime_factor=0.2595080588 frames=1764000 dop_frames=3528000 max_v=1.37602564603 max_state=2344.73310984 lookahead_ms=0 dop_marker_check=PASS
+RUN ca.temporal.07 352800 5s
+RESULT profile=ca.temporal.07 input_rate=352800 audio_s=5 wall_s=3.855672867 realtime_factor=0.7711345734 frames=1764000 dop_frames=3528000 max_v=1.63651168456 max_state=9.87767266338 lookahead_ms=1.49996456916 dop_marker_check=PASS
+RUN ca.dynamic.05 352800 5s
+RESULT profile=ca.dynamic.05 input_rate=352800 audio_s=5 wall_s=3.607082925 realtime_factor=0.721416585 frames=1764000 dop_frames=3528000 max_v=1.4954805933 max_state=4.5457639876 lookahead_ms=1.49996456916 dop_marker_check=PASS
+RUN ca.multistage.32 352800 5s
+RESULT profile=ca.multistage.32 input_rate=352800 audio_s=5 wall_s=2.949089092 realtime_factor=0.5898178184 frames=1764000 dop_frames=3528000 max_v=0.557442051974 max_state=1.35598799598 lookahead_ms=0 dop_marker_check=PASS
+RUN ca.feedback.05 352800 5s
+RESULT profile=ca.feedback.05 input_rate=352800 audio_s=5 wall_s=1.546976327 realtime_factor=0.3093952654 frames=1764000 dop_frames=3528000 max_v=0.312054416502 max_state=0.219431070779 lookahead_ms=0 dop_marker_check=PASS
+RUN ca.ref.05 705600 5s
+RESULT profile=ca.ref.05 input_rate=705600 audio_s=5 wall_s=1.395792717 realtime_factor=0.2791585434 frames=3528000 dop_frames=3528000 max_v=1.37873559387 max_state=2379.02855852 lookahead_ms=0 dop_marker_check=PASS
+RUN ca.temporal.07 705600 5s
+RESULT profile=ca.temporal.07 input_rate=705600 audio_s=5 wall_s=4.118828921 realtime_factor=0.8237657842 frames=3528000 dop_frames=3528000 max_v=1.63688392916 max_state=13.6987430759 lookahead_ms=1.49996456916 dop_marker_check=PASS
+RUN ca.dynamic.05 705600 5s
+RESULT profile=ca.dynamic.05 input_rate=705600 audio_s=5 wall_s=4.178244102 realtime_factor=0.8356488204 frames=3528000 dop_frames=3528000 max_v=1.50360938759 max_state=4.88373302366 lookahead_ms=1.49996456916 dop_marker_check=PASS
+RUN ca.multistage.32 705600 5s
+RESULT profile=ca.multistage.32 input_rate=705600 audio_s=5 wall_s=2.998687583 realtime_factor=0.5997375166 frames=3528000 dop_frames=3528000 max_v=0.557499250184 max_state=1.4406152257 lookahead_ms=0 dop_marker_check=PASS
+RUN ca.feedback.05 705600 5s
+RESULT profile=ca.feedback.05 input_rate=705600 audio_s=5 wall_s=1.438377286 realtime_factor=0.2876754572 frames=3528000 dop_frames=3528000 max_v=0.312094862267 max_state=1.91953771357 lookahead_ms=0 dop_marker_check=PASS

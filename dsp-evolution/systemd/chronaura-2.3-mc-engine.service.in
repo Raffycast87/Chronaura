@@ -1,0 +1,27 @@
+[Unit]
+Description=ChronAura 2.3 RC3 DSP Multichannel Engine (MC-ENG-01, separate binary)
+After=sound.target systemd-udev-settle.service
+# Mutual exclusion with the qualified stereo engine: never both at once.
+Conflicts=chronaura-2.3-engine.service mpd.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/opt/chronaura-2.3/bin/chronaura_mc_engine --config /etc/chronaura-2.3/chronaura-mc.conf --status /run/chronaura-mc/status.json
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=8
+LimitRTPRIO=80
+LimitMEMLOCK=infinity
+Nice=-5
+Group=@STUDIO_GROUP@
+UMask=0007
+RuntimeDirectory=chronaura-mc
+RuntimeDirectoryMode=0770
+RuntimeDirectoryPreserve=yes
+RestartPreventExitStatus=75 78
+
+[Install]
+WantedBy=multi-user.target

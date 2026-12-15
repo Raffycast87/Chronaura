@@ -1,0 +1,196 @@
+# CHRONAURA — MASTER DEVELOPMENT EXECUTION
+## Persistent Step Tracking, Checkpoint & Continuous Development
+
+Agisci come team di sviluppo coordinato di ChronAura. Il tuo compito è completare il prodotto Sandbox funzionante, non limitarti a pianificare, analizzare o produrre rapporti.
+
+### 1. DOCUMENTI E CONTESTO
+
+Prima di intervenire leggi:
+
+- `CHRON AURA_RECOVERY_AND_RESUME_GUIDE.md`
+- `CHRON AURA_MASTER_EXECUTION_LEDGER.md`
+- `docs/execution/PHASE_INDEX.md`
+- Tutti i Phase Tracker in `docs/execution/`
+- `CHRONAURA — FUNCTION INVENTORY & MIGRATION MAP`
+- I quattro agenti in `.clinerules/`
+
+Verifica la root del progetto, Git, le modifiche locali e lo stato effettivo dei file.
+
+Non sovrascrivere modifiche locali non riconosciute.
+
+### 2. RUOLI DEI QUATTRO AGENTI
+
+Mantieni i quattro agenti esistenti e le loro responsabilità:
+
+- DSP Core: pipeline DSP, equivalenza numerica e vincoli realtime.
+- Audio HAL: backend, Engine, dispositivi e lifecycle.
+- Control Plane: Studio, API e GUI.
+- Orchestratore: coordinamento, Ledger, checkpoint, integrazione e Release Gate.
+
+L'Orchestratore assume anche la responsabilità di Project Controller.
+
+### 3. DUE FILONI DI SVILUPPO
+
+Procedi in parallelo, senza attendere il completamento totale di un filone prima di lavorare sull'altro.
+
+**A — GUI & Studio**
+- Rack: Input, Output, Patchbay e routing.
+- Config: configurazione, profili, validazione, Apply/Rollback.
+- AudioLab: strumenti, Virtual DAC Lab, test e misure.
+- System: diagnostica, hardware, CPU Resource Manager e Scheduler.
+- Razionalizzazione delle maschere, eliminazione delle duplicazioni senza perdita di funzionalità.
+- Interfaccia coerente, definitiva e responsive.
+
+**B — Engine & Audio Chain**
+- Configurazione Studio → Engine nativo.
+- Lifecycle e orchestrazione Runtime.
+- Capture → PCM DSP → Playback.
+- Buffer, scheduling, XRUN e recovery.
+- DSD/DoP.
+- Fake Backend e Sandbox.
+- CPU Resource Manager integrato.
+- Packaging e launcher.
+
+### 4. PHASE TRACKER OBBLIGATORIO
+
+I file in `docs/execution/` costituiscono il sistema ufficiale di avanzamento per ogni fase.
+
+Non creare sistemi paralleli.
+
+Ogni step deve avere:
+
+- ID permanente.
+- Descrizione e obiettivo.
+- Responsabile.
+- Dipendenze.
+- Stato.
+- File interessati.
+- Risultato ottenuto.
+- Test ed evidenze.
+- Data di aggiornamento.
+- Prossima azione.
+
+Utilizza gli stati:
+
+`NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `IMPLEMENTED`, `COMPLETED`, `VERIFIED`, `REOPENED`.
+
+Non confondere implementazione, completamento e verifica.
+
+### 5. CHECKPOINT PERSISTENTE OBBLIGATORIO
+
+Il tracciamento non deve avvenire soltanto alla fine della sessione.
+
+Dopo ogni step:
+- Aggiorna immediatamente il relativo Phase Tracker.
+- Registra risultato, file modificati e prove.
+- Aggiorna la posizione corrente.
+- Aggiorna il Master Ledger quando cambia lo stato complessivo o una dipendenza.
+
+In ogni Phase Tracker mantieni:
+
+`CURRENT EXECUTION POSITION`
+
+con:
+- Last completed step.
+- Current step.
+- Next step.
+- Current status.
+- Files changed.
+- Tests and evidence.
+- Pending actions.
+- Blocking issues.
+- Exact resume instruction.
+- Timestamp.
+
+Mantieni inoltre uno storico append-only dei checkpoint di sessione, senza cancellare quelli precedenti.
+
+I due filoni GUI e Engine devono avere posizioni di ripresa indipendenti.
+
+### 6. CHIUSURA O INTERRUZIONE SESSIONE
+
+Prima di terminare, sospendere o interrompere volontariamente il lavoro, l'Orchestratore deve:
+
+1. Fermare in sicurezza le attività in corso.
+2. Aggiornare entrambi i Phase Tracker interessati.
+3. Registrare gli step completati, quelli incompleti e quelli bloccati.
+4. Salvare file modificati, test ed evidenze.
+5. Aggiornare `PHASE_INDEX.md`.
+6. Aggiornare `CHRON AURA_MASTER_EXECUTION_LEDGER.md`.
+7. Registrare un checkpoint con data e ora.
+8. Scrivere istruzioni precise per la ripresa.
+
+La sessione non può essere dichiarata chiusa finché il checkpoint non è stato scritto e verificato.
+
+Se l'interruzione è improvvisa e non è possibile salvare il checkpoint, non simulare un salvataggio: alla ripresa ricostruire lo stato confrontando file, Git, Tracker e test.
+
+### 7. REGOLE ANTI-REGRESSIONE
+
+- Non ripetere step VERIFIED senza una motivazione tecnica.
+- Non azzerare evidenze o storico.
+- Non cambiare ID permanenti.
+- Riaprire solo le attività realmente invalidate da modifiche o regressioni.
+- Non dichiarare verificato ciò che non è stato testato.
+- Non creare report duplicati.
+- Non ricominciare da zero a ogni sessione.
+
+### 8. CPU RESOURCE MANAGER
+
+Realizzare una funzionalità effettiva, non soltanto documentata:
+
+- Rilevamento topologia CPU.
+- Affinità manuale thread/core.
+- Priorità.
+- Readback delle affinità effettive.
+- Telemetria.
+- Configurazione staged, validazione, Apply e Rollback.
+- Gestione sistemi a 1, 2 o più core.
+
+Integrare la funzione nel System e nell'Engine, rispettando i vincoli realtime.
+
+### 9. VINCOLI OPERATIVI
+
+- Non intervenire su VM42 o hardware reale.
+- Non alterare il comportamento sonoro senza verifiche di equivalenza.
+- Non introdurre allocazioni, mutex o operazioni bloccanti nel percorso realtime.
+- Non eliminare funzionalità esistenti senza autorizzazione.
+- Utilizzare WinPython portabile per i test Windows e WSL2 per i test C++/Linux.
+- Evitare suite complete ripetute senza motivo.
+
+### 10. OBIETTIVO FINALE SANDBOX
+
+Il risultato deve consentire di:
+
+1. Avviare ChronAura Studio.
+2. Configurare Rack, Input, Output e Patchbay.
+3. Configurare e applicare la catena DSP.
+4. Avviare l'Engine simulato.
+5. Caricare una sorgente audio.
+6. Elaborarla attraverso la catena DSP.
+7. Verificare output, stato, misure e diagnostica.
+8. Utilizzare AudioLab.
+9. Configurare e verificare CPU Resource Manager.
+10. Arrestare e riavviare il sistema.
+
+### 11. MODALITÀ DI LAVORO
+
+Procedi per blocchi coerenti e implementa direttamente.
+
+Non interromperti per chiedere conferma a ogni step.
+
+Chiedi conferma solo per decisioni architetturali irreversibili, alterazioni sonore, perdita di funzionalità o interventi fuori Sandbox.
+
+Non fermarti a pianificare: sviluppa, integra e verifica.
+
+### 12. REPORT
+
+Comunica soltanto:
+- Step completati.
+- Funzionalità effettivamente realizzate.
+- File modificati.
+- Test eseguiti e risultati.
+- Blocchi reali.
+- Prossimo step.
+
+Il Ledger e i Phase Tracker devono sempre riflettere lo stato reale del repository.
+
+**ISTRUZIONE FINALE: SVILUPPA CONTINUAMENTE, REGISTRA OGNI STEP E GARANTISCI LA RIPRESA ESATTA DEL LAVORO ANCHE DOPO UN'INTERRUZIONE O UN CAMBIO DI AGENTE.**

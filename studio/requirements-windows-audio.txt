@@ -1,0 +1,4 @@
+# Optional, read-only fallback inventory for Windows Studio.
+# The native chronaura_wasapi_probe.exe provides persistent IMMDevice IDs and
+# is preferred whenever CHRONAURA_WASAPI_PROBE or the packaged probe is present.
+sounddevice>=0.4.7

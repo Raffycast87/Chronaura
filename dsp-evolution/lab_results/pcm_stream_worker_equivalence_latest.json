@@ -1,0 +1,12 @@
+{
+  "schema": "chronaura-pcm-stream-equivalence/1",
+  "status": "PASS",
+  "input_frames": 2049,
+  "output_frames": 17416,
+  "block_sizes": "irregular 1..256 frames",
+  "caf": "x8_lin_1024.caf",
+  "eq": "amir",
+  "gain_db": 0,
+  "bit_exact": true,
+  "stream_worker_report": "{\"status\":\"PASS\",\"input_frames\":2049,\"output_frames\":17416,\"tail_frames_in\":128,\"mode\":\"continuous_pcm_blocks\"}"
+}

@@ -1,0 +1,169 @@
+{
+  "schema": "chronaura-dsd-nonlinear-endurance-soak/1",
+  "timestamp_utc": "2026-11-17T15:41:27Z",
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "environment": "KVM virtual machine",
+    "machine": "x86_64"
+  },
+  "method": {
+    "path": "Dsd256DoPStreamEncoder; stereo state; halfband cascade + one-bit modulator + DoP256 packing",
+    "input": "deterministic 997 Hz and 19.003 kHz stereo tones, slow envelope, deterministic low-level PRNG noise, 50 ms burst every 7 seconds",
+    "input_peak_nominal": "below 0.5 FS; no 0 dBFS overload stimulus",
+    "block_frames": 1024,
+    "state_diagnostics": "full per-sample internal state tracking for ca.ref.05 in this endurance executable",
+    "checks": [
+      "no unexpected modulator faults",
+      "finite state and quantizer",
+      "DoP marker alternation 0x05/0xFA",
+      "DoP padding bytes zero",
+      "frame counts exact"
+    ]
+  },
+  "runs": [
+    {
+      "profile": "ca.ref.05",
+      "input_rate_hz": 352800,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 120,
+      "host_wall_s": 33.532196,
+      "realtime_factor": 0.279434964233,
+      "max_quantizer_v": 1.38921393113,
+      "max_internal_state": 3625.55171697,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.temporal.07",
+      "input_rate_hz": 352800,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 30,
+      "host_wall_s": 23.263858,
+      "realtime_factor": 0.775461939533,
+      "max_quantizer_v": 1.64476529439,
+      "max_internal_state": 13.0302902882,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "input_rate_hz": 352800,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 30,
+      "host_wall_s": 21.892208,
+      "realtime_factor": 0.7297402503,
+      "max_quantizer_v": 1.51533734236,
+      "max_internal_state": 3.93775858698,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.multistage.32",
+      "input_rate_hz": 352800,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 30,
+      "host_wall_s": 17.954132,
+      "realtime_factor": 0.598471053767,
+      "max_quantizer_v": 0.565366110001,
+      "max_internal_state": 1.39926904339,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.feedback.05",
+      "input_rate_hz": 352800,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 30,
+      "host_wall_s": 8.801935,
+      "realtime_factor": 0.293397817067,
+      "max_quantizer_v": 0.31773185797,
+      "max_internal_state": 0.974276390516,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.ref.05",
+      "input_rate_hz": 705600,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 120,
+      "host_wall_s": 33.400091,
+      "realtime_factor": 0.27833408765,
+      "max_quantizer_v": 1.39169447953,
+      "max_internal_state": 3447.59926493,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.temporal.07",
+      "input_rate_hz": 705600,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 30,
+      "host_wall_s": 23.737673,
+      "realtime_factor": 0.7912557761,
+      "max_quantizer_v": 1.63688392916,
+      "max_internal_state": 15.1494736114,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "input_rate_hz": 705600,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 30,
+      "host_wall_s": 22.253616,
+      "realtime_factor": 0.741787202733,
+      "max_quantizer_v": 1.51427700387,
+      "max_internal_state": 3.8891375319,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.multistage.32",
+      "input_rate_hz": 705600,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 30,
+      "host_wall_s": 17.368937,
+      "realtime_factor": 0.578964562,
+      "max_quantizer_v": 0.56340947918,
+      "max_internal_state": 1.50311420832,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    },
+    {
+      "profile": "ca.feedback.05",
+      "input_rate_hz": 705600,
+      "dsd_clock_rate_hz": 11289600,
+      "audio_duration_s": 30,
+      "host_wall_s": 8.836157,
+      "realtime_factor": 0.2945385795,
+      "max_quantizer_v": 0.318258761118,
+      "max_internal_state": 1.11390310701,
+      "faults": 0,
+      "dop_marker_check": "PASS",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "matrix_runs": 10,
+    "pass": 10,
+    "unexpected_faults": 0,
+    "reference_profile_duration_s_per_rate": 120,
+    "other_profiles_duration_s_per_rate": 30
+  },
+  "limitations": [
+    "This is a nonlinear soak test under one deterministic bounded stimulus, not a proof of global nonlinear stability for arbitrary inputs.",
+    "Only ca.ref.05 was soaked for 120 seconds per rate; the other four profiles were soaked for 30 seconds per rate.",
+    "The 0 dBFS guard test is separate; this soak does not authorize full-scale operation.",
+    "Timings are from AMD EPYC/KVM and cannot qualify the Celeron VM42.",
+    "A longer multi-hour soak and target-hardware scheduler/audio-device test remain necessary."
+  ]
+}

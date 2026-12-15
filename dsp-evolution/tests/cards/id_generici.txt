@@ -1,0 +1,4 @@
+ 2 [Audio          ]: USB-Audio - USB Audio
+                      TOPPING E30 at usb-0000:00:14.0-3, high speed
+ 3 [XFiHD          ]: USB-Audio - USB Audio
+                      Creative Technology Ltd Sound Blaster X-Fi HD at usb-0000:00:14.0-1, high speed

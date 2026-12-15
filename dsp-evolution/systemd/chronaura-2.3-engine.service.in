@@ -1,0 +1,27 @@
+[Unit]
+Description=ChronAura 2.3 RC3 DSP Engine (source lineage Revision L)
+After=sound.target systemd-udev-settle.service
+Conflicts=mpd.service chronaura-2.3-mc-engine.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/opt/chronaura-2.3/bin/chronaura --config /etc/chronaura-2.3/chronaura.conf
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=8
+LimitRTPRIO=80
+LimitMEMLOCK=infinity
+Nice=-5
+Group=@STUDIO_GROUP@
+UMask=0007
+Environment=CHRONAURA_ENGINE_LAB_LOCK=/run/chronaura-2.3/engine-lab.lock
+RuntimeDirectory=chronaura-2.3
+RuntimeDirectoryMode=0770
+RuntimeDirectoryPreserve=yes
+RestartPreventExitStatus=75
+
+[Install]
+WantedBy=multi-user.target

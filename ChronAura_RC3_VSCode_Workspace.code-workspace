@@ -1,0 +1,10 @@
+{
+  "folders": [{ "path": "." }],
+  "settings": {
+    "python.analysis.extraPaths": ["${workspaceFolder}/studio"],
+    "python.testing.unittestEnabled": true,
+    "python.testing.unittestArgs": ["-v", "-s", "tests/virtual_dac_lab", "-p", "test_*.py"],
+    "files.encoding": "utf8",
+    "editor.rulers": [100]
+  }
+}

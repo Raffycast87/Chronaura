@@ -1,0 +1,266 @@
+{
+  "schema": "chronaura-dsd-profile-comparison/1",
+  "status": "EXPERIMENTAL",
+  "source_report": "dsp-evolution/lab_results/playback_dsd_signal_stress_minus6_2026-11-17/dsd_signal_stress_results.json",
+  "source_report_sha256": "66aebad8d3391d9ab58220ea1ea7b1884e4ff86f32693a7940e62568967a83f3",
+  "profiles": [
+    "ca.dynamic.05",
+    "ca.feedback.05",
+    "ca.multistage.32",
+    "ca.ref.05",
+    "ca.temporal.07"
+  ],
+  "rates_oversampling": [
+    8,
+    16
+  ],
+  "runs": [
+    {
+      "profile": "ca.ref.05",
+      "oversampling": 8,
+      "input_rate_hz": 352800,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.3062972944,
+      "max_abs_internal_state": 2616.246823,
+      "max_abs_quantizer_input_v": 1.421607345,
+      "tone_1khz_minus6_db_error_percent": 0.0001607209269449683,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.693953114385167,
+        "rosa": 0.6941980764050589,
+        "marrone": 0.6933007864910015
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.0012503360861995194,
+        "rosa": 0.0007171538575845176,
+        "marrone": 0.00024615793915226994
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.temporal.07",
+      "oversampling": 8,
+      "input_rate_hz": 352800,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.758732547,
+      "max_abs_internal_state": 6.505996176,
+      "max_abs_quantizer_input_v": 1.68143159,
+      "tone_1khz_minus6_db_error_percent": 0.00016761701644441018,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.7881104369650878,
+        "rosa": 0.7873175211047727,
+        "marrone": 0.7871514848280705
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.0012605630307179455,
+        "rosa": 0.0007361819589021107,
+        "marrone": 0.000245998265099331
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "oversampling": 8,
+      "input_rate_hz": 352800,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.7052746063,
+      "max_abs_internal_state": 1.363934005,
+      "max_abs_quantizer_input_v": 1.520115478,
+      "tone_1khz_minus6_db_error_percent": 2.031235932786757e-05,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.7160187800911982,
+        "rosa": 0.7179164400656962,
+        "marrone": 0.7148972389538336
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.0012605588519825333,
+        "rosa": 0.000736154452753682,
+        "marrone": 0.00024600615931397754
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.multistage.32",
+      "oversampling": 8,
+      "input_rate_hz": 352800,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.560550553,
+      "max_abs_internal_state": 1.34513588,
+      "max_abs_quantizer_input_v": 0.5788148477,
+      "tone_1khz_minus6_db_error_percent": 0.00011330024378697345,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.5501077435100367,
+        "rosa": 0.5426439390416331,
+        "marrone": 0.5290594653796642
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.0008261517494022993,
+        "rosa": 0.0004738001299013239,
+        "marrone": 0.0001626430413312371
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.feedback.05",
+      "oversampling": 8,
+      "input_rate_hz": 352800,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.2770075,
+      "max_abs_internal_state": 2.075861088,
+      "max_abs_quantizer_input_v": 0.3239413419,
+      "tone_1khz_minus6_db_error_percent": 0.00016235075537274213,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.2913632152551825,
+        "rosa": 0.28587326113998407,
+        "marrone": 0.26104782608161436
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.001250334099608653,
+        "rosa": 0.0007171588198443689,
+        "marrone": 0.0002461552353087992
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.ref.05",
+      "oversampling": 16,
+      "input_rate_hz": 705600,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.2670914449,
+      "max_abs_internal_state": 2467.632708,
+      "max_abs_quantizer_input_v": 1.418643645,
+      "tone_1khz_minus6_db_error_percent": 0.0003288568102721712,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.6935391722061459,
+        "rosa": 0.6938035479768121,
+        "marrone": 0.6926941909270491
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.0012499692871235806,
+        "rosa": 0.0007171683988012291,
+        "marrone": 0.0002462669254135233
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.temporal.07",
+      "oversampling": 16,
+      "input_rate_hz": 705600,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.7319388354,
+      "max_abs_internal_state": 12.06407523,
+      "max_abs_quantizer_input_v": 1.65869885,
+      "tone_1khz_minus6_db_error_percent": -0.0006292032497023925,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.787610001104872,
+        "rosa": 0.7889358020351508,
+        "marrone": 0.7868663475505184
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.00126066023357047,
+        "rosa": 0.0007356440761311145,
+        "marrone": 0.0002459629867945492
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "oversampling": 16,
+      "input_rate_hz": 705600,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.7217172088,
+      "max_abs_internal_state": 3.619185237,
+      "max_abs_quantizer_input_v": 1.520998485,
+      "tone_1khz_minus6_db_error_percent": 0.00033328048478775685,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.7167382239292223,
+        "rosa": 0.716935302241943,
+        "marrone": 0.7159179836240321
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.0012606582879544478,
+        "rosa": 0.00073563396221673,
+        "marrone": 0.00024591323830853626
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.multistage.32",
+      "oversampling": 16,
+      "input_rate_hz": 705600,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.5618812544,
+      "max_abs_internal_state": 1.414003831,
+      "max_abs_quantizer_input_v": 0.5813817755,
+      "tone_1khz_minus6_db_error_percent": 0.00032234734805847154,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.5507431928079126,
+        "rosa": 0.5441400474127562,
+        "marrone": 0.5282182298445097
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.0008259240068465141,
+        "rosa": 0.00047383889717478154,
+        "marrone": 0.000162655727818219
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    },
+    {
+      "profile": "ca.feedback.05",
+      "oversampling": 16,
+      "input_rate_hz": 705600,
+      "dsd_rate_hz": 11289600,
+      "gain_db": -6.0,
+      "compute_to_audio_factor": 0.2754664074,
+      "max_abs_internal_state": 0.5217287148,
+      "max_abs_quantizer_input_v": 0.3239064253,
+      "tone_1khz_minus6_db_error_percent": -0.0001543793881175759,
+      "ultrasonic_100khz_5mhz_power": {
+        "bianco": 0.2923754135500046,
+        "rosa": 0.2853114803776761,
+        "marrone": 0.26276536083930774
+      },
+      "inband_20hz_20khz_total_power": {
+        "bianco": 0.001249966695073089,
+        "rosa": 0.0007171935363300257,
+        "marrone": 0.0002462756302225541
+      },
+      "dop_marker_ok": true,
+      "exit_code": 0,
+      "fault": null
+    }
+  ],
+  "spectral_method": "Welch PSD; integrated 20 Hz–20 kHz and 100 kHz–5 MHz on decoded 1-bit stream. HF power is a measured band integral; in-band power includes wanted signal and the HF/in-band ratio must not be read as pure quantization-noise ratio.",
+  "state_interpretation": "max_abs_internal_state is a profile-internal numeric diagnostic; its scale differs by modulator architecture and is not a universal stability threshold. Reference profile state peak is notably larger and must be investigated separately.",
+  "stability_claim": "No unexpected finite-test faults at -6 dB in this stimulus suite. This does not prove global nonlinear/adaptive modulator stability.",
+  "host_note": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64"
+  }
+}

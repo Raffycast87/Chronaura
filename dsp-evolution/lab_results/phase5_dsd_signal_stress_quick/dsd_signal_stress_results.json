@@ -1,0 +1,3581 @@
+{
+  "title": "ChronAura DSD256 signal stress laboratory",
+  "date": "2026-11-17T09:38:19Z",
+  "host_note": "Offline software host; timings are not VM42 certification.",
+  "pcm_source_rate": 44100,
+  "dsd_rate": 11289600,
+  "duration_per_segment_s": 0.02,
+  "guard_s": 0.003,
+  "gain_db_sweep": [
+    -6.0,
+    0.0
+  ],
+  "segments": [
+    {
+      "name": "silence",
+      "start": 0,
+      "end": 882,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "DC +0.10",
+      "start": 1014,
+      "end": 1896,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": 0.1,
+      "stress": false
+    },
+    {
+      "name": "DC -0.10",
+      "start": 2028,
+      "end": 2910,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": -0.1,
+      "stress": false
+    },
+    {
+      "name": "sine 1kHz -60dBFS",
+      "start": 3042,
+      "end": 3924,
+      "tone_hz": 1000.0,
+      "tone_amp": 0.001,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "sine 1kHz -20dBFS",
+      "start": 4056,
+      "end": 4938,
+      "tone_hz": 1000.0,
+      "tone_amp": 0.1,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "sine 1kHz -6dBFS",
+      "start": 5070,
+      "end": 5952,
+      "tone_hz": 1000.0,
+      "tone_amp": 0.5011872336272722,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "sine 19kHz -6dBFS",
+      "start": 6084,
+      "end": 6966,
+      "tone_hz": 19000.0,
+      "tone_amp": 0.5011872336272722,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "sine 20kHz -1dBFS",
+      "start": 7098,
+      "end": 7980,
+      "tone_hz": 20000.0,
+      "tone_amp": 0.8912509381337456,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "two-tone 19+20kHz",
+      "start": 8112,
+      "end": 8994,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "SMPTE 60Hz+7kHz",
+      "start": 9126,
+      "end": 10008,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "multitone 31 componenti",
+      "start": 10140,
+      "end": 11022,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "rumore bianco 20kHz LP",
+      "start": 11154,
+      "end": 12036,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "rumore rosa 20kHz LP",
+      "start": 12168,
+      "end": 13050,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "rumore marrone 20kHz LP",
+      "start": 13182,
+      "end": 14064,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "triangolare 1kHz",
+      "start": 14196,
+      "end": 15078,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "quadra band-limited 1kHz",
+      "start": 15210,
+      "end": 16092,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "dente di sega band-limited 1kHz",
+      "start": 16224,
+      "end": 17106,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "treno impulsi 20Hz",
+      "start": 17238,
+      "end": 18120,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "burst 10kHz",
+      "start": 18252,
+      "end": 19134,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "sweep log 20Hz-20kHz",
+      "start": 19266,
+      "end": 20148,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": false
+    },
+    {
+      "name": "sine 1kHz 0dBFS",
+      "start": 20280,
+      "end": 21162,
+      "tone_hz": 1000.0,
+      "tone_amp": 0.999,
+      "expected_mean": null,
+      "stress": true
+    },
+    {
+      "name": "quadra band-limited 0dBFS",
+      "start": 21294,
+      "end": 22176,
+      "tone_hz": null,
+      "tone_amp": null,
+      "expected_mean": null,
+      "stress": true
+    }
+  ],
+  "runs": [
+    {
+      "profile": "ca.ref.05",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": -6.0,
+      "input_peak": 0.5272972598231465,
+      "segment_input_peaks": {
+        "silence": 0.43646379538070496,
+        "DC +0.10": 0.05716993927861352,
+        "DC -0.10": 0.057169939278613566,
+        "sine 1kHz -60dBFS": 0.0005098958586523707,
+        "sine 1kHz -20dBFS": 0.050131037828825706,
+        "sine 1kHz -6dBFS": 0.251239213072148,
+        "sine 19kHz -6dBFS": 0.27029485614680276,
+        "sine 20kHz -1dBFS": 0.4779566762692528,
+        "two-tone 19+20kHz": 0.24036827606749775,
+        "SMPTE 60Hz+7kHz": 0.24055422297694617,
+        "multitone 31 componenti": 0.25109842507002617,
+        "rumore bianco 20kHz LP": 0.26105975982063606,
+        "rumore rosa 20kHz LP": 0.23227584184345149,
+        "rumore marrone 20kHz LP": 0.2080240157157238,
+        "triangolare 1kHz": 0.2506058243339214,
+        "quadra band-limited 1kHz": 0.26391168828037065,
+        "dente di sega band-limited 1kHz": 0.2505679509832998,
+        "treno impulsi 20Hz": 0.23903094126164762,
+        "burst 10kHz": 0.2415312851881986,
+        "sweep log 20Hz-20kHz": 0.27440640603913397,
+        "sine 1kHz 0dBFS": 0.5007762037968562,
+        "quadra band-limited 0dBFS": 0.5272972598231465
+      },
+      "wall_s": 0.15167664099999456,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.ref.05",
+        "input_rate": "352800",
+        "frames": "177408",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.148035144",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.2943880705",
+        "max_v": "1.41680883",
+        "max_state": "3317.871585",
+        "lookahead_ms": "0",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 3317.871585,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5005432393127706,
+        "right_density": 0.5003024454928752,
+        "max_input_peak": 0.5272972598231465,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.020804499706589014,
+            "expected_mean_l": 0.025059361681363614,
+            "dc_error_l": -3.170709564286056e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.025078335197138965,
+            "mean_r": -0.020804499706589014,
+            "expected_mean_l": -0.025059361681363614,
+            "dc_error_l": -1.89735157753515e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.00025288426578451195,
+            "expected_tone_amplitude": 0.0002505936168136361,
+            "tone_error_pct": 0.9140891136821594
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.02506083450801294,
+            "expected_tone_amplitude": 0.025059361681363614,
+            "tone_error_pct": 0.005877351019778487
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.1255953872335919,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": 0.0008484922722207244
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12561383763687659,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": 0.01553896796668841
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.22336167759686876,
+            "expected_tone_amplitude": 0.22334179607548155,
+            "tone_error_pct": 0.0089018364392901
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.0035098597163324735,
+            "mean_r": 0.004218474927200859
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.008625175769788633,
+            "mean_r": 0.007473676052127507
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0027791002801244506,
+            "mean_r": 0.002114773519935339
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.012168251824130562,
+            "mean_r": 0.011171761683846895
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.02324036449394909,
+            "mean_r": 0.021756701396193408
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.015733472103812127,
+            "mean_r": -0.014006222527320438
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2503437958385887,
+            "expected_tone_amplitude": 0.2503430231968225,
+            "tone_error_pct": 0.0003086332330370922
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -0.00024079381989539073
+      }
+    },
+    {
+      "profile": "ca.temporal.07",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": -6.0,
+      "input_peak": 0.5272972598231465,
+      "segment_input_peaks": {
+        "silence": 0.43646379538070496,
+        "DC +0.10": 0.05716993927861352,
+        "DC -0.10": 0.057169939278613566,
+        "sine 1kHz -60dBFS": 0.0005098958586523707,
+        "sine 1kHz -20dBFS": 0.050131037828825706,
+        "sine 1kHz -6dBFS": 0.251239213072148,
+        "sine 19kHz -6dBFS": 0.27029485614680276,
+        "sine 20kHz -1dBFS": 0.4779566762692528,
+        "two-tone 19+20kHz": 0.24036827606749775,
+        "SMPTE 60Hz+7kHz": 0.24055422297694617,
+        "multitone 31 componenti": 0.25109842507002617,
+        "rumore bianco 20kHz LP": 0.26105975982063606,
+        "rumore rosa 20kHz LP": 0.23227584184345149,
+        "rumore marrone 20kHz LP": 0.2080240157157238,
+        "triangolare 1kHz": 0.2506058243339214,
+        "quadra band-limited 1kHz": 0.26391168828037065,
+        "dente di sega band-limited 1kHz": 0.2505679509832998,
+        "treno impulsi 20Hz": 0.23903094126164762,
+        "burst 10kHz": 0.2415312851881986,
+        "sweep log 20Hz-20kHz": 0.27440640603913397,
+        "sine 1kHz 0dBFS": 0.5007762037968562,
+        "quadra band-limited 0dBFS": 0.5272972598231465
+      },
+      "wall_s": 0.39150213300001724,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.temporal.07",
+        "input_rate": "352800",
+        "frames": "177408",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.386484058",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.7685762517",
+        "max_v": "1.655122854",
+        "max_state": "5.337517623",
+        "lookahead_ms": "1.499964569",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 5.337517623,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5004412498308982,
+        "right_density": 0.5003626879847582,
+        "max_input_peak": 0.5272972598231465,
+        "segments": {
+          "silence": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.020804499706589014,
+            "expected_mean_l": 0.025059361681363614,
+            "dc_error_l": -3.170709564286056e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.025078335197138965,
+            "mean_r": -0.020804499706589014,
+            "expected_mean_l": -0.025059361681363614,
+            "dc_error_l": -1.89735157753515e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.00025297994646305134,
+            "expected_tone_amplitude": 0.0002505936168136361,
+            "tone_error_pct": 0.9522707241142347
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.025060741418370423,
+            "expected_tone_amplitude": 0.025059361681363614,
+            "tone_error_pct": 0.005505874508515696
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12559301512379578,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.0010402155661282109
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.1255745864454962,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.015713393515892626
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.22336152271734272,
+            "expected_tone_amplitude": 0.22334179607548155,
+            "tone_error_pct": 0.00883249002552322
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": 0.025388354351893884,
+            "mean_r": 0.027049171252366663
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.009820963938129035,
+            "mean_r": 0.007562252953486055
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0015611678864444125,
+            "mean_r": 0.0012290045063498567
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.020206605622418813,
+            "mean_r": 0.01768216393370019
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.025166912098497515,
+            "mean_r": 0.01909939435543696
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.005458551546220534,
+            "mean_r": 0.002491225350709169
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2503437490206344,
+            "expected_tone_amplitude": 0.2503430231968225,
+            "tone_error_pct": 0.00028993171155011765
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -7.856184613996842e-05
+      }
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": -6.0,
+      "input_peak": 0.5272972598231465,
+      "segment_input_peaks": {
+        "silence": 0.43646379538070496,
+        "DC +0.10": 0.05716993927861352,
+        "DC -0.10": 0.057169939278613566,
+        "sine 1kHz -60dBFS": 0.0005098958586523707,
+        "sine 1kHz -20dBFS": 0.050131037828825706,
+        "sine 1kHz -6dBFS": 0.251239213072148,
+        "sine 19kHz -6dBFS": 0.27029485614680276,
+        "sine 20kHz -1dBFS": 0.4779566762692528,
+        "two-tone 19+20kHz": 0.24036827606749775,
+        "SMPTE 60Hz+7kHz": 0.24055422297694617,
+        "multitone 31 componenti": 0.25109842507002617,
+        "rumore bianco 20kHz LP": 0.26105975982063606,
+        "rumore rosa 20kHz LP": 0.23227584184345149,
+        "rumore marrone 20kHz LP": 0.2080240157157238,
+        "triangolare 1kHz": 0.2506058243339214,
+        "quadra band-limited 1kHz": 0.26391168828037065,
+        "dente di sega band-limited 1kHz": 0.2505679509832998,
+        "treno impulsi 20Hz": 0.23903094126164762,
+        "burst 10kHz": 0.2415312851881986,
+        "sweep log 20Hz-20kHz": 0.27440640603913397,
+        "sine 1kHz 0dBFS": 0.5007762037968562,
+        "quadra band-limited 0dBFS": 0.5272972598231465
+      },
+      "wall_s": 0.3429245900000524,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.dynamic.05",
+        "input_rate": "352800",
+        "frames": "177408",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.339020016",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.6741875318",
+        "max_v": "1.513789655",
+        "max_state": "1.767866777",
+        "lookahead_ms": "1.499964569",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 1.767866777,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5004412498308982,
+        "right_density": 0.5003626879847582,
+        "max_input_peak": 0.5272972598231465,
+        "segments": {
+          "silence": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.020782355481249376,
+            "expected_mean_l": 0.025059361681363614,
+            "dc_error_l": -3.170709564286056e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.025056190971799328,
+            "mean_r": -0.020804499706589014,
+            "expected_mean_l": -0.025059361681363614,
+            "dc_error_l": 3.170709564286056e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0002505215397393575,
+            "expected_tone_amplitude": 0.0002505936168136361,
+            "tone_error_pct": -0.028762534016257835
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.025058259621918315,
+            "expected_tone_amplitude": 0.025059361681363614,
+            "tone_error_pct": -0.004397795360122636
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12559302633612593,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.0010312881480678548
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.1255746926633532,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.01562882133487875
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.22336135313271827,
+            "expected_tone_amplitude": 0.22334179607548155,
+            "tone_error_pct": 0.008756559488798388
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": 0.02543264280257316,
+            "mean_r": 0.0270713154777063
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.009820963938129035,
+            "mean_r": 0.007562252953486055
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0015168794357651384,
+            "mean_r": 0.0012511487316894936
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.020206605622418813,
+            "mean_r": 0.017660019708360553
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.025144767873157878,
+            "mean_r": 0.01909939435543696
+          },
+          "triangolare 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.0054806957715601715,
+            "mean_r": 0.002491225350709169
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2503437603025648,
+            "expected_tone_amplitude": 0.2503430231968225,
+            "tone_error_pct": 0.000294438300252331
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -7.856184613996842e-05
+      }
+    },
+    {
+      "profile": "ca.multistage.32",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": -6.0,
+      "input_peak": 0.5272972598231465,
+      "segment_input_peaks": {
+        "silence": 0.43646379538070496,
+        "DC +0.10": 0.05716993927861352,
+        "DC -0.10": 0.057169939278613566,
+        "sine 1kHz -60dBFS": 0.0005098958586523707,
+        "sine 1kHz -20dBFS": 0.050131037828825706,
+        "sine 1kHz -6dBFS": 0.251239213072148,
+        "sine 19kHz -6dBFS": 0.27029485614680276,
+        "sine 20kHz -1dBFS": 0.4779566762692528,
+        "two-tone 19+20kHz": 0.24036827606749775,
+        "SMPTE 60Hz+7kHz": 0.24055422297694617,
+        "multitone 31 componenti": 0.25109842507002617,
+        "rumore bianco 20kHz LP": 0.26105975982063606,
+        "rumore rosa 20kHz LP": 0.23227584184345149,
+        "rumore marrone 20kHz LP": 0.2080240157157238,
+        "triangolare 1kHz": 0.2506058243339214,
+        "quadra band-limited 1kHz": 0.26391168828037065,
+        "dente di sega band-limited 1kHz": 0.2505679509832998,
+        "treno impulsi 20Hz": 0.23903094126164762,
+        "burst 10kHz": 0.2415312851881986,
+        "sweep log 20Hz-20kHz": 0.27440640603913397,
+        "sine 1kHz 0dBFS": 0.5007762037968562,
+        "quadra band-limited 0dBFS": 0.5272972598231465
+      },
+      "wall_s": 0.3187129630000527,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.multistage.32",
+        "input_rate": "352800",
+        "frames": "177408",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.313650647",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.6237370821",
+        "max_v": "0.5775474782",
+        "max_state": "1.485620532",
+        "lookahead_ms": "0",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 1.485620532,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5004421305690837,
+        "right_density": 0.5002450213631854,
+        "max_input_peak": 0.5272972598231465,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.02038375942513591,
+            "mean_r": 0.016907116046812894,
+            "expected_mean_l": 0.020369013890205637,
+            "dc_error_l": 1.4745534930273724e-05
+          },
+          "DC -0.10": {
+            "mean_l": -0.020361615199796273,
+            "mean_r": -0.016907116046812894,
+            "expected_mean_l": -0.020369013890205637,
+            "dc_error_l": 7.398690409363834e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.00020534298488793966,
+            "expected_tone_amplitude": 0.00020369013890205638,
+            "tone_error_pct": 0.8114511555603832
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0203695830504052,
+            "expected_tone_amplitude": 0.020369013890205637,
+            "tone_error_pct": 0.002794245232640158
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.1020863155928233,
+            "expected_tone_amplitude": 0.10208689723347646,
+            "tone_error_pct": -0.0005697505447987972
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.1020929106887542,
+            "expected_tone_amplitude": 0.10208689723347646,
+            "tone_error_pct": 0.005890526052509948
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.181545636630543,
+            "expected_tone_amplitude": 0.18153902738505068,
+            "tone_error_pct": 0.0036406747284667418
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.0027569560547848135,
+            "mean_r": 0.0035098597163324735
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.006986503094655492,
+            "mean_r": 0.006056445630390735
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0023140715479920723,
+            "mean_r": 0.0017383216891615088
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.009909540839487583,
+            "mean_r": 0.009068060276581375
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.018922240552719863,
+            "mean_r": 0.017704308159039825
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.012766145908300762,
+            "mean_r": -0.011348915486563992
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.20348643794082208,
+            "expected_tone_amplitude": 0.2034864487631543,
+            "tone_error_pct": -5.318453533131873e-06
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -0.00019710920589832703
+      }
+    },
+    {
+      "profile": "ca.feedback.05",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": -6.0,
+      "input_peak": 0.5272972598231465,
+      "segment_input_peaks": {
+        "silence": 0.43646379538070496,
+        "DC +0.10": 0.05716993927861352,
+        "DC -0.10": 0.057169939278613566,
+        "sine 1kHz -60dBFS": 0.0005098958586523707,
+        "sine 1kHz -20dBFS": 0.050131037828825706,
+        "sine 1kHz -6dBFS": 0.251239213072148,
+        "sine 19kHz -6dBFS": 0.27029485614680276,
+        "sine 20kHz -1dBFS": 0.4779566762692528,
+        "two-tone 19+20kHz": 0.24036827606749775,
+        "SMPTE 60Hz+7kHz": 0.24055422297694617,
+        "multitone 31 componenti": 0.25109842507002617,
+        "rumore bianco 20kHz LP": 0.26105975982063606,
+        "rumore rosa 20kHz LP": 0.23227584184345149,
+        "rumore marrone 20kHz LP": 0.2080240157157238,
+        "triangolare 1kHz": 0.2506058243339214,
+        "quadra band-limited 1kHz": 0.26391168828037065,
+        "dente di sega band-limited 1kHz": 0.2505679509832998,
+        "treno impulsi 20Hz": 0.23903094126164762,
+        "burst 10kHz": 0.2415312851881986,
+        "sweep log 20Hz-20kHz": 0.27440640603913397,
+        "sine 1kHz 0dBFS": 0.5007762037968562,
+        "quadra band-limited 0dBFS": 0.5272972598231465
+      },
+      "wall_s": 0.13774537799997688,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.feedback.05",
+        "input_rate": "352800",
+        "frames": "177408",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.134072257",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.2666209656",
+        "max_v": "0.323849397",
+        "max_state": "1.221731082",
+        "lookahead_ms": "0",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 1.221731082,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5005432393127706,
+        "right_density": 0.5003024454928752,
+        "max_input_peak": 0.5272972598231465,
+        "segments": {
+          "silence": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.020804499706589014,
+            "expected_mean_l": 0.025059361681363614,
+            "dc_error_l": -3.170709564286056e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.025056190971799328,
+            "mean_r": -0.020804499706589014,
+            "expected_mean_l": -0.025059361681363614,
+            "dc_error_l": 3.170709564286056e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0002528419823728532,
+            "expected_tone_amplitude": 0.0002505936168136361,
+            "tone_error_pct": 0.8972158141159703
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.025058407933308872,
+            "expected_tone_amplitude": 0.025059361681363614,
+            "tone_error_pct": -0.0038059551031977
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12559281835768768,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.0011968835632369945
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12557553707595615,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.014956487910600114
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.22336167452567365,
+            "expected_tone_amplitude": 0.22334179607548155,
+            "tone_error_pct": 0.008900461329419684
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.0035098597163324735,
+            "mean_r": 0.004240619152540496
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.008603031544448997,
+            "mean_r": 0.007451531826787869
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0027569560547848135,
+            "mean_r": 0.002092629294595702
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.012168251824130562,
+            "mean_r": 0.011171761683846895
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.02324036449394909,
+            "mean_r": 0.02173455717085377
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": -3.3216338009455584e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.015733472103812127,
+            "mean_r": -0.014028366752660075
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2503413016972546,
+            "expected_tone_amplitude": 0.2503430231968225,
+            "tone_error_pct": -0.0006876562989144297
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -0.00024079381989539073
+      }
+    },
+    {
+      "profile": "ca.ref.05",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": 0.0,
+      "input_peak": 1.052096351311478,
+      "segment_input_peaks": {
+        "silence": 0.8708597627714089,
+        "DC +0.10": 0.1140690253916767,
+        "DC -0.10": 0.11406902539167679,
+        "sine 1kHz -60dBFS": 0.0010173759913277738,
+        "sine 1kHz -20dBFS": 0.10002457059013527,
+        "sine 1kHz -6dBFS": 0.5012881338852937,
+        "sine 19kHz -6dBFS": 0.53930914039965,
+        "sine 20kHz -1dBFS": 0.9536489443478208,
+        "two-tone 19+20kHz": 0.47959776295151435,
+        "SMPTE 60Hz+7kHz": 0.47996877581252173,
+        "multitone 31 componenti": 0.5010072248902602,
+        "rumore bianco 20kHz LP": 0.520882700724942,
+        "rumore rosa 20kHz LP": 0.4634512339079104,
+        "rumore marrone 20kHz LP": 0.4150624791660777,
+        "triangolare 1kHz": 0.5000243572051845,
+        "quadra band-limited 1kHz": 0.5265730461056377,
+        "dente di sega band-limited 1kHz": 0.4999487899359476,
+        "treno impulsi 20Hz": 0.47692942921090536,
+        "burst 10kHz": 0.48191827122201386,
+        "sweep log 20Hz-20kHz": 0.5475127609559328,
+        "sine 1kHz 0dBFS": 0.9991798876690426,
+        "quadra band-limited 0dBFS": 1.052096351311478
+      },
+      "wall_s": 0.14370171099994877,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "169984",
+        "total": "177408",
+        "elapsed_ms": "139.496",
+        "max_v": "1.59454",
+        "max_state": "2808.99",
+        "lookahead_ms": "0",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 2808.99,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5009192041603916,
+        "right_density": 0.5006044686558735,
+        "max_input_peak": 1.052096351311478,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.049990588704230655,
+            "mean_r": 0.041509350399149665,
+            "expected_mean_l": 0.05,
+            "dc_error_l": -9.41129576934735e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.05001273292957029,
+            "mean_r": -0.041509350399149665,
+            "expected_mean_l": -0.05,
+            "dc_error_l": -1.2732929570290208e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0005019056561074702,
+            "expected_tone_amplitude": 0.0005,
+            "tone_error_pct": 0.38113122149403544
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.049999170477395084,
+            "expected_tone_amplitude": 0.05,
+            "tone_error_pct": -0.0016590452098341757
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25059199323323295,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": -0.000647893758753959
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.250613195029888,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.007812735416323768
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.4456452151789232,
+            "expected_tone_amplitude": 0.4456254690668728,
+            "tone_error_pct": 0.004431100424251433
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.007030791545334765,
+            "mean_r": 0.008448021967071537
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.017217135201567813,
+            "mean_r": 0.014891991540905921
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0054806957715601715,
+            "mean_r": 0.004218474927200859
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.02428114308491203,
+            "mean_r": 0.02226601857900506
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.04638107997386982,
+            "mean_r": 0.04336946532767917
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.03141158364427516,
+            "mean_r": -0.02795708449129178
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.49949778346174534,
+            "expected_tone_amplitude": 0.4995,
+            "tone_error_pct": -0.00044375140233476884
+          }
+        },
+        "right_left_density_delta": -0.0003147355045181044
+      },
+      "partial_run": {
+        "processed_input_frames": 169984,
+        "audio_s": 0.4818140589569161,
+        "elapsed_s": 0.139496,
+        "realtime_factor": 0.2895224774096386,
+        "max_v": "1.59454"
+      }
+    },
+    {
+      "profile": "ca.temporal.07",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": 0.0,
+      "input_peak": 1.052096351311478,
+      "segment_input_peaks": {
+        "silence": 0.8708597627714089,
+        "DC +0.10": 0.1140690253916767,
+        "DC -0.10": 0.11406902539167679,
+        "sine 1kHz -60dBFS": 0.0010173759913277738,
+        "sine 1kHz -20dBFS": 0.10002457059013527,
+        "sine 1kHz -6dBFS": 0.5012881338852937,
+        "sine 19kHz -6dBFS": 0.53930914039965,
+        "sine 20kHz -1dBFS": 0.9536489443478208,
+        "two-tone 19+20kHz": 0.47959776295151435,
+        "SMPTE 60Hz+7kHz": 0.47996877581252173,
+        "multitone 31 componenti": 0.5010072248902602,
+        "rumore bianco 20kHz LP": 0.520882700724942,
+        "rumore rosa 20kHz LP": 0.4634512339079104,
+        "rumore marrone 20kHz LP": 0.4150624791660777,
+        "triangolare 1kHz": 0.5000243572051845,
+        "quadra band-limited 1kHz": 0.5265730461056377,
+        "dente di sega band-limited 1kHz": 0.4999487899359476,
+        "treno impulsi 20Hz": 0.47692942921090536,
+        "burst 10kHz": 0.48191827122201386,
+        "sweep log 20Hz-20kHz": 0.5475127609559328,
+        "sine 1kHz 0dBFS": 0.9991798876690426,
+        "quadra band-limited 0dBFS": 1.052096351311478
+      },
+      "wall_s": 0.3619290839999394,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "169984",
+        "total": "177408",
+        "elapsed_ms": "357.883",
+        "max_v": "1.6578",
+        "max_state": "4.86832",
+        "lookahead_ms": "1.49996",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 4.86832,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5009215940912086,
+        "right_density": 0.5007403270307794,
+        "max_input_peak": 1.052096351311478,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.049990588704230655,
+            "mean_r": 0.041509350399149665,
+            "expected_mean_l": 0.05,
+            "dc_error_l": -9.41129576934735e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.049990588704230655,
+            "mean_r": -0.041509350399149665,
+            "expected_mean_l": -0.05,
+            "dc_error_l": 9.41129576934735e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0004995969388273421,
+            "expected_tone_amplitude": 0.0005,
+            "tone_error_pct": -0.08061223453158517
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.050001518854999656,
+            "expected_tone_amplitude": 0.05,
+            "tone_error_pct": 0.0030377099992984213
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2505947113368019,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.00043677216510218386
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25061258560094546,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.007569541295793236
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.4456049199245709,
+            "expected_tone_amplitude": 0.4456254690668728,
+            "tone_error_pct": -0.00461130337655602
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": 0.05069920391509904,
+            "mean_r": 0.05399869349070496
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.019608711538248613,
+            "mean_r": 0.015113433794302291
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0030448309842000952,
+            "mean_r": 0.002491225350709169
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.04031356223080926,
+            "mean_r": 0.03526467885337201
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.050212030957627024,
+            "mean_r": 0.038121283922185195
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.01090603097977125,
+            "mean_r": 0.004971378588748519
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.49950025566234874,
+            "expected_tone_amplitude": 0.4995,
+            "tone_error_pct": 5.118365340450737e-05
+          }
+        },
+        "right_left_density_delta": -0.00018126706042920215
+      },
+      "partial_run": {
+        "processed_input_frames": 169984,
+        "audio_s": 0.4818140589569161,
+        "elapsed_s": 0.357883,
+        "realtime_factor": 0.7427823936370482,
+        "max_v": "1.6578"
+      }
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": 0.0,
+      "input_peak": 1.052096351311478,
+      "segment_input_peaks": {
+        "silence": 0.8708597627714089,
+        "DC +0.10": 0.1140690253916767,
+        "DC -0.10": 0.11406902539167679,
+        "sine 1kHz -60dBFS": 0.0010173759913277738,
+        "sine 1kHz -20dBFS": 0.10002457059013527,
+        "sine 1kHz -6dBFS": 0.5012881338852937,
+        "sine 19kHz -6dBFS": 0.53930914039965,
+        "sine 20kHz -1dBFS": 0.9536489443478208,
+        "two-tone 19+20kHz": 0.47959776295151435,
+        "SMPTE 60Hz+7kHz": 0.47996877581252173,
+        "multitone 31 componenti": 0.5010072248902602,
+        "rumore bianco 20kHz LP": 0.520882700724942,
+        "rumore rosa 20kHz LP": 0.4634512339079104,
+        "rumore marrone 20kHz LP": 0.4150624791660777,
+        "triangolare 1kHz": 0.5000243572051845,
+        "quadra band-limited 1kHz": 0.5265730461056377,
+        "dente di sega band-limited 1kHz": 0.4999487899359476,
+        "treno impulsi 20Hz": 0.47692942921090536,
+        "burst 10kHz": 0.48191827122201386,
+        "sweep log 20Hz-20kHz": 0.5475127609559328,
+        "sine 1kHz 0dBFS": 0.9991798876690426,
+        "quadra band-limited 0dBFS": 1.052096351311478
+      },
+      "wall_s": 0.3584619539999494,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "169984",
+        "total": "177408",
+        "elapsed_ms": "353.714",
+        "max_v": "1.61077",
+        "max_state": "4.7557",
+        "lookahead_ms": "1.49996",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 4.7557,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5009215940912086,
+        "right_density": 0.5007403270307794,
+        "max_input_peak": 1.052096351311478,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.05001273292957029,
+            "mean_r": 0.04148720617381003,
+            "expected_mean_l": 0.05,
+            "dc_error_l": 1.2732929570290208e-05
+          },
+          "DC -0.10": {
+            "mean_l": -0.049990588704230655,
+            "mean_r": -0.041509350399149665,
+            "expected_mean_l": -0.05,
+            "dc_error_l": 9.41129576934735e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0005020903830869759,
+            "expected_tone_amplitude": 0.0005,
+            "tone_error_pct": 0.4180766173951911
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.04999902024506613,
+            "expected_tone_amplitude": 0.05,
+            "tone_error_pct": -0.001959509867743847
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25059223622294474,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": -0.000550928115783389
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25061254101326863,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.007551748473533237
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.44564505946462785,
+            "expected_tone_amplitude": 0.4456254690668728,
+            "tone_error_pct": 0.004396157561670222
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": 0.05069920391509904,
+            "mean_r": 0.0540208377160446
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.019608711538248613,
+            "mean_r": 0.015113433794302291
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0030669752095397323,
+            "mean_r": 0.0024690811253695317
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.04029141800546962,
+            "mean_r": 0.03526467885337201
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.050212030957627024,
+            "mean_r": 0.038121283922185195
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.01090603097977125,
+            "mean_r": 0.004971378588748519
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.49950024705378576,
+            "expected_tone_amplitude": 0.4995,
+            "tone_error_pct": 4.946021736618178e-05
+          }
+        },
+        "right_left_density_delta": -0.00018126706042920215
+      },
+      "partial_run": {
+        "processed_input_frames": 169984,
+        "audio_s": 0.4818140589569161,
+        "elapsed_s": 0.353714,
+        "realtime_factor": 0.7341296780873493,
+        "max_v": "1.61077"
+      }
+    },
+    {
+      "profile": "ca.multistage.32",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": 0.0,
+      "input_peak": 1.052096351311478,
+      "segment_input_peaks": {
+        "silence": 0.8708597627714089,
+        "DC +0.10": 0.1140690253916767,
+        "DC -0.10": 0.11406902539167679,
+        "sine 1kHz -60dBFS": 0.0010173759913277738,
+        "sine 1kHz -20dBFS": 0.10002457059013527,
+        "sine 1kHz -6dBFS": 0.5012881338852937,
+        "sine 19kHz -6dBFS": 0.53930914039965,
+        "sine 20kHz -1dBFS": 0.9536489443478208,
+        "two-tone 19+20kHz": 0.47959776295151435,
+        "SMPTE 60Hz+7kHz": 0.47996877581252173,
+        "multitone 31 componenti": 0.5010072248902602,
+        "rumore bianco 20kHz LP": 0.520882700724942,
+        "rumore rosa 20kHz LP": 0.4634512339079104,
+        "rumore marrone 20kHz LP": 0.4150624791660777,
+        "triangolare 1kHz": 0.5000243572051845,
+        "quadra band-limited 1kHz": 0.5265730461056377,
+        "dente di sega band-limited 1kHz": 0.4999487899359476,
+        "treno impulsi 20Hz": 0.47692942921090536,
+        "burst 10kHz": 0.48191827122201386,
+        "sweep log 20Hz-20kHz": 0.5475127609559328,
+        "sine 1kHz 0dBFS": 0.9991798876690426,
+        "quadra band-limited 0dBFS": 1.052096351311478
+      },
+      "wall_s": 0.2824858309999172,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "169984",
+        "total": "177408",
+        "elapsed_ms": "277.961",
+        "max_v": "0.65532",
+        "max_state": "1.41592",
+        "lookahead_ms": "0",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 1.41592,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5007471291415663,
+        "right_density": 0.5004914065441454,
+        "max_input_peak": 1.052096351311478,
+        "segments": {
+          "silence": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.040645725610903814,
+            "mean_r": 0.033736727304937056,
+            "expected_mean_l": 0.040641525808204966,
+            "dc_error_l": 4.199802698848232e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.040645725610903814,
+            "mean_r": -0.03371458307959742,
+            "expected_mean_l": -0.040641525808204966,
+            "dc_error_l": -4.199802698848232e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0004067270488322384,
+            "expected_tone_amplitude": 0.00040641525808204963,
+            "tone_error_pct": 0.07671728459708316
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.040642279430269566,
+            "expected_tone_amplitude": 0.040641525808204966,
+            "tone_error_pct": 0.0018543153821548586
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2036894662908551,
+            "expected_tone_amplitude": 0.20369013890205637,
+            "tone_error_pct": -0.00033021294250090705
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.20368258099691877,
+            "expected_tone_amplitude": 0.20369013890205637,
+            "tone_error_pct": -0.0037104914250352117
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.36220938408873127,
+            "expected_tone_amplitude": 0.36221798003749506,
+            "tone_error_pct": -0.0023731424825701453
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.005502839996899808,
+            "mean_r": 0.007030791545334765
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.01391764562596189,
+            "mean_r": 0.012101819148111651
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0045727825326350524,
+            "mean_r": 0.003443427040313562
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.01978586534096571,
+            "mean_r": 0.01812504844049293
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.037766976316751,
+            "mean_r": 0.03530896730405129
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.025454787027912797,
+            "mean_r": -0.02264247040977889
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.40600767675794897,
+            "expected_tone_amplitude": 0.4060088428239676,
+            "tone_error_pct": -0.00028720212360555664
+          }
+        },
+        "right_left_density_delta": -0.0002557225974209043
+      },
+      "partial_run": {
+        "processed_input_frames": 169984,
+        "audio_s": 0.4818140589569161,
+        "elapsed_s": 0.277961,
+        "realtime_factor": 0.5769051251882531,
+        "max_v": "0.65532"
+      }
+    },
+    {
+      "profile": "ca.feedback.05",
+      "oversampling": 8,
+      "input_rate": 352800,
+      "gain_db": 0.0,
+      "input_peak": 1.052096351311478,
+      "segment_input_peaks": {
+        "silence": 0.8708597627714089,
+        "DC +0.10": 0.1140690253916767,
+        "DC -0.10": 0.11406902539167679,
+        "sine 1kHz -60dBFS": 0.0010173759913277738,
+        "sine 1kHz -20dBFS": 0.10002457059013527,
+        "sine 1kHz -6dBFS": 0.5012881338852937,
+        "sine 19kHz -6dBFS": 0.53930914039965,
+        "sine 20kHz -1dBFS": 0.9536489443478208,
+        "two-tone 19+20kHz": 0.47959776295151435,
+        "SMPTE 60Hz+7kHz": 0.47996877581252173,
+        "multitone 31 componenti": 0.5010072248902602,
+        "rumore bianco 20kHz LP": 0.520882700724942,
+        "rumore rosa 20kHz LP": 0.4634512339079104,
+        "rumore marrone 20kHz LP": 0.4150624791660777,
+        "triangolare 1kHz": 0.5000243572051845,
+        "quadra band-limited 1kHz": 0.5265730461056377,
+        "dente di sega band-limited 1kHz": 0.4999487899359476,
+        "treno impulsi 20Hz": 0.47692942921090536,
+        "burst 10kHz": 0.48191827122201386,
+        "sweep log 20Hz-20kHz": 0.5475127609559328,
+        "sine 1kHz 0dBFS": 0.9991798876690426,
+        "quadra band-limited 0dBFS": 1.052096351311478
+      },
+      "wall_s": 0.13228943299998264,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "169984",
+        "total": "177408",
+        "elapsed_ms": "128.303",
+        "max_v": "0.385293",
+        "max_state": "1.43923",
+        "lookahead_ms": "0",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 1.43923,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5009190203195595,
+        "right_density": 0.5006044686558735,
+        "max_input_peak": 1.052096351311478,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.05001273292957029,
+            "mean_r": 0.041509350399149665,
+            "expected_mean_l": 0.05,
+            "dc_error_l": 1.2732929570290208e-05
+          },
+          "DC -0.10": {
+            "mean_l": -0.05001273292957029,
+            "mean_r": -0.041509350399149665,
+            "expected_mean_l": -0.05,
+            "dc_error_l": -1.2732929570290208e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0005017411223441574,
+            "expected_tone_amplitude": 0.0005,
+            "tone_error_pct": 0.3482244688314706
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.049999207474144845,
+            "expected_tone_amplitude": 0.05,
+            "tone_error_pct": -0.001585051710317753
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25059205416161684,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": -0.0006235801370935157
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.250613384292042,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.00788826094504369
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.4456060828873726,
+            "expected_tone_amplitude": 0.4456254690668728,
+            "tone_error_pct": -0.004350330231528421
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.006986503094655492,
+            "mean_r": 0.008448021967071537
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.017194990976228175,
+            "mean_r": 0.014891991540905921
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.005502839996899808,
+            "mean_r": 0.004174186476521585
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.02428114308491203,
+            "mean_r": 0.0222881628043447
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.04635893574853018,
+            "mean_r": 0.04336946532767917
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.03141158364427516,
+            "mean_r": -0.02795708449129178
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.49949780551062817,
+            "expected_tone_amplitude": 0.4995,
+            "tone_error_pct": -0.00043933721157740635
+          }
+        },
+        "right_left_density_delta": -0.0003145516636859913
+      },
+      "partial_run": {
+        "processed_input_frames": 169984,
+        "audio_s": 0.4818140589569161,
+        "elapsed_s": 0.128303,
+        "realtime_factor": 0.26629152390813254,
+        "max_v": "0.385293"
+      }
+    },
+    {
+      "profile": "ca.ref.05",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": -6.0,
+      "input_peak": 0.5284931721053889,
+      "segment_input_peaks": {
+        "silence": 0.4375447005193898,
+        "DC +0.10": 0.05717958491031858,
+        "DC -0.10": 0.05717958491031858,
+        "sine 1kHz -60dBFS": 0.0005099549476775333,
+        "sine 1kHz -20dBFS": 0.05013244188328613,
+        "sine 1kHz -6dBFS": 0.25124562366410497,
+        "sine 19kHz -6dBFS": 0.27210147089118425,
+        "sine 20kHz -1dBFS": 0.4794228721279807,
+        "two-tone 19+20kHz": 0.24036703017561484,
+        "SMPTE 60Hz+7kHz": 0.2405714087627695,
+        "multitone 31 componenti": 0.2512712072171719,
+        "rumore bianco 20kHz LP": 0.2608927951322747,
+        "rumore rosa 20kHz LP": 0.23227283850732394,
+        "rumore marrone 20kHz LP": 0.2080255021964202,
+        "triangolare 1kHz": 0.2506179844328986,
+        "quadra band-limited 1kHz": 0.2645098966233985,
+        "dente di sega band-limited 1kHz": 0.2506007277782175,
+        "treno impulsi 20Hz": 0.24018871179976967,
+        "burst 10kHz": 0.24152392809679443,
+        "sweep log 20Hz-20kHz": 0.27445263541795906,
+        "sine 1kHz 0dBFS": 0.5007895904094556,
+        "quadra band-limited 0dBFS": 0.5284931721053889
+      },
+      "wall_s": 0.14251938299992162,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.ref.05",
+        "input_rate": "705600",
+        "frames": "354816",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.137881316",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.2741957989",
+        "max_v": "1.412695169",
+        "max_state": "2340.155009",
+        "lookahead_ms": "0",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 2340.155009,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5005386594742064,
+        "right_density": 0.500306144593254,
+        "max_input_peak": 0.5284931721053889,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.020804499706589014,
+            "expected_mean_l": 0.025059361681363614,
+            "dc_error_l": -3.170709564286056e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.025078335197138965,
+            "mean_r": -0.020804499706589014,
+            "expected_mean_l": -0.025059361681363614,
+            "dc_error_l": -1.89735157753515e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0002557041928744545,
+            "expected_tone_amplitude": 0.0002505936168136361,
+            "tone_error_pct": 2.0393879643866075
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.025055514559040357,
+            "expected_tone_amplitude": 0.025059361681363614,
+            "tone_error_pct": -0.015352036385340995
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12559004819731598,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.0034025249783575795
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.1255856382357724,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.006913799603081028
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.22335357093099492,
+            "expected_tone_amplitude": 0.22334179607548155,
+            "tone_error_pct": 0.005272123588273558
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.003930599997785577,
+            "mean_r": 0.0038863115471063033
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.008780185347166092,
+            "mean_r": 0.007451531826787869
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.002624090702746991,
+            "mean_r": 0.0020483408439164277
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.012123963373451289,
+            "mean_r": 0.011171761683846895
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.02308535491657163,
+            "mean_r": 0.02166812449483486
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.015910625906529224,
+            "mean_r": -0.014205520555377172
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2503466717239193,
+            "expected_tone_amplitude": 0.2503430231968225,
+            "tone_error_pct": 0.001457411135397102
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -0.0002325148809524391
+      }
+    },
+    {
+      "profile": "ca.temporal.07",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": -6.0,
+      "input_peak": 0.5284931721053889,
+      "segment_input_peaks": {
+        "silence": 0.4375447005193898,
+        "DC +0.10": 0.05717958491031858,
+        "DC -0.10": 0.05717958491031858,
+        "sine 1kHz -60dBFS": 0.0005099549476775333,
+        "sine 1kHz -20dBFS": 0.05013244188328613,
+        "sine 1kHz -6dBFS": 0.25124562366410497,
+        "sine 19kHz -6dBFS": 0.27210147089118425,
+        "sine 20kHz -1dBFS": 0.4794228721279807,
+        "two-tone 19+20kHz": 0.24036703017561484,
+        "SMPTE 60Hz+7kHz": 0.2405714087627695,
+        "multitone 31 componenti": 0.2512712072171719,
+        "rumore bianco 20kHz LP": 0.2608927951322747,
+        "rumore rosa 20kHz LP": 0.23227283850732394,
+        "rumore marrone 20kHz LP": 0.2080255021964202,
+        "triangolare 1kHz": 0.2506179844328986,
+        "quadra band-limited 1kHz": 0.2645098966233985,
+        "dente di sega band-limited 1kHz": 0.2506007277782175,
+        "treno impulsi 20Hz": 0.24018871179976967,
+        "burst 10kHz": 0.24152392809679443,
+        "sweep log 20Hz-20kHz": 0.27445263541795906,
+        "sine 1kHz 0dBFS": 0.5007895904094556,
+        "quadra band-limited 0dBFS": 0.5284931721053889
+      },
+      "wall_s": 0.4018898279999803,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.temporal.07",
+        "input_rate": "705600",
+        "frames": "354816",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.396345407",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.7881868889",
+        "max_v": "1.686451787",
+        "max_state": "12.05092079",
+        "lookahead_ms": "1.499964569",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 12.05092079,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5004458296694625,
+        "right_density": 0.5003589888843795,
+        "max_input_peak": 0.5284931721053889,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.020782355481249376,
+            "expected_mean_l": 0.025059361681363614,
+            "dc_error_l": -3.170709564286056e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.025078335197138965,
+            "mean_r": -0.020804499706589014,
+            "expected_mean_l": -0.025059361681363614,
+            "dc_error_l": -1.89735157753515e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0002557673729698839,
+            "expected_tone_amplitude": 0.0002505936168136361,
+            "tone_error_pct": 2.064600137079897
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.02505542312412996,
+            "expected_tone_amplitude": 0.025059361681363614,
+            "tone_error_pct": -0.015716909647311983
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12559834151668806,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": 0.0032007348410800773
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12560218843861248,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": 0.006263709246412397
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.22335377998222847,
+            "expected_tone_amplitude": 0.22334179607548155,
+            "tone_error_pct": 0.005365725071393435
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": 0.025034046746459693,
+            "mean_r": 0.026805584773630656
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.009732387036770486,
+            "mean_r": 0.007695118305523877
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.001716177463821872,
+            "mean_r": 0.0013175814077084048
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.02016231717173954,
+            "mean_r": 0.01759358703234164
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.025211200549176787,
+            "mean_r": 0.01918797125679551
+          },
+          "triangolare 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.006034301405051097,
+            "mean_r": 0.0023805042240109837
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2503384365417152,
+            "expected_tone_amplitude": 0.2503430231968225,
+            "tone_error_pct": -0.0018321481656258243
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -8.684078508303106e-05
+      }
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": -6.0,
+      "input_peak": 0.5284931721053889,
+      "segment_input_peaks": {
+        "silence": 0.4375447005193898,
+        "DC +0.10": 0.05717958491031858,
+        "DC -0.10": 0.05717958491031858,
+        "sine 1kHz -60dBFS": 0.0005099549476775333,
+        "sine 1kHz -20dBFS": 0.05013244188328613,
+        "sine 1kHz -6dBFS": 0.25124562366410497,
+        "sine 19kHz -6dBFS": 0.27210147089118425,
+        "sine 20kHz -1dBFS": 0.4794228721279807,
+        "two-tone 19+20kHz": 0.24036703017561484,
+        "SMPTE 60Hz+7kHz": 0.2405714087627695,
+        "multitone 31 componenti": 0.2512712072171719,
+        "rumore bianco 20kHz LP": 0.2608927951322747,
+        "rumore rosa 20kHz LP": 0.23227283850732394,
+        "rumore marrone 20kHz LP": 0.2080255021964202,
+        "triangolare 1kHz": 0.2506179844328986,
+        "quadra band-limited 1kHz": 0.2645098966233985,
+        "dente di sega band-limited 1kHz": 0.2506007277782175,
+        "treno impulsi 20Hz": 0.24018871179976967,
+        "burst 10kHz": 0.24152392809679443,
+        "sweep log 20Hz-20kHz": 0.27445263541795906,
+        "sine 1kHz 0dBFS": 0.5007895904094556,
+        "quadra band-limited 0dBFS": 0.5284931721053889
+      },
+      "wall_s": 0.33298372799993103,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.dynamic.05",
+        "input_rate": "705600",
+        "frames": "354816",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.327713917",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.6517038122",
+        "max_v": "1.509944539",
+        "max_state": "1.42052717",
+        "lookahead_ms": "1.499964569",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 1.42052717,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5004458296694625,
+        "right_density": 0.5003589888843795,
+        "max_input_peak": 0.5284931721053889,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.020804499706589014,
+            "expected_mean_l": 0.025059361681363614,
+            "dc_error_l": -3.170709564286056e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.025078335197138965,
+            "mean_r": -0.020782355481249376,
+            "expected_mean_l": -0.025059361681363614,
+            "dc_error_l": -1.89735157753515e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.00024766217879435004,
+            "expected_tone_amplitude": 0.0002505936168136361,
+            "tone_error_pct": -1.1697975617096956
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.025063591410218165,
+            "expected_tone_amplitude": 0.025059361681363614,
+            "tone_error_pct": 0.016878837172051853
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12559016814679402,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.003307019483722584
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12560223861855982,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": 0.0063036632401258785
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2233300145271168,
+            "expected_tone_amplitude": 0.22334179607548155,
+            "tone_error_pct": -0.0052751202738510194
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.026805584773630656
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.009754531262110124,
+            "mean_r": 0.007650829854844603
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.001716177463821872,
+            "mean_r": 0.0013397256330480419
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.02016231717173954,
+            "mean_r": 0.01759358703234164
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.025233344774516425,
+            "mean_r": 0.01918797125679551
+          },
+          "triangolare 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.006012157179711461,
+            "mean_r": 0.0023805042240109837
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25033841677362906,
+            "expected_tone_amplitude": 0.2503430231968225,
+            "tone_error_pct": -0.0018400445655042397
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -8.684078508303106e-05
+      }
+    },
+    {
+      "profile": "ca.multistage.32",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": -6.0,
+      "input_peak": 0.5284931721053889,
+      "segment_input_peaks": {
+        "silence": 0.4375447005193898,
+        "DC +0.10": 0.05717958491031858,
+        "DC -0.10": 0.05717958491031858,
+        "sine 1kHz -60dBFS": 0.0005099549476775333,
+        "sine 1kHz -20dBFS": 0.05013244188328613,
+        "sine 1kHz -6dBFS": 0.25124562366410497,
+        "sine 19kHz -6dBFS": 0.27210147089118425,
+        "sine 20kHz -1dBFS": 0.4794228721279807,
+        "two-tone 19+20kHz": 0.24036703017561484,
+        "SMPTE 60Hz+7kHz": 0.2405714087627695,
+        "multitone 31 componenti": 0.2512712072171719,
+        "rumore bianco 20kHz LP": 0.2608927951322747,
+        "rumore rosa 20kHz LP": 0.23227283850732394,
+        "rumore marrone 20kHz LP": 0.2080255021964202,
+        "triangolare 1kHz": 0.2506179844328986,
+        "quadra band-limited 1kHz": 0.2645098966233985,
+        "dente di sega band-limited 1kHz": 0.2506007277782175,
+        "treno impulsi 20Hz": 0.24018871179976967,
+        "burst 10kHz": 0.24152392809679443,
+        "sweep log 20Hz-20kHz": 0.27445263541795906,
+        "sine 1kHz 0dBFS": 0.5007895904094556,
+        "quadra band-limited 0dBFS": 0.5284931721053889
+      },
+      "wall_s": 0.3061164429999508,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.multistage.32",
+        "input_rate": "705600",
+        "frames": "354816",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.300282849",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.5971533929",
+        "max_v": "0.5778055548",
+        "max_state": "1.573095624",
+        "lookahead_ms": "0",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 1.573095624,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5004391360592533,
+        "right_density": 0.5002480158730159,
+        "max_input_peak": 0.5284931721053889,
+        "segments": {
+          "silence": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.020361615199796273,
+            "mean_r": 0.016907116046812894,
+            "expected_mean_l": 0.020369013890205637,
+            "dc_error_l": -7.398690409363834e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.020361615199796273,
+            "mean_r": -0.016907116046812894,
+            "expected_mean_l": -0.020369013890205637,
+            "dc_error_l": 7.398690409363834e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.00020814941558308333,
+            "expected_tone_amplitude": 0.00020369013890205638,
+            "tone_error_pct": 2.1892452452846323
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.020365956721833813,
+            "expected_tone_amplitude": 0.020369013890205637,
+            "tone_error_pct": -0.01500891691813555
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.10208999634686625,
+            "expected_tone_amplitude": 0.10208689723347646,
+            "tone_error_pct": 0.0030357601942698764
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.10209477171257278,
+            "expected_tone_amplitude": 0.10208689723347646,
+            "tone_error_pct": 0.0077135061498756485
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.1815435825548832,
+            "expected_tone_amplitude": 0.18153902738505068,
+            "tone_error_pct": 0.002509195900257666
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.0030891194348793695,
+            "mean_r": 0.003244129012256829
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.007097224221353677,
+            "mean_r": 0.006056445630390735
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.0021369177452749757,
+            "mean_r": 0.0016718890131425977
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.009887396614147946,
+            "mean_r": 0.009068060276581375
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.01878937520068204,
+            "mean_r": 0.017637875483020916
+          },
+          "triangolare 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.012899011260338586,
+            "mean_r": -0.011503925063941451
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.20348929608724686,
+            "expected_tone_amplitude": 0.2034864487631543,
+            "tone_error_pct": 0.0013992696368037016
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -0.00019112018623734794
+      }
+    },
+    {
+      "profile": "ca.feedback.05",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": -6.0,
+      "input_peak": 0.5284931721053889,
+      "segment_input_peaks": {
+        "silence": 0.4375447005193898,
+        "DC +0.10": 0.05717958491031858,
+        "DC -0.10": 0.05717958491031858,
+        "sine 1kHz -60dBFS": 0.0005099549476775333,
+        "sine 1kHz -20dBFS": 0.05013244188328613,
+        "sine 1kHz -6dBFS": 0.25124562366410497,
+        "sine 19kHz -6dBFS": 0.27210147089118425,
+        "sine 20kHz -1dBFS": 0.4794228721279807,
+        "two-tone 19+20kHz": 0.24036703017561484,
+        "SMPTE 60Hz+7kHz": 0.2405714087627695,
+        "multitone 31 componenti": 0.2512712072171719,
+        "rumore bianco 20kHz LP": 0.2608927951322747,
+        "rumore rosa 20kHz LP": 0.23227283850732394,
+        "rumore marrone 20kHz LP": 0.2080255021964202,
+        "triangolare 1kHz": 0.2506179844328986,
+        "quadra band-limited 1kHz": 0.2645098966233985,
+        "dente di sega band-limited 1kHz": 0.2506007277782175,
+        "treno impulsi 20Hz": 0.24018871179976967,
+        "burst 10kHz": 0.24152392809679443,
+        "sweep log 20Hz-20kHz": 0.27445263541795906,
+        "sine 1kHz 0dBFS": 0.5007895904094556,
+        "quadra band-limited 0dBFS": 0.5284931721053889
+      },
+      "wall_s": 0.144374872999947,
+      "exit_code": 0,
+      "run": {
+        "profile": "ca.feedback.05",
+        "input_rate": "705600",
+        "frames": "354816",
+        "dsd_clocks": "5677056",
+        "elapsed_s": "0.138944673",
+        "audio_s": "0.5028571429",
+        "realtime_factor": "0.2763104293",
+        "max_v": "0.3235858419",
+        "max_state": "1.978858996",
+        "lookahead_ms": "0",
+        "dop_bytes": "2838528"
+      },
+      "fault": null,
+      "max_state": 1.978858996,
+      "analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5005388356218434,
+        "right_density": 0.500306144593254,
+        "max_input_peak": 0.5284931721053889,
+        "segments": {
+          "silence": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.025056190971799328,
+            "mean_r": 0.020804499706589014,
+            "expected_mean_l": 0.025059361681363614,
+            "dc_error_l": -3.170709564286056e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.025056190971799328,
+            "mean_r": -0.020804499706589014,
+            "expected_mean_l": -0.025059361681363614,
+            "dc_error_l": 3.170709564286056e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.00024750117811746404,
+            "expected_tone_amplitude": 0.0002505936168136361,
+            "tone_error_pct": -1.234045278364726
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.025055454770429985,
+            "expected_tone_amplitude": 0.025059361681363614,
+            "tone_error_pct": -0.015590624307615375
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12559009004143448,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.003369208091108522
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.12558649997225113,
+            "expected_tone_amplitude": 0.12559432157547898,
+            "tone_error_pct": -0.006227672660463757
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2233301493786165,
+            "expected_tone_amplitude": 0.22334179607548155,
+            "tone_error_pct": -0.005214741293257941
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.0039084557724459405,
+            "mean_r": 0.0039084557724459405
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.008780185347166092,
+            "mean_r": 0.007451531826787869
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.002601946477407354,
+            "mean_r": 0.0020483408439164277
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.012146107598790925,
+            "mean_r": 0.011149617458507257
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.023063210691231992,
+            "mean_r": 0.02166812449483486
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.015910625906529224,
+            "mean_r": -0.014205520555377172
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25034673842756816,
+            "expected_tone_amplitude": 0.2503430231968225,
+            "tone_error_pct": 0.0014840560356832455
+          },
+          "quadra band-limited 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          }
+        },
+        "right_left_density_delta": -0.00023269102858947122
+      }
+    },
+    {
+      "profile": "ca.ref.05",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": 0.0,
+      "input_peak": 1.0544825100202448,
+      "segment_input_peaks": {
+        "silence": 0.8730164520606829,
+        "DC +0.10": 0.11408827095712189,
+        "DC -0.10": 0.11408827095712189,
+        "sine 1kHz -60dBFS": 0.001017493889432909,
+        "sine 1kHz -20dBFS": 0.10002737204708831,
+        "sine 1kHz -6dBFS": 0.501300924697842,
+        "sine 19kHz -6dBFS": 0.5429138107167816,
+        "sine 20kHz -1dBFS": 0.956574389691104,
+        "two-tone 19+20kHz": 0.47959527707039185,
+        "SMPTE 60Hz+7kHz": 0.48000306596332815,
+        "multitone 31 componenti": 0.5013519705971595,
+        "rumore bianco 20kHz LP": 0.5205495623743241,
+        "rumore rosa 20kHz LP": 0.46344524146451593,
+        "rumore marrone 20kHz LP": 0.4150654450849931,
+        "triangolare 1kHz": 0.50004861979242,
+        "quadra band-limited 1kHz": 0.5277666286689812,
+        "dente di sega band-limited 1kHz": 0.5000141882396524,
+        "treno impulsi 20Hz": 0.47923948513500153,
+        "burst 10kHz": 0.4819035918947873,
+        "sweep log 20Hz-20kHz": 0.5476050006933469,
+        "sine 1kHz 0dBFS": 0.9992065974726874,
+        "quadra band-limited 0dBFS": 1.0544825100202448
+      },
+      "wall_s": 0.13853808900000786,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "340992",
+        "total": "354816",
+        "elapsed_ms": "134.08",
+        "max_v": "1.60417",
+        "max_state": "2893.97",
+        "lookahead_ms": "0",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 2893.97,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5009164437875375,
+        "right_density": 0.5006026534346847,
+        "max_input_peak": 1.0544825100202448,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.05001273292957029,
+            "mean_r": 0.041509350399149665,
+            "expected_mean_l": 0.05,
+            "dc_error_l": 1.2732929570290208e-05
+          },
+          "DC -0.10": {
+            "mean_l": -0.05001273292957029,
+            "mean_r": -0.041509350399149665,
+            "expected_mean_l": -0.05,
+            "dc_error_l": -1.2732929570290208e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0004965587415449847,
+            "expected_tone_amplitude": 0.0005,
+            "tone_error_pct": -0.6882516910030612
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.05000451948633449,
+            "expected_tone_amplitude": 0.05,
+            "tone_error_pct": 0.009038972668973244
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25058917712336026,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": -0.0017716693395120053
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2505848649807678,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": -0.0034924404618053018
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.4456372499179329,
+            "expected_tone_amplitude": 0.4456254690668728,
+            "tone_error_pct": 0.002643666459367644
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.0078279836575617,
+            "mean_r": 0.0077836952068824255
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.01752715435632273,
+            "mean_r": 0.014847703090226646
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.005192820842144889,
+            "mean_r": 0.004085609575163037
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.02421471040889312,
+            "mean_r": 0.02226601857900506
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.04602677236843562,
+            "mean_r": 0.043214455750301715
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.03174374702436972,
+            "mean_r": -0.028311392096725976
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.49950319283377626,
+            "expected_tone_amplitude": 0.4995,
+            "tone_error_pct": 0.0006392059612059242
+          }
+        },
+        "right_left_density_delta": -0.0003137903528528385
+      },
+      "partial_run": {
+        "processed_input_frames": 340992,
+        "audio_s": 0.483265306122449,
+        "elapsed_s": 0.13408,
+        "realtime_factor": 0.27744594594594596,
+        "max_v": "1.60417"
+      }
+    },
+    {
+      "profile": "ca.temporal.07",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": 0.0,
+      "input_peak": 1.0544825100202448,
+      "segment_input_peaks": {
+        "silence": 0.8730164520606829,
+        "DC +0.10": 0.11408827095712189,
+        "DC -0.10": 0.11408827095712189,
+        "sine 1kHz -60dBFS": 0.001017493889432909,
+        "sine 1kHz -20dBFS": 0.10002737204708831,
+        "sine 1kHz -6dBFS": 0.501300924697842,
+        "sine 19kHz -6dBFS": 0.5429138107167816,
+        "sine 20kHz -1dBFS": 0.956574389691104,
+        "two-tone 19+20kHz": 0.47959527707039185,
+        "SMPTE 60Hz+7kHz": 0.48000306596332815,
+        "multitone 31 componenti": 0.5013519705971595,
+        "rumore bianco 20kHz LP": 0.5205495623743241,
+        "rumore rosa 20kHz LP": 0.46344524146451593,
+        "rumore marrone 20kHz LP": 0.4150654450849931,
+        "triangolare 1kHz": 0.50004861979242,
+        "quadra band-limited 1kHz": 0.5277666286689812,
+        "dente di sega band-limited 1kHz": 0.5000141882396524,
+        "treno impulsi 20Hz": 0.47923948513500153,
+        "burst 10kHz": 0.4819035918947873,
+        "sweep log 20Hz-20kHz": 0.5476050006933469,
+        "sine 1kHz 0dBFS": 0.9992065974726874,
+        "quadra band-limited 0dBFS": 1.0544825100202448
+      },
+      "wall_s": 0.36363922600003207,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "340992",
+        "total": "354816",
+        "elapsed_ms": "358.24",
+        "max_v": "1.63086",
+        "max_state": "5.04235",
+        "lookahead_ms": "1.49996",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 5.04235,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.50091626049878,
+        "right_density": 0.5006026534346847,
+        "max_input_peak": 1.0544825100202448,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.05001273292957029,
+            "mean_r": 0.041531494624489296,
+            "expected_mean_l": 0.05,
+            "dc_error_l": 1.2732929570290208e-05
+          },
+          "DC -0.10": {
+            "mean_l": -0.049990588704230655,
+            "mean_r": -0.041509350399149665,
+            "expected_mean_l": -0.05,
+            "dc_error_l": 9.41129576934735e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0004967717124723032,
+            "expected_tone_amplitude": 0.0005,
+            "tone_error_pct": -0.6456575055393654
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.04999621612474585,
+            "expected_tone_amplitude": 0.05,
+            "tone_error_pct": -0.0075677505083082686
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2505975226446475,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.001558631485143458
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25058507422885273,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": -0.003408939498139585
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.44563678810512897,
+            "expected_tone_amplitude": 0.4456254690668728,
+            "tone_error_pct": 0.002540033961673238
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": 0.049990588704230655,
+            "mean_r": 0.05346723208255367
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.019431557735531516,
+            "mean_r": 0.015290587597019387
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.003443427040313562,
+            "mean_r": 0.002690523378765902
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.04020284110411108,
+            "mean_r": 0.03508752505065491
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.05036704053500449,
+            "mean_r": 0.03827629349956265
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.012013242246753103,
+            "mean_r": 0.004749936335352149
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.49950304972514437,
+            "expected_tone_amplitude": 0.4995,
+            "tone_error_pct": 0.0006105555844682087
+          }
+        },
+        "right_left_density_delta": -0.0003136070640953337
+      },
+      "partial_run": {
+        "processed_input_frames": 340992,
+        "audio_s": 0.483265306122449,
+        "elapsed_s": 0.35824,
+        "realtime_factor": 0.7412905405405406,
+        "max_v": "1.63086"
+      }
+    },
+    {
+      "profile": "ca.dynamic.05",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": 0.0,
+      "input_peak": 1.0544825100202448,
+      "segment_input_peaks": {
+        "silence": 0.8730164520606829,
+        "DC +0.10": 0.11408827095712189,
+        "DC -0.10": 0.11408827095712189,
+        "sine 1kHz -60dBFS": 0.001017493889432909,
+        "sine 1kHz -20dBFS": 0.10002737204708831,
+        "sine 1kHz -6dBFS": 0.501300924697842,
+        "sine 19kHz -6dBFS": 0.5429138107167816,
+        "sine 20kHz -1dBFS": 0.956574389691104,
+        "two-tone 19+20kHz": 0.47959527707039185,
+        "SMPTE 60Hz+7kHz": 0.48000306596332815,
+        "multitone 31 componenti": 0.5013519705971595,
+        "rumore bianco 20kHz LP": 0.5205495623743241,
+        "rumore rosa 20kHz LP": 0.46344524146451593,
+        "rumore marrone 20kHz LP": 0.4150654450849931,
+        "triangolare 1kHz": 0.50004861979242,
+        "quadra band-limited 1kHz": 0.5277666286689812,
+        "dente di sega band-limited 1kHz": 0.5000141882396524,
+        "treno impulsi 20Hz": 0.47923948513500153,
+        "burst 10kHz": 0.4819035918947873,
+        "sweep log 20Hz-20kHz": 0.5476050006933469,
+        "sine 1kHz 0dBFS": 0.9992065974726874,
+        "quadra band-limited 0dBFS": 1.0544825100202448
+      },
+      "wall_s": 0.3470011339999246,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "340992",
+        "total": "354816",
+        "elapsed_ms": "341.093",
+        "max_v": "1.60499",
+        "max_state": "3.15274",
+        "lookahead_ms": "1.49996",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 3.15274,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5009164437875375,
+        "right_density": 0.5006026534346847,
+        "max_input_peak": 1.0544825100202448,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.05001273292957029,
+            "mean_r": 0.04148720617381003,
+            "expected_mean_l": 0.05,
+            "dc_error_l": 1.2732929570290208e-05
+          },
+          "DC -0.10": {
+            "mean_l": -0.049990588704230655,
+            "mean_r": -0.04148720617381003,
+            "expected_mean_l": -0.05,
+            "dc_error_l": 9.41129576934735e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0005048890761047279,
+            "expected_tone_amplitude": 0.0005,
+            "tone_error_pct": 0.977815220945577
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.05000435895840991,
+            "expected_tone_amplitude": 0.05,
+            "tone_error_pct": 0.008717916819822591
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2505975446982311,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.0015674320219760673
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2506017394738263,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.0032413675549625154
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.4456370563097937,
+            "expected_tone_amplitude": 0.4456254690668728,
+            "tone_error_pct": 0.002600220078363691
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": 0.04996844447889102,
+            "mean_r": 0.05346723208255367
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.019431557735531516,
+            "mean_r": 0.015290587597019387
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.003443427040313562,
+            "mean_r": 0.0026683791534262654
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.04020284110411108,
+            "mean_r": 0.03508752505065491
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.05036704053500449,
+            "mean_r": 0.038254149274223014
+          },
+          "triangolare 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.012013242246753103,
+            "mean_r": 0.004749936335352149
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.49949489775985506,
+            "expected_tone_amplitude": 0.4995,
+            "tone_error_pct": -0.0010214694984855832
+          }
+        },
+        "right_left_density_delta": -0.0003137903528528385
+      },
+      "partial_run": {
+        "processed_input_frames": 340992,
+        "audio_s": 0.483265306122449,
+        "elapsed_s": 0.34109300000000004,
+        "realtime_factor": 0.7058089949324324,
+        "max_v": "1.60499"
+      }
+    },
+    {
+      "profile": "ca.multistage.32",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": 0.0,
+      "input_peak": 1.0544825100202448,
+      "segment_input_peaks": {
+        "silence": 0.8730164520606829,
+        "DC +0.10": 0.11408827095712189,
+        "DC -0.10": 0.11408827095712189,
+        "sine 1kHz -60dBFS": 0.001017493889432909,
+        "sine 1kHz -20dBFS": 0.10002737204708831,
+        "sine 1kHz -6dBFS": 0.501300924697842,
+        "sine 19kHz -6dBFS": 0.5429138107167816,
+        "sine 20kHz -1dBFS": 0.956574389691104,
+        "two-tone 19+20kHz": 0.47959527707039185,
+        "SMPTE 60Hz+7kHz": 0.48000306596332815,
+        "multitone 31 componenti": 0.5013519705971595,
+        "rumore bianco 20kHz LP": 0.5205495623743241,
+        "rumore rosa 20kHz LP": 0.46344524146451593,
+        "rumore marrone 20kHz LP": 0.4150654450849931,
+        "triangolare 1kHz": 0.50004861979242,
+        "quadra band-limited 1kHz": 0.5277666286689812,
+        "dente di sega band-limited 1kHz": 0.5000141882396524,
+        "treno impulsi 20Hz": 0.47923948513500153,
+        "burst 10kHz": 0.4819035918947873,
+        "sweep log 20Hz-20kHz": 0.5476050006933469,
+        "sine 1kHz 0dBFS": 0.9992065974726874,
+        "quadra band-limited 0dBFS": 1.0544825100202448
+      },
+      "wall_s": 0.2887412640000093,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "340992",
+        "total": "354816",
+        "elapsed_ms": "283.723",
+        "max_v": "0.652625",
+        "max_state": "1.3025",
+        "lookahead_ms": "0",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 1.3025,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5007448855105106,
+        "right_density": 0.5004899308488175,
+        "max_input_peak": 1.0544825100202448,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.040645725610903814,
+            "mean_r": 0.033736727304937056,
+            "expected_mean_l": 0.040641525808204966,
+            "dc_error_l": 4.199802698848232e-06
+          },
+          "DC -0.10": {
+            "mean_l": -0.040645725610903814,
+            "mean_r": -0.03371458307959742,
+            "expected_mean_l": -0.040641525808204966,
+            "dc_error_l": -4.199802698848232e-06
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.00040396923077987764,
+            "expected_tone_amplitude": 0.00040641525808204963,
+            "tone_error_pct": -0.6018542004833316
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.04064510746681466,
+            "expected_tone_amplitude": 0.040641525808204966,
+            "tone_error_pct": 0.008812805470448382
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2036866288589141,
+            "expected_tone_amplitude": 0.20369013890205637,
+            "tone_error_pct": -0.0017232268391564887
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2036816395506124,
+            "expected_tone_amplitude": 0.20369013890205637,
+            "tone_error_pct": -0.0041726867534119805
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.36221220454919045,
+            "expected_tone_amplitude": 0.36221798003749506,
+            "tone_error_pct": -0.0015944786352140028
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.00616716675708892,
+            "mean_r": 0.006477185911843839
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.014161232104697897,
+            "mean_r": 0.012079674922772014
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.004262763377880134,
+            "mean_r": 0.003332705913615377
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.01969728843960716,
+            "mean_r": 0.018102904215153294
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.03750124561267536,
+            "mean_r": 0.035153957726673825
+          },
+          "triangolare 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.02572051773198844,
+            "mean_r": -0.02293034533919417
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.4060048499852861,
+            "expected_tone_amplitude": 0.4060088428239676,
+            "tone_error_pct": -0.0009834363837391003
+          }
+        },
+        "right_left_density_delta": -0.0002549546616930076
+      },
+      "partial_run": {
+        "processed_input_frames": 340992,
+        "audio_s": 0.483265306122449,
+        "elapsed_s": 0.283723,
+        "realtime_factor": 0.5870957347972973,
+        "max_v": "0.652625"
+      }
+    },
+    {
+      "profile": "ca.feedback.05",
+      "oversampling": 16,
+      "input_rate": 705600,
+      "gain_db": 0.0,
+      "input_peak": 1.0544825100202448,
+      "segment_input_peaks": {
+        "silence": 0.8730164520606829,
+        "DC +0.10": 0.11408827095712189,
+        "DC -0.10": 0.11408827095712189,
+        "sine 1kHz -60dBFS": 0.001017493889432909,
+        "sine 1kHz -20dBFS": 0.10002737204708831,
+        "sine 1kHz -6dBFS": 0.501300924697842,
+        "sine 19kHz -6dBFS": 0.5429138107167816,
+        "sine 20kHz -1dBFS": 0.956574389691104,
+        "two-tone 19+20kHz": 0.47959527707039185,
+        "SMPTE 60Hz+7kHz": 0.48000306596332815,
+        "multitone 31 componenti": 0.5013519705971595,
+        "rumore bianco 20kHz LP": 0.5205495623743241,
+        "rumore rosa 20kHz LP": 0.46344524146451593,
+        "rumore marrone 20kHz LP": 0.4150654450849931,
+        "triangolare 1kHz": 0.50004861979242,
+        "quadra band-limited 1kHz": 0.5277666286689812,
+        "dente di sega band-limited 1kHz": 0.5000141882396524,
+        "treno impulsi 20Hz": 0.47923948513500153,
+        "burst 10kHz": 0.4819035918947873,
+        "sweep log 20Hz-20kHz": 0.5476050006933469,
+        "sine 1kHz 0dBFS": 0.9992065974726874,
+        "quadra band-limited 0dBFS": 1.0544825100202448
+      },
+      "wall_s": 0.16896672999996554,
+      "exit_code": 3,
+      "run": null,
+      "fault": {
+        "frame": "340992",
+        "total": "354816",
+        "elapsed_ms": "163.672",
+        "max_v": "0.386397",
+        "max_state": "1.51761",
+        "lookahead_ms": "0",
+        "reason": "ingresso DSP DoP256 non finito o oltre +/-1 FS"
+      },
+      "max_state": 1.51761,
+      "fault_expected_peak_guard": true,
+      "fault_message": "ingresso DSP DoP256 non finito o oltre +/-1 FS",
+      "partial_analysis": {
+        "dop_marker_ok": true,
+        "left_density": 0.5009164437875375,
+        "right_density": 0.5006028367234422,
+        "max_input_peak": 1.0544825100202448,
+        "segments": {
+          "silence": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "DC +0.10": {
+            "mean_l": 0.05001273292957029,
+            "mean_r": 0.041509350399149665,
+            "expected_mean_l": 0.05,
+            "dc_error_l": 1.2732929570290208e-05
+          },
+          "DC -0.10": {
+            "mean_l": -0.05001273292957029,
+            "mean_r": -0.041509350399149665,
+            "expected_mean_l": -0.05,
+            "dc_error_l": -1.2732929570290208e-05
+          },
+          "sine 1kHz -60dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.0004965326753215893,
+            "expected_tone_amplitude": 0.0005,
+            "tone_error_pct": -0.6934649356821421
+          },
+          "sine 1kHz -20dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.050004215838531,
+            "expected_tone_amplitude": 0.05,
+            "tone_error_pct": 0.008431677061992993
+          },
+          "sine 1kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.25059732408839147,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": 0.0014793971221171986
+          },
+          "sine 19kHz -6dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.2505832482604241,
+            "expected_tone_amplitude": 0.2505936168136361,
+            "tone_error_pct": -0.00413759669694036
+          },
+          "sine 20kHz -1dBFS": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.445636973987744,
+            "expected_tone_amplitude": 0.4456254690668728,
+            "tone_error_pct": 0.002581746706553645
+          },
+          "two-tone 19+20kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "SMPTE 60Hz+7kHz": {
+            "mean_l": -0.0078279836575617,
+            "mean_r": 0.0077836952068824255
+          },
+          "multitone 31 componenti": {
+            "mean_l": 0.01752715435632273,
+            "mean_r": 0.014847703090226646
+          },
+          "rumore bianco 20kHz LP": {
+            "mean_l": 0.005192820842144889,
+            "mean_r": 0.004085609575163037
+          },
+          "rumore rosa 20kHz LP": {
+            "mean_l": 0.02421471040889312,
+            "mean_r": 0.022243874353665424
+          },
+          "rumore marrone 20kHz LP": {
+            "mean_l": 0.04602677236843562,
+            "mean_r": 0.04319231152496208
+          },
+          "triangolare 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "quadra band-limited 1kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "dente di sega band-limited 1kHz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "treno impulsi 20Hz": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": -1.1072112669818528e-05
+          },
+          "burst 10kHz": {
+            "mean_l": -1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05
+          },
+          "sweep log 20Hz-20kHz": {
+            "mean_l": -0.031765891249709355,
+            "mean_r": -0.028289247871386338
+          },
+          "sine 1kHz 0dBFS": {
+            "mean_l": 1.1072112669818528e-05,
+            "mean_r": 1.1072112669818528e-05,
+            "measured_tone_amplitude_l": 0.49949510283531645,
+            "expected_tone_amplitude": 0.4995,
+            "tone_error_pct": -0.0009804133500601608
+          }
+        },
+        "right_left_density_delta": -0.0003136070640953337
+      },
+      "partial_run": {
+        "processed_input_frames": 340992,
+        "audio_s": 0.483265306122449,
+        "elapsed_s": 0.16367199999999998,
+        "realtime_factor": 0.33867939189189183,
+        "max_v": "0.386397"
+      }
+    }
+  ],
+  "unexpected_failures": [],
+  "source_sha256": {
+    "experiments/dsd_signal_lab.cpp": "b1b79f73f8d7822f26a433f307eb7aef0126a3048e0915e657abd12d53ac80e4",
+    "src/dsd_stream.hpp": "156797dd41ff10176d85f34d521559b624459259d72896d3f76f0fe91cec36db",
+    "src/dsd_modulator_profiles.hpp": "171255c2139c07d7661a8458e347e415dc5848b2c5b55d17d1d5354be91d3527",
+    "src/dsd_modulators_stereo_sse2.hpp": "e7ad7042d1f42db1b1406222aa9b8dd7af0ad2be4442259de4d0a0f8fee6eae5"
+  },
+  "caf_sha256": {
+    "x8_lin_1024.caf": "8808089e41a9730fb3eb1e8314151316a5a7bb54275c109d2ed72b090672bcba",
+    "x16_lin_2048.caf": "ab431dacd0242ff32d1075ac6cb8d378637f610aba94dd35baaaec5974972a1d"
+  },
+  "qualification_scope": "C++ DSD256 DoP modulator/halfband/packing with offline float64 CAF convolution; no native audio device",
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64"
+  }
+}

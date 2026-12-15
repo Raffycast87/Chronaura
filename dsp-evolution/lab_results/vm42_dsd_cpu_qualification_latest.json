@@ -1,0 +1,105 @@
+{
+  "schema": "chronaura-vm42-dsd-cpu-qualification/1",
+  "timestamp_utc": "2026-12-10T14:55:46Z",
+  "status": "VM42_CPU_BUDGET_FAIL",
+  "host": {
+    "platform": "Linux-6.12.57-volumio-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Celeron(R) 2957U @ 1.40GHz",
+    "logical_cpus": 2,
+    "sse2": true,
+    "sse41": true,
+    "sse42": true,
+    "avx": false,
+    "avx2": false,
+    "fma": false
+  },
+  "target_requirement": "Intel Celeron 2957U (Haswell), x86-64, SSE2 baseline; no AVX/AVX2/FMA codegen",
+  "exact_vm42_host": true,
+  "budget_single_core_realtime_factor_max": 0.85,
+  "matrix_complete": true,
+  "matrix_expected_runs": 10,
+  "matrix_observed_runs": 10,
+  "host_has_sse2": true,
+  "binary_isa_policy": "x86-64/SSE2 baseline; AVX/AVX2/FMA codegen disabled and verified by tools/check_vm42_isa.sh",
+  "budget_pass": false,
+  "wall_time_s": 26.156780004501343,
+  "runs": [
+    {
+      "input_rate_hz": 352800,
+      "profile": "ca.ref.05",
+      "realtime_factor": 1.0518,
+      "one_core_rt_share_pct": 105.18,
+      "digest": "dc37a0f9bbe65c0b"
+    },
+    {
+      "input_rate_hz": 352800,
+      "profile": "ca.temporal.07",
+      "realtime_factor": 2.9667,
+      "one_core_rt_share_pct": 296.67,
+      "digest": "3acecb3f7526bef3"
+    },
+    {
+      "input_rate_hz": 352800,
+      "profile": "ca.dynamic.05",
+      "realtime_factor": 2.7499,
+      "one_core_rt_share_pct": 274.99,
+      "digest": "57e5388c2efd7577"
+    },
+    {
+      "input_rate_hz": 352800,
+      "profile": "ca.multistage.32",
+      "realtime_factor": 1.9262,
+      "one_core_rt_share_pct": 192.62,
+      "digest": "29a8498af1fdd4c9"
+    },
+    {
+      "input_rate_hz": 352800,
+      "profile": "ca.feedback.05",
+      "realtime_factor": 1.0186,
+      "one_core_rt_share_pct": 101.86,
+      "digest": "409b3d3a963fe4ad"
+    },
+    {
+      "input_rate_hz": 705600,
+      "profile": "ca.ref.05",
+      "realtime_factor": 0.896,
+      "one_core_rt_share_pct": 89.6,
+      "digest": "659e5206116977b1"
+    },
+    {
+      "input_rate_hz": 705600,
+      "profile": "ca.temporal.07",
+      "realtime_factor": 2.7344,
+      "one_core_rt_share_pct": 273.44,
+      "digest": "28ab111dc09451e8"
+    },
+    {
+      "input_rate_hz": 705600,
+      "profile": "ca.dynamic.05",
+      "realtime_factor": 2.5041,
+      "one_core_rt_share_pct": 250.41,
+      "digest": "6bac4552ad4f032f"
+    },
+    {
+      "input_rate_hz": 705600,
+      "profile": "ca.multistage.32",
+      "realtime_factor": 1.6894,
+      "one_core_rt_share_pct": 168.94,
+      "digest": "78ba63b505f4e257"
+    },
+    {
+      "input_rate_hz": 705600,
+      "profile": "ca.feedback.05",
+      "realtime_factor": 0.7842,
+      "one_core_rt_share_pct": 78.42,
+      "digest": "eb8f7e26c702d982"
+    }
+  ],
+  "limitations": [
+    "Short benchmark matrix; not an endurance or scheduler-jitter certification.",
+    "Only an exact Celeron 2957U host can produce VM42_PRELIMINARY_PASS.",
+    "Final GO also requires sustained playback with actual ALSA backend, target kernel and device load."
+  ],
+  "provenance": "Eseguito su VM42 reale (Celeron 2957U) il 12-12-2026 (DSP-02): sorgenti canonici locali con hash MATCH (bench_dsd_pipeline_rt.cpp 28bbb290, bench_modulators_stereo_sse2.cpp 771a890d, qualify_vm42_dsd_cpu.py 15a452f4), build g++ 12.2 SSE2-safe come Engine TST-105, matrice 5 profili x {352800,705600} x 5 trial (mediana), status qualify = VM42_CPU_BUDGET_FAIL (budget RT<=0.85x superato da tutti i profili a 352800 e da 3 profili a 705600). Bench isolato modulatori (250k frame stereo, mediana 5): ca.feedback.05 scalare 0.011944s vs SSE2 0.010756s (1.110x); ca.multistage.32 scalare 0.056805s vs SSE2 0.029168s (1.948x). Storico precedente sostituito: report EPYC REFERENCE_HOST_ONLY del 2026-11-17 (RT 0.24x-0.72x, budget_pass=true) — non trasferibile al target. Nota metodo: la matrice misura halfband+modulatore+packing DoP (352800 = uscita x8 da 44100, 705600 = x16); NON include FIR CAF/EQ/ASRC/ALSA ne' il percorso Direct 1:1 a rate nativo 44100 Hz, il cui costo per clock di modulatore e' identico ma l'overhead halfband va misurato separatamente per il budget Direct esatto. Report riportato nel workspace locale canonico (sincronia STR-07)."
+}

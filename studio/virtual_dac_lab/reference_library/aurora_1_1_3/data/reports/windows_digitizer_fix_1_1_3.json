@@ -1,0 +1,29 @@
+{
+  "release": "AURORA Virtual DAC Lab 1.1.3 Windows Digitizer Fix",
+  "date": "2026-10-29",
+  "issues_from_user_log": [
+    {
+      "issue": "Stereophile JPEG height mismatch",
+      "fix": "Use calibrated source-pixel plot bounds for Stereophile JPEGs; require expected width only and validate frame bounds",
+      "profiles": ["chord_dave_output", "dcs_vivaldi_f1_output", "dcs_vivaldi_f5_output", "msb_diamond_f1", "msb_diamond_f3", "msb_diamond_f4"]
+    },
+    {
+      "issue": "FileNotFoundError while writing CSV and PNG under a deeply nested path",
+      "fix": "Move output runs to short relative roots: runs/<run_id>/ and runs/dcs_f1_pilot/<run_id>/"
+    },
+    {
+      "issue": "PyMuPDF fitz deprecation warning",
+      "fix": "Prefer import pymupdf with compatibility fallback to import fitz"
+    },
+    {
+      "issue": "Windows console mojibake in AURORA title",
+      "fix": "Set code page 65001 in the two digitizer batch launchers"
+    }
+  ],
+  "automated_tests": {"passed": 22, "failed": 0},
+  "synthetic_end_to_end": "PASS: 600x432 raster, pixel frame fixed at [73,10,584,365], CSV and two PNG outputs created",
+  "python_syntax": "PASS",
+  "real_source_batch_run": "NOT_RUN_IN_THIS_SESSION",
+  "hardware_emulation_validation": false,
+  "visual_audit_required": true
+}

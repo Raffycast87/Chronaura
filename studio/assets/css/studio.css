@@ -1,0 +1,482 @@
+:root{--bg:#080d17;--panel:#101a2a;--panel2:#142238;--line:#233751;--muted:#8ea3bd;--text:#edf4ff;--blue:#4aa8ff;--accent:var(--blue);--cyan:#5ce1e6;--violet:#9b8cff;--green:#58d6a1;--amber:#ffc46b;--red:#ff7585;--shadow:0 18px 55px #0007}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 70% -10%,#17345a 0%,transparent 65%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.side{border-right:1px solid var(--line);background:#0a1220eF;padding:22px 14px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#4aa8ff,#836bff);display:grid;place-items:center;box-shadow:0 0 28px #4aa8ff55}.logo svg{width:23px}.brand b{font-size:17px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.navlabel{font-size:10px;color:#68809e;letter-spacing:.16em;text-transform:uppercase;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#a9bad0;display:flex;align-items:center;gap:12px}.nav button:hover{background:#17263b;color:white}.nav button.active{background:linear-gradient(90deg,#1c4774,#172c4a);color:white;box-shadow:inset 2px 0 var(--blue)}.ico{width:18px;text-align:center;color:#7ea4ce;font-size:16px}.sidefoot{margin-top:auto;border:1px solid var(--line);background:#0e1a2b;border-radius:13px;padding:13px}.sidefoot small{color:var(--muted)}.sidefoot b{display:block;margin:5px 0}.main{min-width:0}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#091322b8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--text);font-weight:600}.topright{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:#b5c7dd;font-size:11px;background:#101d30}.pill.demo{color:var(--amber);border-color:#765b2d;background:#2a2114}.mode{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:#0d1828}.mode button{border:0;background:transparent;padding:7px 10px;color:var(--muted);border-radius:7px;font-size:11px}.mode button.on{background:#23476d;color:white}.content{max-width:1500px;margin:auto;padding:28px 30px 48px}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}.welcome h1{font-size:29px;line-height:1.15;margin:7px 0}.welcome p{margin:0;color:var(--muted);max-width:700px}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#14243a;border-radius:9px;padding:9px 13px;font-size:12px}.btn.primary{background:linear-gradient(100deg,#2879c9,#6258c8);border-color:transparent}.grid{display:grid;gap:14px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.card{background:linear-gradient(145deg,#121f32,#0e1929);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:17px;min-width:0}.metric .label{color:var(--muted);font-size:11px}.metric .value{font-size:26px;font-weight:650;letter-spacing:-.04em;margin:7px 0 2px}.metric .foot{color:#7891ad;font-size:10px}.metric .value em{font-style:normal;font-size:12px;color:var(--muted);font-weight:500}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 10px #58d6a177}.mainrow{grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr)}.cardhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.cardhead h2{font-size:13px;margin:0;letter-spacing:.02em}.muted{color:var(--muted)}.chain{display:flex;align-items:center;gap:8px;min-height:118px}.node{flex:1;min-width:0;text-align:center;border:1px solid #294767;background:linear-gradient(160deg,#162d49,#111e31);border-radius:12px;padding:15px 8px;cursor:pointer;transition:.18s}.node:hover,.node.selected{border-color:var(--cyan);box-shadow:0 0 0 2px #5ce1e622,0 8px 30px #0005}.node .glyph{font-size:19px;margin-bottom:8px;color:var(--blue)}.node b{display:block;font-size:12px}.node small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.arrow{color:#577494;font-size:18px}.chainnote{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px}.state{color:var(--green)}.profilelist{display:grid;gap:9px}.profile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;background:#0d1929;border:1px solid #20334c;border-radius:10px}.profile b{font-size:12px}.profile small{display:block;color:var(--muted);font-size:10px}.tag{font-size:9px;border-radius:99px;padding:4px 7px;color:var(--green);border:1px solid #28644f;background:#102a25;white-space:nowrap}.tag.lab{color:var(--amber);border-color:#70562d;background:#2b2113}.lower{grid-template-columns:1.1fr 1fr 1fr;margin-top:14px}.bars{display:grid;gap:12px}.barrow{display:grid;grid-template-columns:80px 1fr 40px;align-items:center;gap:10px;font-size:11px;color:var(--muted)}.track{height:7px;background:#1e3048;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#3999f2,#8a7cff)}.activity{display:grid;gap:12px}.event{display:flex;gap:10px;font-size:11px;color:#b5c6db}.event i{width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-top:5px;flex:none}.event small{display:block;color:var(--muted);font-size:10px}.panel{display:none}.panel.show{display:block}.subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.setting{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}.setting:last-child{border:0}.setting span{color:var(--muted)}.setting b{text-align:right}.notice{border:1px solid #6b542c;background:#282012;color:#e8c98f;border-radius:10px;padding:12px;font-size:11px;margin-bottom:14px}.mobilemenu{display:none}
+@media(max-width:1050px){.app{grid-template-columns:205px 1fr}.metrics{grid-template-columns:repeat(2,1fr)}.mainrow{grid-template-columns:1fr}.lower{grid-template-columns:1fr 1fr}.chain{gap:5px}.node{padding:12px 4px}}
+@media(max-width:700px) and (hover:none) and (pointer:coarse){.app{display:block}.side{display:none}.top{height:62px;padding:0 15px}.mobilemenu{display:inline-block}.content{padding:22px 15px}.welcome{display:block}.actions{margin-top:15px}.welcome h1{font-size:24px}.metrics{gap:9px}.metric .value{font-size:22px}.lower,.subgrid{grid-template-columns:1fr}.chain{display:grid;grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center;height:12px}.node{padding:12px}.topright .pill:not(.demo){display:none}}
+
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{color:var(--muted);font-size:11px}.field input,.field select{width:100%;background:#091525;border:1px solid #2b4461;border-radius:9px;color:var(--text);padding:10px 11px;font:inherit}.field input:focus,.field select:focus{outline:2px solid #5ce1e655;border-color:var(--cyan)}.formactions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.statusline{display:flex;align-items:center;gap:7px}.dot.off{background:var(--amber);box-shadow:none}.dot.error{background:var(--red);box-shadow:none}.api-meta{color:var(--muted);font-size:10px;margin-top:10px}.kvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kv{padding:11px;background:#0c1929;border:1px solid #20334c;border-radius:10px;min-width:0}.kv small{display:block;color:var(--muted);font-size:10px}.kv b{display:block;margin-top:4px;overflow-wrap:anywhere}.tag.neutral{color:#adc2dc;border-color:#38516d;background:#142237}.tag.warn{color:var(--amber);border-color:#765b2d;background:#2a2114}.tag.ok{color:var(--green);border-color:#28644f;background:#102a25}.tag.bad{color:var(--red);border-color:#713a4a;background:#2a1620}.tablelist{display:grid;gap:8px}.profile[data-id]{cursor:pointer}.profile[data-id]:hover{border-color:var(--cyan)}.notice.info{border-color:#294b70;background:#102039;color:#bcd7f7}.notice.danger{border-color:#713a4a;background:#2a1620;color:#ffc0c8}.mode button{min-width:68px}.status-mini{font-size:10px;color:var(--muted)}.staged-msg{font-size:11px;color:var(--cyan);min-height:16px}.mutedline{color:var(--muted);font-size:11px}.metric .value.compact{font-size:19px}.nav button .tag{margin-left:auto}
+@media(max-width:700px) and (hover:none) and (pointer:coarse){.formgrid,.kvgrid{grid-template-columns:1fr}.topright .mode{display:none}}
+.chain-bypassed{display:grid;grid-template-columns:minmax(115px,.35fr) 1fr;align-items:start;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.chain-bypassed[hidden]{display:none}
+.chain-bypassed-title{font-size:10px;color:var(--muted);padding:10px 0}
+.chain-bypassed-items{display:flex;flex-wrap:wrap;gap:8px}
+.node.bypassed{opacity:.62;border-style:dashed;background:#101827}
+.node.not-implemented{border-style:dashed;border-color:#765b2d}
+.node.simulated{border-color:#765b2d}
+.node.direct{border-color:var(--cyan)}
+@media(max-width:700px) and (hover:none) and (pointer:coarse){.chain-bypassed{grid-template-columns:1fr}.chain-bypassed-title{padding:0}}
+
+/* Path-aware controls: same Studio workspace, separate valid parameters. */
+.direct-only{display:none}
+body.direct-mode .fir-only{display:none}
+body.direct-mode .direct-only{display:grid}
+body.direct-mode #output-mode{pointer-events:none;opacity:.65}
+body.direct-dsd-mode .fir-only{display:none!important}
+body.direct-dsd-mode .direct-only{display:grid!important}
+body.direct-dsd-mode .dsd-mod-field{display:grid!important}
+.pcm-direct-only,.pcm-direct-status{display:none}
+body.pcm-direct-mode .fir-only,body.pcm-direct-mode .direct-only{display:none!important}
+body.pcm-direct-mode .pcm-direct-only{display:grid!important}
+body.pcm-direct-mode .pcm-direct-status{display:flex}
+body.pcm-direct-mode #output-mode{pointer-events:none;opacity:.65}
+
+/* Signal Path Analyzer: exact integer sample points, rendered outside the audio thread. */
+.scope-card{margin-bottom:14px}.scope-toolbar,.scope-actions,.scope-title,.scope-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}.scope-toolbar{margin:8px 0 14px}.scope-actions{justify-content:flex-end}.scope-grid{display:grid;grid-template-columns:1fr;gap:12px}.scope-pane{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(5,10,18,.65);min-width:0}.scope-title{font-size:11px;letter-spacing:.06em;color:var(--text);margin-bottom:8px}.scope-title span{font-size:10px;font-weight:400;color:var(--muted);letter-spacing:0}.scope-pane canvas{display:block;width:100%;height:210px;background:#070d17;border-radius:8px}.scope-foot{justify-content:flex-start;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:10px}.scope-foot span{padding-right:14px;border-right:1px solid var(--line)}.scope-foot span:last-child{border:0}@media(min-width:1100px){.scope-grid{grid-template-columns:1fr 1fr}}@media(max-width:700px) and (hover:none) and (pointer:coarse){.scope-toolbar{align-items:flex-start;flex-direction:column}.scope-actions{width:100%}.scope-actions button{flex:1}.scope-pane canvas{height:180px}}
+
+/* RC2 Rev N: read-only hardware discovery inventory. */
+.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}.device-card{min-width:0}.device-card .setting{gap:12px}.device-card .setting b{max-width:65%;overflow-wrap:anywhere;font-size:11px}.device-endpoints{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.device-endpoints h3{font-size:11px;margin:0 0 8px;color:var(--muted)}.device-endpoint{display:grid;gap:3px;padding:9px 10px;margin:7px 0;background:#0b1727;border:1px solid #20334c;border-radius:8px}.device-endpoint b{font-size:11px;overflow-wrap:anywhere}.device-endpoint span,.device-endpoint small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+
+
+/* Revision N: two intentional operating levels. Advanced controls are absent, not merely dimmed, in Base mode. */
+.advanced-only{display:none!important}
+body.advanced-mode .advanced-only{display:block!important}
+body.advanced-mode .nav button.advanced-only{display:flex!important}
+body.advanced-mode .panel.advanced-only.show{display:block!important}
+body.advanced-mode .field.advanced-only{display:grid!important}
+body.advanced-mode .formgrid.advanced-only,
+body.advanced-mode .grid.advanced-only{display:grid!important}
+body.advanced-mode .formactions.advanced-only{display:flex!important}
+body.advanced-mode .cardhead.advanced-only{display:flex!important}
+body.advanced-mode .setting.advanced-only{display:flex!important}
+body.advanced-mode .api-meta.advanced-only{display:block!important}
+body.base-mode .panel.advanced-only{display:none!important}
+#capture-endpoint-select,#playback-endpoint-select{width:100%;background:#091525;border:1px solid #2b4461;border-radius:9px;color:var(--text);padding:10px 11px;font:inherit}
+#capture-endpoint-select:disabled,#playback-endpoint-select:disabled{opacity:.55;cursor:not-allowed}
+.device-selection-help{margin-top:9px;color:var(--muted);font-size:11px}
+
+body.direct-mode .fir-only{display:none!important}
+body.base-mode.direct-mode .direct-only{display:grid!important}
+body.advanced-mode.direct-mode .direct-only{display:grid!important}
+body.direct-dsd-mode .fir-only{display:none!important}
+body.base-mode.direct-dsd-mode .direct-only{display:grid!important}
+body.advanced-mode.direct-dsd-mode .direct-only{display:grid!important}
+body.advanced-mode.direct-dsd-mode .dsd-mod-field{display:grid!important}
+body.advanced-mode:not(.direct-mode) .fir-only.advanced-only{display:grid!important}
+body.advanced-mode.direct-mode .direct-only.advanced-only{display:grid!important}
+body.base-mode .fir-only.advanced-only{display:none!important}
+/* TST-107: path-aware visibility must outrank the generic Advanced rule above
+   (body.advanced-mode .field.advanced-only, specificity 0,3,1). Without this
+   block, Advanced fields carrying BOTH fir-only and advanced-only (PCM format,
+   dither, ASRC/drift, auto-headroom) stayed visible in Direct/Direct-DSD, and
+   direct-only Advanced fields stayed visible in FIR paths: Config showed
+   FIR controls live while the Rack pipeline correctly excluded them. */
+body.advanced-mode.direct-mode .fir-only{display:none!important}
+body.advanced-mode.direct-dsd-mode .fir-only{display:none!important}
+body.advanced-mode.direct-dsd-mode .fir-only.dsd-mod-field{display:grid!important}
+body.advanced-mode.pcm-direct-mode .fir-only,body.advanced-mode.pcm-direct-mode .direct-only{display:none!important}
+body.advanced-mode:not(.direct-mode):not(.direct-dsd-mode):not(.pcm-direct-mode) .direct-only{display:none!important}
+/* GUI-04: inapplicable controls are hidden, not merely disabled. Path/output-aware
+   blocks outrank the generic Advanced rule (specificity 0,3,1); values stay in
+   the DOM and in the per-path payload (studio.js buildDspPayload) unchanged. */
+body.advanced-mode:not(.path-dsd-out) .field.fir-only.dsd-mod-field{display:none!important}
+body.advanced-mode.path-dsd-out .field.fir-only.dsd-mod-field{display:grid!important}
+body.advanced-mode:not(.path-pcm-quantizer) .field.advanced-only.path-pcm-quantizer-field{display:none!important}
+body.advanced-mode:not(.path-output-choice) .field.advanced-only.path-output-field{display:none!important}
+body.direct-mode .path-output-field,body.direct-dsd-mode .path-output-field,body.pcm-direct-mode .path-output-field{display:none!important}
+body.direct-mode .field.direct-only.direct-stored-field,body.direct-dsd-mode .field.direct-only.direct-stored-field{display:none!important}
+body.advanced-mode.direct-mode .field.advanced-only.direct-only.direct-stored-field,body.advanced-mode.direct-dsd-mode .field.advanced-only.direct-only.direct-stored-field{display:none!important}
+body.direct-mode .cardhead.advanced-only.live-ab-panel,body.direct-dsd-mode .cardhead.advanced-only.live-ab-panel,body.pcm-direct-mode .cardhead.advanced-only.live-ab-panel{display:none!important}
+body.direct-mode .notice.info.advanced-only.live-ab-panel,body.direct-dsd-mode .notice.info.advanced-only.live-ab-panel,body.pcm-direct-mode .notice.info.advanced-only.live-ab-panel{display:none!important}
+body.direct-mode .formgrid.advanced-only.live-ab-panel,body.direct-dsd-mode .formgrid.advanced-only.live-ab-panel,body.pcm-direct-mode .formgrid.advanced-only.live-ab-panel{display:none!important}
+body.direct-mode .formactions.advanced-only.live-ab-panel,body.direct-dsd-mode .formactions.advanced-only.live-ab-panel,body.pcm-direct-mode .formactions.advanced-only.live-ab-panel{display:none!important}
+body.advanced-mode:not(.path-pcm-quantizer) .ldf-field,body.advanced-mode:not(.path-pcm-quantizer) .ldf-btn{display:none!important}
+body.advanced-mode .panel.advanced-only{display:none!important}
+body.advanced-mode .panel.advanced-only.show{display:block!important}
+
+body.advanced-mode .actions .advanced-only{display:inline-flex!important}
+.security-note{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.security-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.nav-close,.side-mode,.nav-backdrop{display:none}
+@media(max-width:700px) and (hover:none) and (pointer:coarse){
+ .mobilemenu{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#101d30;padding:5px 8px;margin-right:5px}
+ .nav-close{display:block;text-align:left}
+ .side-mode{display:block}
+ .side-mode .mode{width:100%}
+ .side-mode .mode button{flex:1}
+ .nav-backdrop{position:fixed;inset:0;z-index:10;border:0;background:#02060dcc}
+ .nav-backdrop[hidden]{display:none!important}
+ body.mobile-nav-open{overflow:hidden}
+ body.mobile-nav-open .nav-backdrop{display:block}
+ body.mobile-nav-open .side{display:flex!important;position:fixed;inset:0 auto 0 0;z-index:11;width:min(320px,86vw);overflow-y:auto;overscroll-behavior:contain;box-shadow:var(--shadow)}
+}
+
+
+/* Integrated Virtual DAC Lab: compact research workspace, no audio-thread controls. */
+.vdl-card{margin-top:14px}.vdl-card .field{margin:9px 0}.vdl-card textarea{width:100%;min-height:84px;resize:vertical;background:#091525;border:1px solid #2b4461;border-radius:9px;color:var(--text);padding:10px 11px;font:inherit;font-size:11px;line-height:1.5}.vdl-card input,.vdl-card select{width:100%;background:#091525;border:1px solid #2b4461;border-radius:9px;color:var(--text);padding:10px 11px;font:inherit;font-size:11px}.vdl-card .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}.vdl-card .field{display:grid;gap:6px;color:var(--muted);font-size:11px}.vdl-list{display:grid;gap:8px;margin-top:10px}.vdl-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:10px;background:rgba(7,16,28,.7)}.vdl-item b{display:block;font-size:11px;overflow-wrap:anywhere}.vdl-item small{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere;margin-top:4px}.vdl-item-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.vdl-item-actions .btn{font-size:10px;padding:6px 9px}.vdl-status{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.vdl-card .formactions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}.vdl-card .formactions .mutedline{font-size:10px}.vdl-card .btn{cursor:pointer}@media(max-width:700px) and (hover:none) and (pointer:coarse){.vdl-item{grid-template-columns:1fr}.vdl-item-actions{justify-content:flex-start}}
+
+/* Revision S: isolated virtual Studio sandbox and structured Virtual DAC Lab workbench. */
+.simulation-toggle{border-color:#80612b;background:#2b2113;color:#ffd58d;font-weight:650;white-space:nowrap}.simulation-toggle:hover{border-color:var(--amber)}.simulation-toggle:disabled{opacity:.65;cursor:wait}.simulation-pill{color:#aebdd0;background:#111c2b;border-color:#344a63;white-space:nowrap}.simulation-pill.active{color:#79e2b2;border-color:#28644f;background:#102a25}.simulation-mode .simulation-context{display:block}.simulation-context{display:none;border-left:3px solid var(--cyan);padding:8px 11px;background:#0d2030;border-radius:0 8px 8px 0}.simulation-mode .simulation-toggle{background:#123a2b;border-color:#2a7958;color:#8cf0c1}.simulation-mode #engine-start-top,.simulation-mode #engine-stop-top,.simulation-mode #engine-apply{opacity:.5;cursor:not-allowed}.device-card .tag:has(+span){white-space:nowrap}
+.vdl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 13px;padding:6px;border:1px solid var(--line);border-radius:12px;background:#0b1727;position:sticky;top:86px;z-index:3}.vdl-tab-button{border:1px solid transparent;border-radius:8px;padding:9px 14px;background:transparent;color:var(--muted);font-size:11px;font-weight:600}.vdl-tab-button:hover{background:#14263c;color:var(--text)}.vdl-tab-button.active{background:linear-gradient(110deg,#1e4770,#342c68);border-color:#426b9c;color:#fff;box-shadow:0 4px 18px #0004}.vdl-tab-panel{display:block;min-width:0}.vdl-tab-panel[hidden]{display:none!important}.vdl-tab-panel>.card,.vdl-tab-panel>.grid{margin-top:0}.vdl-tab-panel .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.vdl-tab-panel .vdl-card{height:100%;margin-top:0}.vdl-results-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.vdl-results-grid>.card{margin-top:0}.vdl-bench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vdl-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vdl-dac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vdl-tab-panel .card{min-width:0}.vdl-tab-panel textarea{min-height:112px}.vdl-summary-grid{align-items:stretch}.vdl-summary-grid>.card{height:100%}.vdl-summary-grid .setting b{max-width:58%;overflow-wrap:anywhere}.vdl-card .cardhead{gap:12px}.vdl-card .cardhead h2{line-height:1.4}.vdl-workflow-note{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #31516e;border-radius:10px;background:#0d2032;color:#c1d8ed;font-size:11px;margin:0 0 14px}.vdl-workflow-note strong{color:#fff}.vdl-tab-panel .notice{margin-top:0}@media(max-width:900px){.topright{gap:7px;flex-wrap:wrap;justify-content:flex-end}.vdl-tabs{top:72px}.vdl-tab-panel .grid,.vdl-results-grid{grid-template-columns:1fr}}@media(max-width:700px) and (hover:none) and (pointer:coarse){.top{height:auto;min-height:62px;align-items:flex-start;gap:8px;padding-top:10px;padding-bottom:10px}.topright{max-width:64%;gap:5px}.simulation-toggle{font-size:10px;padding:7px 8px}.simulation-pill{font-size:9px;padding:5px 7px}.vdl-tabs{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}.vdl-tab-button{padding:10px 5px}.vdl-tab-panel .grid,.vdl-results-grid{grid-template-columns:1fr}}
+.simulation-context[hidden]{display:none!important}
+
+/* Read-only test observer: no controls that can affect the Engine or test processes. */
+.test-observer-page #engine-start-top,.test-observer-page #engine-stop-top,.test-observer-page #simulation-toggle{display:none}
+.test-observer-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
+.test-observer-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.test-run{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px;background:#0c1929;border:1px solid #20334c;border-radius:10px}
+.test-run-info{display:grid;gap:4px;min-width:0}
+.test-run-info b{font-size:12px;overflow-wrap:anywhere}
+.test-run-info small{color:var(--muted);font-size:10px;overflow-wrap:anywhere}
+.test-state{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:5px 8px;font-size:9px;letter-spacing:.04em}
+.test-state.ok{color:var(--green);border-color:#28644f;background:#102a25}
+.test-state.running{color:var(--cyan);border-color:#2c6670;background:#10272d}
+.test-state.bad{color:var(--red);border-color:#713a4a;background:#2a1620}
+.test-state.warn{color:var(--amber);border-color:#765b2d;background:#2a2114}
+.test-state.neutral{color:#adc2dc;border-color:#38516d;background:#142237}
+.test-catalog-card{margin-top:14px}
+.test-catalog{overflow:auto}
+.test-catalog-table{min-width:960px;display:grid;gap:6px}
+.test-catalog-row{display:grid;grid-template-columns:minmax(210px,1.1fr) minmax(145px,.8fr) minmax(160px,.8fr) minmax(320px,1.6fr);gap:12px;align-items:start;padding:10px;border:1px solid #20334c;border-radius:9px;background:#0c1929;font-size:10px}
+.test-catalog-row>*{min-width:0;overflow-wrap:anywhere}
+.test-catalog-row b{font-size:11px}
+.test-catalog-header{background:#142238;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.test-catalog-row .test-state{justify-self:start}
+.test-evidence{color:var(--muted)}
+.test-observer-foot{margin:10px 0}
+.test-observer-page .topright #modes{display:none}
+/* Player Home minimal layout (GUI-01): presentation only, existing bindings reused. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.channel-slot,.channel-zone{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #223145}
+.channel-slot-title{font-weight:600;min-width:210px}
+.channel-zone output{min-width:64px}
+/* GUI-05/U8: pannello MC leggibile — zone in griglia zona|ritardo|livello,
+   controlli scena impilati con respiro, stato sorgente raggruppato. */
+.mc-panel-note{margin:2px 0 10px;max-width:72ch}
+.channel-zone{display:grid;grid-template-columns:minmax(190px,1.15fr) minmax(200px,1fr) minmax(200px,1fr);gap:6px 16px;align-items:center}
+.channel-zone-head{color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding-bottom:4px}
+.channel-zone-control{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-width:0}
+.channel-zone-control label{font-size:11px;color:#91a4bf;white-space:nowrap}
+.channel-zone-control input[type=range]{width:100%;min-width:0}
+.channel-zone-control output,.channel-zone output{font-variant-numeric:tabular-nums;text-align:right}
+.mc-scene-controls{flex-wrap:wrap;row-gap:10px}
+.mc-scene-controls .scope-channel{min-height:44px}
+.avr-setup-flow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.avr-step-pill{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--muted);background:#0b1220}
+.avr-step-done{color:var(--text);border-color:#2f6f4f;background:#0e2419}
+.scene-save-note{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.mc-wizard{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+body[data-processing-mode='stereo'] #mc-wizard{display:none!important}
+/* One-Touch & Go (MC-GUI-01): the single big MC entry gesture at the top of
+   the Scene card; manual wizard/Patchbay live under #mc-advanced. In Stereo
+   the whole Scene card is hidden by U12, this only keeps the rules specific. */
+#mc-onetouch{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:grid;gap:8px}
+.mc-onetouch-go{font-size:1.05rem;padding:10px 18px}
+body[data-processing-mode='stereo'] #mc-onetouch{display:none!important}
+#mc-advanced{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+body.mc-wizard-on .mc-wizard-current{outline:2px solid var(--focus,#7dd3fc);outline-offset:3px;border-radius:6px}
+#mc-wizard-note:empty,#mc-wizard-summary:empty{display:none}
+.mc-scene-status{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:grid;gap:7px}
+.mc-scene-status-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mc-scene-status-head h3{font-size:13px;margin:0}
+.mc-tech-notes{margin-top:10px}
+.mc-tech-notes>summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:600;padding:6px 0}
+.mc-tech-notes>p{margin:4px 0 2px;max-width:95ch}
+@media(max-width:900px){.channel-zone{grid-template-columns:1fr}.channel-zone-head{display:none}.channel-zone-control{grid-template-columns:64px minmax(0,1fr) 64px}}
+.status-badge{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-align:left}
+.status-badge-detail{color:var(--muted);font-size:11px;white-space:nowrap}
+.player-home{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:14px}
+.player-home-block{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px}
+.player-home-label{font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.player-home-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.player-home-row select{min-height:44px;background:#0b0d10;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:10px 11px}
+#home-preset{flex:1 1 220px;font-size:15px;font-weight:600}
+.player-dsp-toggle{min-height:44px;min-width:96px;font-weight:700}
+.player-home-row .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#home-quick-input,#home-quick-output{flex:1 1 160px;min-width:0}
+.master-bar{position:static;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#12151ae8}
+.master-bar input[type=range]{flex:1 1 220px;min-width:140px;min-height:44px}
+.master-bar .btn{min-height:44px}
+.master-bar .danger{border-color:#713a4a;color:#ffc0c8}
+#master-volume-value{min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.submask>summary{list-style:none}
+@media(max-width:900px){.player-home{grid-template-columns:1fr}.status-badge-detail{display:none}}
+@media(max-width:700px) and (hover:none) and (pointer:coarse){.master-bar{bottom:70px;flex-wrap:wrap}.master-bar input[type=range]{order:3;flex-basis:100%}}
+.test-observer-page .topright{gap:8px}
+/* Patchbay clarity: graphical cables first in Advanced (presentation only, DOM/IDs unchanged). */
+body.advanced-mode #patchbay-advanced{display:flex!important;flex-direction:column}
+#patchbay-advanced>#physical-patchbay{order:-1}
+.cpu-placement .setting b{max-width:72%;font-size:11px;overflow-wrap:anywhere}
+.cpu-placement #thread-scheduler-state{max-width:60%;text-align:right;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:900px){.test-observer-grid{grid-template-columns:1fr}.test-observer-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px) and (hover:none) and (pointer:coarse){.test-observer-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.test-run{display:grid}.test-state{justify-self:start}}
+#vu-panel[hidden]{display:none!important}
+.vu-meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vu-meter{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}
+.vu-meter canvas{display:block;width:100%;height:180px;background:#070d17;border-radius:8px}
+.vu-readout{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:700px){.vu-meters{grid-template-columns:1fr}}
+.scope-grid{grid-template-columns:minmax(0,1fr)}
+.scope-overlay-pane{min-width:0}
+.scope-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.scope-title>span,.scope-channel-key{color:#91a4bf;font-size:11px}
+.scope-overlay-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.scope-series{display:flex;align-items:center;gap:7px;min-width:0}
+.scope-series b{font-size:11px;letter-spacing:.04em}
+.scope-series small{color:#91a4bf;font-size:10px}
+.scope-swatch{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.scope-swatch.input{background:#57d6b1}
+.scope-swatch.output{background:#f6a96b}
+.scope-channel-key{display:flex;align-items:center;gap:5px}
+.scope-line-key{display:inline-block;width:17px;border-top:2px solid #91a4bf}
+.scope-line-key.dashed{border-top-style:dashed;margin-left:4px}
+.scope-overlay-pane canvas{display:block;width:100%;height:auto;max-height:300px;aspect-ratio:25/6;object-fit:fill}
+.scope-channel-label{display:flex;align-items:center;gap:7px;color:#91a4bf;font-size:11px}
+.scope-channel{min-height:36px;background:#0b0d10;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:6px 8px}
+.scene-map canvas{display:block;width:100%;height:auto;max-height:340px;aspect-ratio:25/9;object-fit:fill;background:#070d17;border-radius:8px}
+@media(max-width:700px) and (hover:none) and (pointer:coarse){.scope-overlay-legend{gap:9px}.scope-series{flex-wrap:wrap}.scope-channel-key{width:100%}}
+
+
+/* Physical audio-only Patchbay */
+.physical-patchbay { margin-bottom: 18px; }
+.patchbay-modebar { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
+.physical-device-board { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:12px; }
+.physical-device-block { border:1px solid var(--line, #454545); border-radius:12px; padding:14px; min-width:0; background:var(--panel, rgba(127,127,127,.04)); }
+.physical-device-block h3 { margin:0 0 12px; font-size:1rem; }
+.physical-device-block h4 { margin:12px 0 7px; font-size:.82rem; opacity:.8; }
+.physical-port-list { display:grid; gap:7px; }
+.physical-port { text-align:left; border:1px solid var(--line, #555); border-radius:8px; padding:9px 10px; background:transparent; color:inherit; cursor:pointer; font-size:.82rem; }
+.physical-port.out { border-left:4px solid #3c9b77; }
+.physical-port.in { border-left:4px solid #548bc4; }
+.physical-port.drop-target { outline:2px dashed var(--accent, #4a9); background:rgba(70,160,120,.12); }
+.physical-inspector { display:grid; gap:5px; margin-top:12px; padding:12px; border-radius:9px; background:rgba(127,127,127,.08); font-size:.85rem; }
+.physical-inspector span { line-height:1.5; }
+#physical-patchbay [hidden] { display:none !important; }
+@media (max-width:640px) { .physical-device-board { grid-template-columns:1fr; } }
+
+.physical-panel-reference { display:block; width:100%; height:auto; max-height:145px; object-fit:contain; border-radius:7px; background:#171717; margin:6px 0 10px; }
+
+/* Physical Patchbay 2.3 — semi-realistic orthogonal device editor */
+.physical-device-board{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px;margin-top:14px;isolation:isolate}
+.physical-device-block{position:relative;z-index:1;min-width:0;border:1px solid var(--line,#454545);border-radius:14px;padding:14px;background:linear-gradient(145deg,rgba(125,135,148,.10),rgba(15,19,24,.20));box-shadow:0 10px 26px rgba(0,0,0,.14)}
+.physical-device-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.physical-device-heading h3{margin:0;font-size:.98rem;letter-spacing:.01em}
+.physical-device-heading span{font-size:.64rem;letter-spacing:.12em;color:var(--muted,#9299a3);white-space:nowrap}
+.physical-panel-wrap{margin-top:12px}
+.physical-panel-heading{font-size:.66rem;letter-spacing:.14em;font-weight:700;color:var(--muted,#aab1bb);margin:0 0 6px 2px}
+.physical-panel-stage{position:relative;width:100%;aspect-ratio:5.87/1;min-height:78px;overflow:visible;filter:drop-shadow(0 9px 7px rgba(0,0,0,.25))}
+.physical-panel-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.physical-device-block.device-topping-e30 .physical-panel-stage{aspect-ratio:3.19/1}
+.physical-port-hotspot{position:absolute;z-index:3;transform:translate(-50%,-50%);width:34px;height:34px;border:0;border-radius:50%;padding:0;background:transparent;cursor:grab;touch-action:none}
+.physical-port-hotspot .hotspot-ring{position:absolute;inset:1px;border:2px solid rgba(255,255,255,.70);border-radius:50%;box-shadow:0 0 0 3px rgba(5,9,14,.72),0 0 12px rgba(255,255,255,.12);background:rgba(12,18,24,.18);transition:transform .12s,border-color .12s,box-shadow .12s}
+.physical-port-hotspot .hotspot-direction{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:8px;line-height:1;font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 1px 3px #000;opacity:.92}
+.physical-port-hotspot.out .hotspot-ring{border-color:#63d7a2}
+.physical-port-hotspot.in .hotspot-ring{border-color:#71baff}
+.physical-port-hotspot.digital .hotspot-ring{box-shadow:0 0 0 3px rgba(5,9,14,.72),0 0 13px rgba(65,185,235,.36)}
+.physical-port-hotspot:hover .hotspot-ring,.physical-port-hotspot.selected .hotspot-ring{transform:scale(1.22);border-color:#fff;box-shadow:0 0 0 4px rgba(8,12,17,.82),0 0 0 7px rgba(103,185,255,.32),0 0 18px rgba(255,255,255,.4)}
+.physical-port-hotspot.drop-target .hotspot-ring{transform:scale(1.4);background:rgba(76,205,145,.36);border-color:#7dffbb;box-shadow:0 0 0 7px rgba(75,220,150,.22)}
+.physical-port-hotspot:focus-visible{outline:2px solid #fff;outline-offset:7px}
+.physical-cable-layer{position:absolute;z-index:4;left:0;top:0;overflow:visible;pointer-events:none}
+.physical-cable{pointer-events:stroke;cursor:pointer;filter:drop-shadow(0 2px 2px rgba(0,0,0,.65));transition:stroke-width .12s}
+.physical-cable:hover,.physical-cable:focus{stroke-width:8;outline:none;filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}
+.physical-inspector{position:relative;z-index:5}
+@media(max-width:700px){.physical-device-board{grid-template-columns:1fr}.physical-port-hotspot{width:30px;height:30px}.physical-device-heading{align-items:flex-start;flex-direction:column;gap:3px}}
+
+/* Native ALSA Virtual Rack endpoint lanes */
+.rack-ports-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.rack-lane{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2,rgba(127,127,127,.06))}
+.rack-lane h4{margin:0 0 10px;font-size:.78rem;letter-spacing:.08em}
+.rack-endpoint{display:grid;gap:5px;padding:10px;margin:8px 0;border:1px solid var(--line);border-radius:9px;background:var(--surface,rgba(127,127,127,.08));cursor:grab;min-width:0}
+.rack-endpoint:active{cursor:grabbing}
+.rack-endpoint code{overflow-wrap:anywhere;font-size:.76rem}
+.rack-endpoint small{color:var(--muted);overflow-wrap:anywhere}
+.rack-endpoint.drop-target{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:720px){.rack-ports-board{grid-template-columns:1fr}}
+
+/* Base-mode selection preview in the shared physical patchbay graph. */
+.physical-cable-pending{opacity:.95;filter:drop-shadow(0 0 3px #e6ad4566)}
+
+/* Consolidation iteration: advanced tools access while panels migrate. */
+.rack-tool-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rack-advanced-tools .mutedline{max-width:900px}
+/* Four workspace navigation with contextual sections; panels retain their existing API bindings. */
+.workspace-tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:12px 30px 0;max-width:1500px;margin:0 auto}
+.workspace-tabs[hidden]{display:none!important}
+.workspace-tab{border:1px solid var(--line);background:#101d30;color:#a9bad0;border-radius:9px;padding:8px 12px;font-size:11px}
+.workspace-tab:hover{border-color:#42688f;color:#fff}
+.workspace-tab.active{background:#1b3c5f;border-color:#3976ad;color:#fff;box-shadow:inset 0 -2px var(--cyan)}
+body.base-mode .workspace-tab.advanced-only{display:none}
+.rack-context-note{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#101d30;color:var(--muted);font-size:11px}
+@media(max-width:700px){.workspace-tabs{padding:10px 16px 0;gap:6px}.workspace-tab{padding:8px 10px;min-height:36px}}
+
+/* Offline render audition: browser playback only, never the realtime Engine. */
+.vdl-audio-preview{display:block;width:min(100%,520px);max-width:100%;margin:.65rem 0 .25rem}
+
+/* Sandbox transport: one integrated Rack surface, explicitly non-realtime. */
+.simulation-transport{margin:14px 0;border-color:#765b2d;background:linear-gradient(145deg,#121d2d,#171b25)}
+.simulation-transport[hidden]{display:none!important}
+.sandbox-transport-actions{gap:8px}
+.sandbox-transport-actions .btn{min-height:40px}
+#sandbox-transport-state,#sandbox-render-state,#sandbox-dsp-state{overflow-wrap:anywhere}
+@media(max-width:700px){.sandbox-transport-actions .btn{flex:1 1 30%}.simulation-transport .formgrid{grid-template-columns:1fr}}
+.sandbox-preview-label{margin-top:12px;color:var(--muted);font-size:11px}
+.sandbox-preview-label audio{width:100%;min-width:0;margin-top:4px}
+
+/* DarkOne Minimal Theme (foobar2000-inspired, flat high-contrast audio console) */
+:root{--bg:#0b0d10;--panel:#12151a;--panel2:#181c23;--line:#252a34;--muted:#7e8695;--text:#e6e9ef;--blue:#38bdf8;--accent:#38bdf8;--cyan:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--shadow:none}
+body{background:var(--bg);color:var(--text)}
+.side{background:#0e1014;border-right:1px solid var(--line)}
+.logo{background:#181c23;border:1px solid var(--line);box-shadow:none;border-radius:8px}
+.nav button{border-radius:6px;padding:9px 11px}
+.nav button:hover{background:var(--panel2);color:var(--text)}
+.nav button.active{background:var(--panel2);color:var(--text);box-shadow:inset 2px 0 var(--accent)}
+.sidefoot,.card,.profile,.kv,.device-endpoint,.scope-pane{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.top{background:#0b0d10e6;backdrop-filter:none;border-bottom:1px solid var(--line);height:64px}
+.pill,.mode{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.mode button.on{background:var(--panel2);color:var(--accent)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:#122b3a;border:1px solid var(--accent);color:#e6f6ff}
+.node{background:var(--panel2);border:1px solid var(--line);border-radius:6px}
+.node:hover,.node.selected{border-color:var(--accent);box-shadow:none}
+.field input,.field select,#capture-endpoint-select,#playback-endpoint-select{background:#0b0d10;border:1px solid var(--line);border-radius:6px}
+.simulation-transport{background:var(--panel);border-color:var(--amber)}
+
+/* Bottom horizontal navigation bar (4 primary buttons, centered).
+   GUI-01 (2026-12-12): racchiusa nella media mobile; senza condizione
+   scavalcava la sidebar inline tra 701-1050px rendendola fixed fuori
+   viewport (top 875px a 768px di larghezza: nav non cliccabile).
+   TST-104 (2026-12-12): promossa a tutti i viewport su richiesta utente:
+   la sidebar laterale diventa barra inferiore centrata (fixed bottom,
+   left:50%). Il drawer mobile body.mobile-nav-open sotto resta invariato
+   e prevale all'apertura (colonna sinistra full-height). */
+.app{display:block;padding-bottom:96px}
+.side{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:40;width:auto;flex-direction:row;align-items:center;justify-content:center;padding:6px 12px;border:1px solid var(--line);border-radius:10px;gap:8px;background:#0a1220f2;box-shadow:0 10px 32px #00000066}
+.side .brand,.side .navlabel,.side .sidefoot,.side .nav-close,.side .side-mode{display:none}
+.side .nav{display:flex;flex-direction:row;gap:6px;justify-content:center}
+.side .nav button{padding:9px 18px;justify-content:center}
+.side .nav button.active{box-shadow:inset 0 -2px 0 var(--accent)}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:0 0 auto}
+.ico svg{width:18px;height:18px;display:block}
+
+@media(hover:none) and (pointer:coarse){
+ .nav button,.workspace-tab,.topright>.btn,.topright .mode button,.mobilemenu{min-height:44px}
+ .mobilemenu{min-width:44px;padding:0}
+}
+
+@media(max-width:700px) and (hover:none) and (pointer:coarse){
+ /* GUI-01 (2026-12-12): il drawer mobile deve rimuovere display:none della
+    regola base e stare sopra <main>/topbar quando aperto. */
+ body.mobile-nav-open .side{display:flex;position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);z-index:60;overflow-y:auto;transform:none;flex-direction:column;align-items:stretch;justify-content:flex-start}
+}
+/* GUI-03: HUD helper "utonto" — canale globale di blocchi/avvisi/info. */
+.hud-region{display:grid;gap:8px;padding:10px 30px 0;max-width:1500px;margin:0 auto}
+.hud-region:empty{display:none}
+.hud-card{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.hud-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hud-block{border-color:#713a4a;background:#2a1620}
+.hud-warn{border-color:#765b2d;background:#2a2114}
+.hud-info{border-color:#294b70;background:#102039}
+.hud-icon{font-size:16px;line-height:1.2}
+.hud-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hud-sev{font-size:9px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.hud-block .hud-sev{color:var(--red);border-color:#713a4a}
+.hud-warn .hud-sev{color:var(--amber);border-color:#765b2d}
+.hud-info .hud-sev{color:var(--blue);border-color:#294b70}
+.hud-hint{margin:4px 0 0;color:var(--text);font-size:12px}
+.hud-detail{margin-top:6px}
+.hud-detail summary{cursor:pointer;color:var(--muted);font-size:11px}
+.hud-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:10px;margin:6px 0 0}
+.hud-actions{margin-top:8px}
+.hud-dismiss{background:transparent;border:1px solid transparent;color:var(--muted);font-size:16px;line-height:1;padding:4px 8px;border-radius:6px}
+.hud-dismiss:hover{color:var(--text);border-color:var(--line)}
+.hud-history{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 12px}
+.hud-history summary{cursor:pointer;color:var(--muted);font-size:11px}
+.hud-history-list{display:grid;gap:4px;margin-top:6px}
+.hud-history-item{display:flex;gap:8px;align-items:center;font-size:11px;min-width:0}
+.hud-history-sev{font-size:9px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+#hud-bell[data-severity=block]{border-color:#713a4a;color:var(--red)}
+#hud-bell[data-severity=warn]{border-color:#765b2d;color:var(--amber)}
+#hud-bell[data-severity=info]{border-color:#294b70;color:var(--blue)}
+#hud-count{font-weight:700}
+.home-next-steps{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.home-next-steps ol{margin:0;padding-left:18px;display:grid;gap:3px;font-size:12px}
+.home-next-steps li.done{color:var(--green)}
+.home-next-steps li.blocked{color:var(--red)}
+.home-next-steps li.pending{color:var(--muted)}
+/* GUI-03 proposta 4: badge Sandbox nel Rack (mostrato solo con simulazione attiva). */
+.hud-sandbox-badge{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--blue);border:1px solid #294b70;background:#102039;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+@media(max-width:700px){.hud-region{padding:10px 16px 0}.hud-card{grid-template-columns:auto 1fr}}
+
+/* GUI-05 fix (2026-12-13): le regole drawer seguenti erano il resto del
+   blocco @media mobile aperto a riga ~332, rimasto orfano quando la
+   sezione HUD e' stata inserita a meta' blocco (graffa di chiusura in
+   eccesso scartava dal parsing tutte le regole successive, incluse
+   processing-mode). Ri-racchiuse nel loro @media originale. */
+@media(max-width:700px) and (hover:none) and (pointer:coarse){
+ body.mobile-nav-open .side .brand,body.mobile-nav-open .side .sidefoot{display:block}
+ body.mobile-nav-open .side .nav-close{display:block}
+ body.mobile-nav-open .side .side-mode{display:block}
+ body.mobile-nav-open .side .nav{display:grid;grid-template-columns:1fr}
+ body.mobile-nav-open .side .nav button{justify-content:flex-start}
+ body.mobile-nav-open .nav-backdrop{display:block;position:fixed;inset:0;z-index:59;border:0;padding:0;background:#04070ccc;cursor:pointer}
+}
+
+/* Rack processing-mode switch (Stereo <-> Multichannel) */
+body[data-processing-mode='stereo'] #channel-zone-dsp-card,
+body[data-processing-mode='stereo'] #scene-card,
+body[data-processing-mode='stereo'] #channel-mapper-details,
+body[data-processing-mode='stereo'] #channel-mapper-card,
+body[data-processing-mode='stereo'] #scene-multichannel-light-note {
+  display: none !important;
+}
+body[data-processing-mode='multichannel'] #channel-zone-dsp-card,
+body[data-processing-mode='multichannel'] #scene-card,
+body[data-processing-mode='multichannel'] #channel-mapper-details {
+  display: block;
+}
+body[data-processing-mode='multichannel'] #scene-multichannel-light-note {
+  display: block;
+}
+#rack-multichannel-toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* GUI-05: in multicanale sparisce tutta la superficie DSP stereo (valori
+   conservati nel DOM: stored != processed, payload invariato). Restano solo
+   DSP per zona + Scena con la policy leggera VM42. Specificita' (0,2,1)
+   superiore alle regole generiche Advanced; in stereo la superficie torna. */
+body[data-processing-mode='multichannel'] .stereo-dsp-surface {
+  display: none !important;
+}
+body[data-processing-mode='stereo'] .stereo-dsp-surface {
+  display: revert;
+}
+body[data-processing-mode='stereo'] .notice.stereo-dsp-surface {
+  display: block;
+}
+/* GUI-05/U7: Rack Player Home — in multicanale il preset stereo sparisce
+   (vedi .stereo-dsp-surface sopra) e resta solo il sommario MC dichiarato. */
+body[data-processing-mode='stereo'] .mc-home-summary {
+  display: none !important;
+}
+body[data-processing-mode='multichannel'] .mc-home-summary {
+  display: block;
+}
+/* GUI-05/U9: Patchbay MC logica->fisica — righe canale|scheda|slot|stato. */
+#channel-patchbay{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:grid;gap:7px}
+#channel-patchbay h3{font-size:13px;margin:0}
+.channel-patchbay-row{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(190px,1.4fr) 110px minmax(170px,1fr);gap:6px 12px;align-items:center;padding:7px 0;border-bottom:1px solid #223145}
+.channel-patchbay-head{color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding-bottom:4px}
+.channel-patchbay-row select{min-height:36px;min-width:0;background:#0b0d10;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:6px 8px}
+.channel-patchbay-row select:disabled{opacity:.45}
+@media(max-width:900px){.channel-patchbay-row{grid-template-columns:1fr}.channel-patchbay-head{display:none}}
+/* GUI-05/U10: Audio Lab — in multicanale sparisce solo il Signal Path
+   Analyzer stereo (tap L/R; valori conservati nel DOM) e i VU sono un
+   meter IN/OUT per ogni canale logico; in stereo la griglia MC sparisce
+   e i due VU L/R storici restano invariati. */
+body[data-processing-mode='multichannel'] #analyzer-card{display:none!important}
+body[data-processing-mode='stereo'] .vu-mc-meters,body[data-processing-mode='stereo'] .mc-vu-note{display:none!important}
+body[data-processing-mode='multichannel'] #vu-stereo-meters{display:none!important}
+.vu-mc-meters{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
+/* MC-GUI-01 DEC-12 (isolamento freeze 2.0): gli stili della stanza
+   isometrica vivono in assets/css/multichannel.css, fuori da questo
+   foglio condiviso con la sezione 2.0. Qui non resta nulla della room. */

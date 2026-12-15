@@ -1,0 +1,15 @@
+{
+  "schema": "chronaura-phase5-campaign/1",
+  "started_at": "2026-12-14T14:08:19.055184+00:00",
+  "state": "failed",
+  "stages": {
+    "realtime_static_audit": {
+      "status": "PASS"
+    }
+  },
+  "release_qualified": false,
+  "finished_at": "2026-12-14T14:08:19.136658+00:00",
+  "overall_status": "FAIL",
+  "error": "[WinError 2] Impossibile trovare il file specificato",
+  "log": "dsp-evolution/lab_results/phase5_campaign_latest.log"
+}

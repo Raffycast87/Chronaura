@@ -1,0 +1,111 @@
+{
+  "schema": "chronaura-eq-fir-headroom-bound/1",
+  "sample_rate_hz": 44100,
+  "eq_profile": "q-acoustics-3020i-asr-amir",
+  "eq_sections": [
+    {
+      "finite_l1": 2.4284082693803377,
+      "tail_upper_bound": 1.0488571857356562e-131,
+      "l1_bound": 2.428408271808747,
+      "pole_radii": [
+        0.9969817383083674,
+        0.9969817383083674
+      ],
+      "impulse_samples": 100001
+    },
+    {
+      "finite_l1": 1.248344928256563,
+      "tail_upper_bound": 1.2141558815191692e-231,
+      "l1_bound": 1.2483449295049092,
+      "pole_radii": [
+        0.9947048270634491,
+        0.9947048270634491
+      ],
+      "impulse_samples": 100001
+    },
+    {
+      "finite_l1": 1.4305987206601554,
+      "tail_upper_bound": 0.0,
+      "l1_bound": 1.4305987220907552,
+      "pole_radii": [
+        0.86841712987444,
+        0.86841712987444
+      ],
+      "impulse_samples": 100001
+    },
+    {
+      "finite_l1": 1.0262218024109178,
+      "tail_upper_bound": 0.0,
+      "l1_bound": 1.0262218034371409,
+      "pole_radii": [
+        0.4181477717523004,
+        0.4181477717523004
+      ],
+      "impulse_samples": 100001
+    }
+  ],
+  "eq_cascade_l1_bound": 4.450567328595597,
+  "eq_peak_frequency_boost_db": 2.5004708116171943,
+  "manual_gain_default_db": -6.0,
+  "method": "product of stable biquad impulse L1 bounds times maximum polyphase FIR phase L1",
+  "results": [
+    {
+      "caf": "x8_lin_1024.caf",
+      "max_phase_l1": 3.044929491691563,
+      "eq_l1_bound": 4.450567328595597,
+      "combined_eq_fir_l1_bound": 13.55166371359967,
+      "worst_case_peak_at_0dbfs_input_and_current_default_gain": 5.092946047409178,
+      "required_effective_gain_db_for_absolute_peak_le_0dbfs": -22.639852320860022,
+      "current_default_effective_gain_db": -8.500470811617195,
+      "absolute_bound_passes_current_default": false
+    },
+    {
+      "caf": "x8_min_1024.caf",
+      "max_phase_l1": 4.239106496841391,
+      "eq_l1_bound": 4.450567328595597,
+      "combined_eq_fir_l1_bound": 18.866428877279628,
+      "worst_case_peak_at_0dbfs_input_and_current_default_gain": 7.090325321668185,
+      "required_effective_gain_db_for_absolute_peak_le_0dbfs": -25.513794054528244,
+      "current_default_effective_gain_db": -8.500470811617195,
+      "absolute_bound_passes_current_default": false
+    },
+    {
+      "caf": "x8_lin_4096.caf",
+      "max_phase_l1": 3.911011356930767,
+      "eq_l1_bound": 4.450567328595597,
+      "combined_eq_fir_l1_bound": 17.406219366922407,
+      "worst_case_peak_at_0dbfs_input_and_current_default_gain": 6.5415537161051,
+      "required_effective_gain_db_for_absolute_peak_le_0dbfs": -24.814089050856545,
+      "current_default_effective_gain_db": -8.500470811617195,
+      "absolute_bound_passes_current_default": false
+    },
+    {
+      "caf": "x16_lin_2048.caf",
+      "max_phase_l1": 3.0740275426093637,
+      "eq_l1_bound": 4.450567328595597,
+      "combined_eq_fir_l1_bound": 13.681166548340245,
+      "worst_case_peak_at_0dbfs_input_and_current_default_gain": 5.141615418510707,
+      "required_effective_gain_db_for_absolute_peak_le_0dbfs": -22.722462596669196,
+      "current_default_effective_gain_db": -8.500470811617195,
+      "absolute_bound_passes_current_default": false
+    },
+    {
+      "caf": "x16_min_2048.caf",
+      "max_phase_l1": 4.237638993091588,
+      "eq_l1_bound": 4.450567328595597,
+      "combined_eq_fir_l1_bound": 18.859897653036167,
+      "worst_case_peak_at_0dbfs_input_and_current_default_gain": 7.087870776351946,
+      "required_effective_gain_db_for_absolute_peak_le_0dbfs": -25.51078663245648,
+      "current_default_effective_gain_db": -8.500470811617195,
+      "absolute_bound_passes_current_default": false
+    }
+  ],
+  "all_absolute_default_bounds_pass": false,
+  "limitations": [
+    "The cascade-product L1 bound is deliberately very conservative.",
+    "Tail bound uses floating-point pole/residue evaluation with a 1e-9 inflation, not interval arithmetic.",
+    "This proves a worst-case bounded-input peak inequality only to the stated numerical method; it is not a perceptual/music crest-factor estimate.",
+    "Current Auto-headroom compensates peak frequency-response boost, not the absolute BIBO bound.",
+    "Do not automatically apply the BIBO-required gain; doing so would impose severe attenuation. Use the bound as a safety disclosure and retain peak/clip telemetry."
+  ]
+}

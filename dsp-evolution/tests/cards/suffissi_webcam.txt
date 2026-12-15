@@ -1,0 +1,8 @@
+ 0 [HDMI           ]: HDA-Intel - HDA Intel HDMI
+                      HDA Intel HDMI at 0xf7e34000 irq 28
+ 1 [U0x46d0x825    ]: USB-Audio - HD Pro Webcam C920
+                      HD Pro Webcam C920 at usb-0000:00:14.0-5, high speed
+ 4 [E30_1          ]: USB-Audio - E30
+                      TOPPING E30 at usb-0000:00:14.0-2, high speed
+ 6 [HD_1           ]: USB-Audio - Sound Blaster X-Fi HD
+                      Creative Technology Ltd Sound Blaster X-Fi HD at usb-0000:00:14.0-4, high speed

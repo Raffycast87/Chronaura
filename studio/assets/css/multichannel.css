@@ -1,0 +1,28 @@
+/* MC-GUI-01 DEC-12: stanza isometrica + switch Base/Avanzata (isolato).
+   Traslocato da studio.css (righe 480-498): solo presentazione nella
+   superficie MC esistente; Stereo nascosto da U12 insieme a #scene-card.
+   Convenzione freeze 2.0: questo file e' fuori dal perimetro stereo -
+   modifiche qui non toccano mai la sezione Musica/Audiophile 2.0. */
+.mc-room{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.mc-view-switch,.mc-adv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mc-room-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:14px;align-items:start}
+#mc-room-stage{width:100%;height:auto;background:#0B0E14;border:1px solid #1E293B;border-radius:8px}
+.mc-room-obj{cursor:pointer}
+.mc-room-obj:focus{outline:none}
+.mc-room-obj:focus .mc-room-focus,.mc-room-obj[data-selected="1"] .mc-room-focus{stroke:#fff;stroke-width:3}
+.mc-room-unassigned{stroke-dasharray:6 4}
+#mc-speaker-inspector{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px;position:sticky;top:86px}
+.mc-inspector-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #223145}
+.mc-inspector-row b{text-align:right;overflow-wrap:anywhere}
+#mc-dac-cards,#mc-channel-strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.mc-dac-card,.mc-strip{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px;min-width:0}
+.mc-strip input[type=range]{width:100%}
+#mc-advanced-studio[hidden],#mc-room-stage-wrap[hidden]{display:none!important}
+body[data-processing-mode='stereo'] #mc-room{display:none!important}
+@media(max-width:900px){.mc-room-grid{grid-template-columns:1fr}#mc-speaker-inspector{position:static}}
+/* STANDARD listening path (MC-GUI-01): plain-language summary derived from
+   the existing model; MC-only surface, hidden with the Scene card in Stereo. */
+.mc-standard{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px;margin-top:12px;display:grid;gap:8px}
+.mc-standard-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mc-standard .scope-actions{margin:0}
+body[data-processing-mode='stereo'] #mc-standard{display:none!important}

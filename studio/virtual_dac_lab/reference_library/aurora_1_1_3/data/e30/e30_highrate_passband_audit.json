@@ -1,0 +1,42 @@
+{
+  "title": "Topping E30 original / AK4493 high-rate passband audit",
+  "output_rate_hz": 705600,
+  "source_rate_hz": 44100,
+  "conclusion": "The documented AK4493 PCM digital-filter passbands scale with sample rate. At 705.6 kHz their transition regions are far above 20 kHz; therefore do not apply an inverse based blindly on a total-output response measured at 192 kHz.",
+  "rows": [
+    {
+      "e30_setting": "F-3 Short Delay Sharp Roll-Off (default per manual)",
+      "source_anchor_fs_hz": 44100,
+      "source_passband_edge_hz": 20000.0,
+      "passband_tolerance_db": 0.01,
+      "source": "AK4493 datasheet short-delay sharp roll-off characteristics at 44.1 kHz",
+      "calculation": "edge_at_705k6 = edge_at_44k1 * 705600/44100",
+      "evidence_class": "datasheet-derived digital-filter extrapolation",
+      "output_sample_rate_hz": 705600,
+      "estimated_passband_edge_at_705k6_hz": 320000.0,
+      "20khz_as_fraction_of_edge": 0.0625,
+      "in_audio_band_to_20khz": "inside stated/scaled digital passband",
+      "warning": "Does not characterize the E30 analog stage, unit variation, phase, or full complex output transfer."
+    },
+    {
+      "e30_setting": "F-2 Slow Roll-Off (conservative slower filter example)",
+      "source_anchor_fs_hz": 192000,
+      "source_passband_edge_hz": 35200.0,
+      "passband_tolerance_db": 0.01,
+      "source": "AK4493 datasheet slow roll-off characteristics at 192 kHz",
+      "calculation": "edge_at_705k6 = edge_at_192k * 705600/192000",
+      "evidence_class": "datasheet-derived digital-filter extrapolation",
+      "output_sample_rate_hz": 705600,
+      "estimated_passband_edge_at_705k6_hz": 129360.0,
+      "20khz_as_fraction_of_edge": 0.15460729746444032,
+      "in_audio_band_to_20khz": "inside stated/scaled digital passband",
+      "warning": "Does not characterize the E30 analog stage, unit variation, phase, or full complex output transfer."
+    }
+  ],
+  "not_known": [
+    "The individual unit's complex output transfer H_E30(f) at 705.6 kHz.",
+    "A complete phase response for the analog output path.",
+    "A public, calibrated analog-only magnitude curve suitable for numerical inverse compensation.",
+    "Exact AK4493 factory coefficient arrays for each E30 PCM filter setting."
+  ]
+}

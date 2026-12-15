@@ -1,0 +1,8 @@
+{
+  "response_scope": "NOT_READY_REPLACE_WITH_analog_only_magnitude",
+  "target_chain_sample_rate_hz": 705600,
+  "source_url": "",
+  "digitization_method": "",
+  "curve_reviewed_by_human": false,
+  "notes": "Do not use the 192-kHz full-DAC response graph here. This file is a template, not measurement data."
+}

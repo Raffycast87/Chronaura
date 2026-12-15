@@ -1,0 +1,6 @@
+ 0 [PCH            ]: HDA-Intel - HDA Intel PCH
+                      HDA Intel PCH at 0xf7e30000 irq 27
+ 1 [HD             ]: USB-Audio - Sound Blaster X-Fi HD
+                      Creative Technology Ltd Sound Blaster X-Fi HD at usb-0000:00:1d.0-2, full speed
+ 3 [E30            ]: USB-Audio - E30
+                      TOPPING E30 at usb-0000:00:1d.0-1.4, high speed

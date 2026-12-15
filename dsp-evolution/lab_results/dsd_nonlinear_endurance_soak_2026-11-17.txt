@@ -1,0 +1,17 @@
+ChronAura DSD nonlinear endurance soak — 2026-11-17
+Host: AMD EPYC 9V74 / KVM
+Stimulus: deterministic stereo multi-tone + slow envelope + low-level PRNG noise + 50 ms burst every 7 s
+Block: 1024 frames; halfband cascade + DSD modulator + DoP256 packing
+
+ca.ref.05 rate=352800 audio=120s wall=33.532196s RT=0.279435 max_v=1.389214 max_state=3625.551717 fault=0 DoP=PASS
+ca.temporal.07 rate=352800 audio=30s wall=23.263858s RT=0.775462 max_v=1.644765 max_state=13.030290 fault=0 DoP=PASS
+ca.dynamic.05 rate=352800 audio=30s wall=21.892208s RT=0.729740 max_v=1.515337 max_state=3.937759 fault=0 DoP=PASS
+ca.multistage.32 rate=352800 audio=30s wall=17.954132s RT=0.598471 max_v=0.565366 max_state=1.399269 fault=0 DoP=PASS
+ca.feedback.05 rate=352800 audio=30s wall=8.801935s RT=0.293398 max_v=0.317732 max_state=0.974276 fault=0 DoP=PASS
+ca.ref.05 rate=705600 audio=120s wall=33.400091s RT=0.278334 max_v=1.391694 max_state=3447.599265 fault=0 DoP=PASS
+ca.temporal.07 rate=705600 audio=30s wall=23.737673s RT=0.791256 max_v=1.636884 max_state=15.149474 fault=0 DoP=PASS
+ca.dynamic.05 rate=705600 audio=30s wall=22.253616s RT=0.741787 max_v=1.514277 max_state=3.889138 fault=0 DoP=PASS
+ca.multistage.32 rate=705600 audio=30s wall=17.368937s RT=0.578965 max_v=0.563409 max_state=1.503114 fault=0 DoP=PASS
+ca.feedback.05 rate=705600 audio=30s wall=8.836157s RT=0.294539 max_v=0.318259 max_state=1.113903 fault=0 DoP=PASS
+
+Status: 10/10 pass; limited soak only, not global nonlinear stability or multi-hour endurance.
