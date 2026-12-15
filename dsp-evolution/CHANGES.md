@@ -1,4 +1,4 @@
-# Changes — ChronAura 2.3.0 RC3
+# Changes — ChronAura
 
 ## RC2
 - Direct PCM S16_LE stereo byte-preserving integrato nel motore, con validazione della negoziazione ALSA.
