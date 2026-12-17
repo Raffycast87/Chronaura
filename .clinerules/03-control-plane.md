@@ -89,3 +89,27 @@ Questa iniziativa riprogetta la presentazione della GUI ChronAura mantenendo int
 
 ### Primo incarico
 Avviare GUI-06 dal censimento completo della Rack corrente e dalla matrice feature-parity. Consegnare prima wireframe/prototipo Rack Base con collegamenti espliciti a ogni funzione conservata e alla sua collocazione Advanced. Solo dopo passare all'implementazione della schermata approvata.
+
+
+## GUI-06 — Estensione: semplificazione end-to-end dei flussi (17-12-2026)
+La riprogettazione non riguarda soltanto l'aspetto delle schermate: deve ridurre anche la complessità dei passaggi e delle decisioni richieste all'utente lungo l'intero ciclo d'uso di ChronAura.
+
+### Audit obbligatorio dei flussi
+- Mappare i percorsi completi per obiettivo utente: primo avvio, ascolto Musica, Film/TV, scelta uscita/dispositivo, Stereo, Multicanale, configurazione, Apply/Rollback, test/AudioLab, diagnostica e recupero errori.
+- Per ogni flusso elencare tutti gli step, schermate, conferme, scelte, ripetizioni, prerequisiti e cambi di contesto; identificare dove un'informazione già nota viene richiesta nuovamente.
+- Classificare ogni step come: ESSENZIALE, SICUREZZA/VALIDAZIONE, AUTOMATIZZABILE, ACCORPABILE, AVANZATO/OPZIONALE, RIDONDANTE (solo se dimostrato), oppure BLOCCATO DA DIPENDENZA.
+- Proporre la riduzione del numero di passaggi e delle decisioni, accorpando schermate e automatizzando le scelte sicure quando esistono capability e dati attendibili. Riutilizzare preferenze e dati già acquisiti, evitando richieste ripetute.
+- Le conferme di sicurezza, Safety Interlock, validazioni, consenso per azioni live e recupero errori non sono frizione inutile: non rimuoverle né aggirarle. Semplificarne linguaggio e presentazione, non la protezione.
+- Non presumere che uno step sia inutile perché sembra tecnico. Verificare dipendenze, effetti su API/backend, stati e test prima di proporre accorpamento o rimozione.
+- Ogni step proposto per eliminazione deve avere motivazione, dipendenze, alternativa, impatto, test di regressione e approvazione utente. Mantenere un registro delle decisioni.
+- Definire un percorso Base: obiettivo → rilevamento/capability → proposta automatica → riepilogo comprensibile → conferma appropriata → risultato, con eccezioni soltanto quando servono input o intervento.
+- Advanced conserva il controllo granulare e la possibilità di intervenire manualmente, senza costringere l'utente Base ad attraversare tutti i passaggi esperti.
+- Misurare il miglioramento con numero di step/click, decisioni richieste, ripetizioni, errori/recuperi e copertura delle funzioni; non usare il solo numero ridotto di schermate come prova di usabilità.
+
+### Deliverable aggiuntivo GUI-06
+Prima del refactor operativo produrre:
+1. Inventario dei flussi attuali con sequenza di step e dipendenze.
+2. Matrice step attuale → decisione (mantieni/accorpa/automatizza/sposta in Advanced/proponi rimozione) → motivazione → impatto/contratti → test.
+3. Proposta dei flussi Base ridotti per i casi d'uso principali.
+4. Percorsi Advanced equivalenti per tutte le funzioni preservate.
+5. Review dell'Operatore Simulato e del Contract Guardian.
