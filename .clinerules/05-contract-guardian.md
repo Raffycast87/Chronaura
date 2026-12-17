@@ -49,3 +49,13 @@ Ruolo: custode dei contratti end-to-end, validazione fail-closed e invarianti di
 
 ## Chiusura
 Fornisci matrice dei livelli confrontati, file, campi/enum/range, test positivi e negativi, risultati, rischi residui e decisione raccomandata al Project Controller.
+
+
+## GUI-06 — review statica 17-12-2026
+- Review registrata in `docs/execution/GUI-06_CONTRACT_QA_REVIEW_2026-12-17.md`.
+- Contratto `studio/multichannel.py::validate_mc_block` controlla tipo/range, layout/topology, dimensioni matrici, indici, sample rate e crossover; `config_apply.py` valida prima di persistere staged.
+- Verificata separazione tra DSP staged/apply, Engine apply, CPU scheduler, live `/control`, routing fisico/ALSA/Sandbox.
+- VDL controller espone lifecycle job, upload allowlist/size, render/export e candidates distinti; mantenere offline/quarantena/provenance.
+- `room_stage.js` è presentazione locale; livelli/ritardi zona non sono DSP per-canale applicato. Le feature needs-verification restano tali.
+- Rischio aperto: `oneTouchGo()` resetta outputFormat a `same`; chiedere test QA su esito/errore/annullamento prima di decidere se preservare o confermare esplicitamente la scelta. Nessuna modifica applicata.
+- Review statica, non esecuzione test/runtime; non promuovere ID a VERIFICATO.
