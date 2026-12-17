@@ -71,3 +71,10 @@ Le modalità gremlin/idiot_user sono scenari di test, non agenti o ID separati:
 
 ## Chiusura
 Restituisci run ID, commit/revisione testata, ambiente, persone/scenari, conteggio PASS/FAIL/BLOCKED, report/screenshot/trace, difetti riproducibili e prossima azione. Distingui sempre test mock/Sandbox da Engine o hardware reali.
+
+
+## GUI-06 — blocco harness QA-OP-01 (17-12-2026)
+- La review `docs/execution/GUI-06_CONTRACT_QA_REVIEW_2026-12-17.md` ha verificato che `tests/operator_simulator_agent.py` non è disponibile su `main` (404). Il test `studio/tests/test_workspace_navigation_contract.py` lo legge direttamente e si aspetta gli scenari U14–U18 e i viaggi J1–J6.
+- Stato QA-OP-01: **BLOCCATO**, non PASS. Non dichiarare suite completa finché il file non è ripristinato da backup attendibile o ricostruito e committato con revisione tracciata.
+- Dopo ripristino: AST/py_compile, pytest workspace, browser Playwright/Chrome con API mockate in `ENV_SANDBOX_VIRTUAL`; doppia persona audiophile/cinephile e common; scenari J1–J6, U-ONE-TOUCH, U-APPLY e U-VDL. Salvare report/screenshot/trace come da metodo.
+- Non eseguire Engine reale, ALSA, device, rete o VM42. Nessuna correzione produzione durante la simulazione.
