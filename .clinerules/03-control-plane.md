@@ -58,3 +58,34 @@ Ogni modifica GUI o backend fatta su VM42 deve essere riportata nel codice canon
 
 ## Chiusura
 Riporta ID, schermate/controlli, file, test e viewport, risultati, problemi UX, differenza mock/Sandbox/Engine reale e prossima azione.
+
+
+## GUI-06 — Riprogettazione UX senza perdita di funzionalità (17-12-2026)
+Questa iniziativa riprogetta la presentazione della GUI ChronAura mantenendo integralmente le capacità esistenti. Direzione approvata: grafite/antracite, accenti ciano/blu controllati, gerarchia pulita, quattro ambienti Rack/Config/AudioLab/System, modalità Base semplice e Advanced progressiva.
+
+### Invariante assoluto: feature parity
+- Non eliminare, disattivare, degradare o rendere irraggiungibile alcuna funzione esistente per ottenere una schermata più semplice.
+- Semplificare tramite raggruppamento, gerarchia, progressive disclosure, etichette comprensibili, wizard e collocazione coerente; non tramite rimozione di controlli o capacità.
+- Prima di ogni modifica strutturale, costruire una matrice di parità: funzione/ID o controllo attuale → schermata nuova → modalità (Base/Advanced) → binding/API/payload/storage → stati ed errori → test/evidenza.
+- Ogni funzione non adatta alla Base resta accessibile in Advanced o in un sottopannello coerente. Non nascondere funzioni in modo permanente.
+- Conservare DOM IDs, API, endpoint, payload, storage, contratti, validazioni, interlock, staged/apply/rollback, gestione errori e distinzione Sandbox/Engine/hardware, salvo decisione esplicita registrata e testata.
+- Nessun valore dimostrativo o mock va presentato come telemetria reale. Il prototipo grafico è separato dall'applicazione operativa e non sostituisce i contratti.
+- Nessuna cancellazione di file, pagina, controllo o percorso prima di inventario, mappatura di equivalenza, test di regressione e approvazione esplicita.
+
+### Direzione UX approvata
+- Rack Base: vista immediata Input → DSP → Output, intento Musica/Film-TV, stato sistema veritiero e controlli essenziali di ascolto. Deve adattarsi a Stereo/Multicanale senza mescolare controlli non applicabili.
+- Advanced: accesso completo alle capacità tecniche esistenti, inclusi Patchbay/routing e dettagli DSP, senza duplicare una seconda GUI.
+- Config, AudioLab e System: stessa grammatica visiva e gerarchia; nessuna funzione tecnica trasferita o persa.
+- Base è il percorso guidato; Advanced è il percorso esperto. Il passaggio non deve perdere valori staged o contesto.
+
+### Metodo obbligatorio
+1. Leggere Ledger, inventario funzionale, HTML/CSS/JS, API/contratti e test pertinenti.
+2. Censire tutte le funzioni attuali per ambiente e modalità; classificare ogni elemento come operativo, staged, offline/Sandbox, mock, needs-verification o non disponibile secondo evidenza.
+3. Progettare prima Rack Base come prototipo; non sostituire ancora la GUI operativa.
+4. Sottoporre la matrice di parità a Contract Guardian e Operatore Simulato.
+5. Implementare in modo incrementale e additivo, preservando i contratti e riusando i binding esistenti.
+6. Eseguire test contratti, browser e viewport desktop/tablet/touch; percorsi stereo e multicanale; regressioni di tutte le funzioni mappate.
+7. Aggiornare Ledger con file, ID, test, esiti e limiti. Non promuovere stati senza evidenza.
+
+### Primo incarico
+Avviare GUI-06 dal censimento completo della Rack corrente e dalla matrice feature-parity. Consegnare prima wireframe/prototipo Rack Base con collegamenti espliciti a ogni funzione conservata e alla sua collocazione Advanced. Solo dopo passare all'implementazione della schermata approvata.
