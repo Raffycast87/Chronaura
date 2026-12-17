@@ -138,3 +138,12 @@ Prima del refactor operativo produrre:
 - Rischio da testare, non ancora difetto confermato: `oneTouchGo()` azzera `model.outputFormat` su `same` prima di conoscere l'esito. QA deve verificare scelta forzata 2.1/2.2 su successo, rifiuto e annullamento. Non modificare prima del test.
 - QA-OP-01 è BLOCCATO: `tests/operator_simulator_agent.py` non risulta presente su `main` (fetch 404 e ricerca codice senza sorgente), mentre `studio/tests/test_workspace_navigation_contract.py` esegue `read_text()` su quel percorso. Prima di dichiarare PASS, ripristinare da backup attendibile o ricostruire l'harness con commit/revisione tracciati, poi eseguire pytest e browser Playwright/Chrome con API mockate in `ENV_SANDBOX_VIRTUAL`. Nessun Engine reale, ALSA, hardware o VM42.
 - Nessun test è stato eseguito da questo checkpoint e nessun sorgente operativo modificato.
+ 
+### GUI-06 — concept completo delle quattro workspace Base/Advanced (17-12-2026)
+- Figma contiene quattro concept Base (Rack già presente; Config, AudioLab, System nelle tavole precedenti) e quattro nuovi frame Advanced editabili.
+- Rack Advanced: Patchbay/I-O, routing MC, multi-DAC, speaker/room inspector e distinzione staged/runtime.
+- Config Advanced: pipeline PCM/DSD, EQ/FIR/CAF, ASRC, gain/dither, validazione, staged/apply/rollback e separazione CPU Scheduler.
+- AudioLab Advanced: Virtual DAC Lab, worker/job queue, quarantine, analyzer, log/render/export e provenance.
+- System Advanced: CPU Scheduler, hardware/HAL, runtime, Safety Interlock, diagnostica e evidenze.
+- I frame sono concept statici editabili, non prototipi con binding né GUI implementata. Figma MCP ha raggiunto il rate limit Starter prima dello screenshot QA: controllo visivo finale NOT RUN. Non dichiarare design visual QA PASS; completare screenshot/review quando la quota sarà disponibile.
+- Nessun codice operativo modificato. La matrice feature parity e il blocco QA-OP-01 restano invariati.
