@@ -113,3 +113,13 @@ Prima del refactor operativo produrre:
 3. Proposta dei flussi Base ridotti per i casi d'uso principali.
 4. Percorsi Advanced equivalenti per tutte le funzioni preservate.
 5. Review dell'Operatore Simulato e del Contract Guardian.
+
+
+### Baseline eseguita — 17-12-2026
+- Documento iniziale: `docs/execution/GUI-06_WORKFLOW_AUDIT_2026-12-17.md`. È una ricognizione statica, non la matrice finale né una prova di usabilità.
+- Inventario workspace/pagine attuale: Rack `overview/devices`; Config `dsp/profiles/components`; AudioLab `lab/virtual/tests`; System `system/advisor`. Le pagine Advanced-only sono filtrate dalla modalità Base; la navigazione secondaria è generata dinamicamente.
+- Flussi F0–F5 documentati: primo avvio/readiness, Musica/Stereo, Film-TV/Multicanale, configurazione/apply/rollback, AudioLab offline, diagnostica/recovery.
+- Figma contiene ora Rack Base `3:2`, Config `8:2`, AudioLab `8:79`, System `8:143`. Le tre viste aggiunte sono concept statici senza binding e non sostituiscono il software.
+- Prima evidenza: `studio/index.html` SHA `7dda177cfe9970d36ad2e4e2dacfdbd3db723004`; `studio/assets/js/studio.js` SHA `a751670d141201157f4564240d85f05563ed2896`; `studio/assets/js/channel_mapper.js` SHA `749fffae52930b06f28676bdde155babeb5c3353`; `studio/assets/js/multichannel/room_stage.js` SHA `559a4e84f658ab630992046610f831d86e27b226`; test workspace SHA `1ba55d6fffaf3f111bc0b645cbc8f5808a462c55`; API contract SHA `2ac52701572490c876da07054f3c8838c19f1312`.
+- Prossimo incarico obbligatorio: completare la matrice puntuale per ogni controllo/funzione con ID DOM, handler, binding, endpoint, payload, storage, condizioni di errore, modalità Base/Advanced e test; verificare le differenze semantiche tra apply DSP, apply Engine e apply CPU prima di accorpare. Nessuno step è stato dichiarato ridondante; non rimuovere né modificare codice operativo.
+- Eseguire review Contract Guardian e QA-OP-01 in `ENV_SANDBOX_VIRTUAL`; registrare click/step, ripetizioni, errori e recuperi. Nessun test viene dichiarato PASS finché non eseguito.
