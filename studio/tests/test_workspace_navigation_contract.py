@@ -682,7 +682,7 @@ def test_lab_vu_meters_reuse_existing_peak_metrics():
     assert "assignDistributedPatchbay, assignByFunctionPatchbay, oneTouchGo, renderFunctionSelectors, patchbayAssignMode, PATCHBAY_GROUPS, syncCanonicalPlaybackFromPatchbay, declaredCapacities" in CHANNEL_MAPPER_JS
     assert "assegnazione distribuita rifiutata" in CHANNEL_MAPPER_JS
     assert "U16" in _sim15 and "channel-patchbay-assign-distributed" in _sim15 and "MockDAC2" in _sim15
-    assert re.search(r"chronaura-ui-20261214-\\d+", HTML) is not None
+    assert re.search(r"chronaura-ui-20261214-\d+", HTML) is not None
     # harness: `#page-devices` e' una submask del workspace Rack, si entra via
     # tab contestuale, mai via nav principale (run 20261214T151154Z FATAL nav).
     assert "#workspace-tabs [data-context-page='devices']" in _sim15
@@ -998,7 +998,7 @@ def test_gui05_multichannel_hides_stereo_dsp_and_orders_zone_before_scene():
     assert "mc-onetouch-go" in mapper_js and "mc-onetouch-state" in mapper_js
     assert "One-Touch non completato" in mapper_js and "One-Touch completato" in mapper_js
     assert "runtime Engine non ancora applicato" in mapper_js
-    assert re.search(r"chronaura-ui-20261214-\\d+", HTML) is not None
+    assert re.search(r"chronaura-ui-20261214-\d+", HTML) is not None
     # GUI-05/U9 (MC-PATCH-01/MC-ENG-02): Patchbay MC logica->fisica in Config.
     # Griglia per-canale (nome canonico -> endpoint playback + slot HW, oppure
     # muted dichiarato); binding solo con copertura completa (fail-closed a
