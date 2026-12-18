@@ -139,8 +139,8 @@ def test_gui06_guided_base_and_four_workspaces():
             # Returning to Base restores the guided labels and keeps the same UI.
             page.locator("#modes button[data-mode='base']").click()
             page.locator("#nav [data-page='overview']").click()
-            assert page.locator("#home-preset option:checked").inner_text() == "Diretto"
-            assert page.locator("#home-dsp-toggle").inner_text() == "Elaborazione diretta"
+            assert page.locator("#home-preset option:checked").inner_text() == "PCM elaborato"
+            assert page.locator("#home-dsp-toggle").inner_text() == "Elaborazione attiva"
             assert page.locator("#rack-multichannel-toggle").evaluate("(el) => getComputedStyle(el).display === 'none'")
 
             assert api_requests, "Expected mocked control-plane requests"
