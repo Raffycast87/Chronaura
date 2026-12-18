@@ -76,8 +76,8 @@ def test_gui06_guided_base_and_four_workspaces():
 
             # Base: plain-language entry and no duplicate processing-mode control.
             assert page.locator("#rack-multichannel-toggle").evaluate("(el) => getComputedStyle(el).display === 'none'")
-            assert page.locator("#home-preset option:checked").inner_text() == "Diretto"
-            assert page.locator("#home-dsp-toggle").inner_text() == "Elaborazione diretta"
+            assert page.locator("#home-preset option:checked").inner_text() == "PCM elaborato"
+            assert page.locator("#home-dsp-toggle").inner_text() == "Elaborazione attiva"
             assert page.locator("#intent-music").is_visible()
             assert page.locator("#intent-film").is_visible()
 
@@ -90,8 +90,8 @@ def test_gui06_guided_base_and_four_workspaces():
             page.locator("#modes button[data-mode='advanced']").click()
             assert page.locator("body").evaluate("(el) => el.classList.contains('advanced-mode')")
             assert page.locator("#rack-multichannel-toggle").is_visible()
-            assert page.locator("#home-preset option:checked").inner_text() == "Unprocessed"
-            assert page.locator("#home-dsp-toggle").inner_text() == "DSP OFF"
+            assert page.locator("#home-preset option:checked").inner_text() == "PCM DSP"
+            assert page.locator("#home-dsp-toggle").inner_text() == "DSP ON"
 
             # AudioLab Base keeps the essential live meters; technical analysis,
             # qualification campaigns and the offline transport stay in Advanced.
