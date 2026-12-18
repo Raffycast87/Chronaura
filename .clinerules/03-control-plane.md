@@ -199,3 +199,13 @@ Nuovo censimento: `docs/execution/GUI-06_CONTROL_INVENTORY_2026-12-18.md`.
 - Dispatcher `studio/server.py`: 50 path API letterali censiti.
 - Mappati i moduli/handler principali e le famiglie dinamiche Channel Mapper, Room Stage, Patchbay fisica, VDL jobs/manual EQ e Test Observer.
 - G1 resta PARZIALE: serve matrice riga-per-controllo con tipo, workspace, Base/Advanced, handler, metodo/endpoint, payload/schema, storage, precondizioni, errori e test; servono snapshot browser per stati dinamici. Non dichiarare G1 chiuso sulla sola conta degli ID.
+
+
+### GUI-06 — registro DOM completo, checkpoint G1a (18-12-2026)
+
+`docs/execution/GUI-06_CONTROL_INVENTORY_2026-12-18.md` ora contiene il registro riga-per-ID della baseline `studio/index.html`:
+- 574 ID statici univoci; 10 sezioni `page-*` + 21 ID globali.
+- 212 controlli interattivi statici: 97 button, 68 select, 44 input, 3 textarea.
+- 50 path API letterali nel dispatcher.
+- Ogni ID è classificato per pagina, tag, type, categoria e riferimenti letterali nei moduli JS.
+Questo chiude il conteggio/inventario statico degli ID, **non** l'intera G1: completare call graph/handler, schema payload, precondizioni, errori, test e snapshot browser per stati dinamici. I grep non sono prova di binding.
