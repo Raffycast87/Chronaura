@@ -63,6 +63,7 @@ def test_scenario_suite_contains_u14_to_u25_and_preserves_offline_state():
     results = sim.run_required_scenarios()
     ids = {item["id"] for item in results}
     assert {"U14", "U15", "U16", "U17", "U18", "U21", "U22", "U23", "U24", "U25"} <= ids
+    assert all(item["ok"] for item in results)
     assert sim.state.engine_state == "OFFLINE"
     assert sim.state.environment == ENV_SANDBOX_VIRTUAL
 
