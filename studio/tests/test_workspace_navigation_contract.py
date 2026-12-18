@@ -283,7 +283,7 @@ def test_player_home_reuses_existing_bindings_without_new_controls():
     assert HTML.index('id="player-home"') < HTML.index('id="engine-stop-top"') < HTML.index('id="home-preset"')
     _top = HTML[HTML.index('<header class="top">'):HTML.index('</header>')]
     assert 'id="engine-start-top"' not in _top and 'id="engine-stop-top"' not in _top
-    assert re.search(r'id="home-telemetry-details" class="submask submask-telemetry advanced-only"', HTML)
+    assert 'id="home-telemetry-details" class="submask submask-telemetry"' in HTML
     # Telemetry + Configurazione corrente relocated from Rack to System (same
     # blocks/IDs/bindings); the header badge navigates to System on open.
     _sys2 = HTML[HTML.index('id="page-system"'):]
