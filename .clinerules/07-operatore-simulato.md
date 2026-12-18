@@ -85,6 +85,10 @@ Ogni esecuzione dichiara persona=audiophile|cinephile|idiot_user|common, ambient
 ## Interpretazione onesta
 Distinguere sempre dato simulato, dato backend, stato staged, applicato e runtime effettivo. Un test superato nel mock non dimostra funzionamento su hardware reale.
 
+
+### U25 wizard guidato SOLO multicanale
+Verificare che il wizard sia presente esclusivamente nel percorso multicanale, che Avanti sia governato dagli step validati e che il riepilogo sia di sola lettura. In Stereo il wizard deve restare nascosto; nessun campo o payload aggiuntivo deve essere inventato.
+
 ## Viaggi utente obbligatori
 Ogni run QA-OP-01 deve attraversare i viaggi J1–J6 in ambiente virtuale: sorgente TV, piattaforma o disco → rilevamento sorgente → scena → destinazione → assegnazione delle schede → salvataggio. Includere il percorso stereo, il percorso AVR multicanale, la distribuzione multi-DAC e il rifiuto fail-closed quando la capacità dichiarata non basta. Registrare esito e stato staged/applicato senza mai rappresentare il simulatore come Engine reale.
 
