@@ -310,9 +310,11 @@ def test_rack_initial_dsp_profile_label_is_plain_direct_bypass():
     # dropdown reads simply "Unprocessed" (was DIRECT BYPASS, before that
     # "Direct Bypass · PCM"). Values/bindings/state are unchanged; the
     # canonical Config -> DSP #path-mode label is untouched.
-    assert '<option value="direct">Unprocessed</option>' in HTML
+    assert '<option value="direct" data-base-label="Diretto" data-advanced-label="Unprocessed">Diretto</option>' in HTML
     home_preset = re.search(r'<select[^>]*\bid="home-preset"[^>]*>(.*?)</select>', HTML, re.S)
-    assert home_preset and '<option value="direct">Unprocessed</option>' in home_preset.group(1)
+    assert home_preset and '<option value="direct" data-base-label="Diretto" data-advanced-label="Unprocessed">Diretto</option>' in home_preset.group(1)
+    assert "option.dataset[advanced ? 'advancedLabel' : 'baseLabel']" in PLAYER_HOME_JS
+    assert "Elaborazione diretta" in PLAYER_HOME_JS and "DSP OFF" in PLAYER_HOME_JS
     # TST-098: Rack preset mirrors Config #path-mode 1:1 (bidirectional).
     assert 'value="direct_dsd"' in home_preset.group(1)
     assert "mode==='direct_dsd'?'direct':mode" in JS
