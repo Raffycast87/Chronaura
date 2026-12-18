@@ -30,7 +30,7 @@
 <div class="player-home" id="player-home">
   <div class="player-home-row" id="listening-intent"><span class="player-home-label">Scegli il tuo ascolto</span>
     <button class="btn" id="intent-music" type="button" aria-pressed="true">Musica</button><button class="btn" id="intent-film" type="button" aria-pressed="false">Film e TV</button>
-    <span class="mutedline" id="intent-note" role="status">Scegli l&rsquo;obiettivo: ChronAura propone la configurazione entro le uscite dichiarate, senza inventare canali.</span>
+    <span class="mutedline" id="intent-note" role="status">Scegli Musica o Film e TV. ChronAura verifica le uscite disponibili e ti guida nella configurazione.</span>
   </div>
   <div class="player-home-block player-home-dsp">
     <div class="player-home-label">Controllo ascolto</div>
@@ -39,10 +39,10 @@
     </div>
     <div class="player-home-label stereo-dsp-surface">Percorso audio</div>
     <div class="player-home-row stereo-dsp-surface">
-      <label class="visually-hidden" for="home-preset">Preset DSP attivo</label>
-      <select id="home-preset" aria-label="Preset DSP attivo">
+      <label class="visually-hidden" for="home-preset">Percorso audio</label>
+      <select id="home-preset" aria-label="Percorso audio">
         <option value="direct" data-base-label="Diretto" data-advanced-label="Unprocessed">Diretto</option>
-        <option value="direct_dsd">Unprocessed -> DSD256</option>
+        <option value="direct_dsd" data-base-label="Diretto → DSD256" data-advanced-label="Unprocessed → DSD256">Diretto → DSD256</option>
         <option value="fir" data-base-label="PCM elaborato" data-advanced-label="PCM DSP">PCM elaborato</option>
         <option value="dsd" data-base-label="Conversione DSD" data-advanced-label="PCM → DSD">Conversione DSD</option>
         <option value="pcm_direct" disabled>PCM Direct · Sandbox</option>
