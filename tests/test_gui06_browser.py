@@ -114,7 +114,11 @@ def test_gui06_guided_base_and_four_workspaces():
             page.locator("#modes button[data-mode='base']").click()
             assert page.locator("#overview-mode-state").is_visible()
             assert page.locator("#home-metrics-details").evaluate("(el) => getComputedStyle(el).display === 'none'")
-            assert page.locator("#home-telemetry-details").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            assert page.locator("#home-telemetry-details").is_visible()
+            assert not page.locator("#home-telemetry-details").evaluate("(el) => el.open")
+            page.locator("#status-badge").click()
+            assert page.locator("#crumb").inner_text() == "System"
+            assert page.locator("#home-telemetry-details").evaluate("(el) => el.open")
             assert page.locator(".cpu-placement").evaluate("(el) => getComputedStyle(el).display === 'none'")
             page.locator("#modes button[data-mode='advanced']").click()
             assert page.locator("#home-metrics-details").evaluate("(el) => getComputedStyle(el).display === 'block'")
