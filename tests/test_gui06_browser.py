@@ -146,6 +146,25 @@ def test_gui06_guided_base_and_four_workspaces():
             assert api_requests, "Expected mocked control-plane requests"
             assert all("/api/v1/" in url for url in api_requests)
             assert not page_errors, "Browser JavaScript errors: " + " | ".join(page_errors)
+
+            # Touch viewport: four-item bottom navigation and Rack controls stay
+            # inside the viewport without horizontal scrolling.
+            mobile = browser.new_page(
+                viewport={"width": 390, "height": 844},
+                is_mobile=True,
+                has_touch=True,
+            )
+            mobile.set_default_timeout(8_000)
+            mobile.route("**/api/v1/**", mock_api)
+            mobile.goto(f"http://127.0.0.1:{port}/", wait_until="domcontentloaded")
+            mobile.locator("#workspace-tabs").wait_for(state="visible")
+            assert mobile.locator(".side").is_visible()
+            assert mobile.locator("#intent-music").is_visible()
+            assert mobile.locator("#intent-film").is_visible()
+            nav_box = mobile.locator(".side").bounding_box()
+            assert nav_box and nav_box["x"] >= 0 and nav_box["x"] + nav_box["width"] <= 390
+            assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            mobile.close()
             browser.close()
     finally:
         server.terminate()
