@@ -107,6 +107,19 @@ def test_gui06_guided_base_and_four_workspaces():
             assert page.locator("#phase5-qualification-card").is_visible()
             assert page.locator("#home-sandbox-details").is_visible()
 
+            # System Base is a concise status view; host/CPU/telemetry detail is Advanced.
+            page.locator("#nav [data-page='system']").click()
+            assert page.locator("#overview-mode-state").is_visible()
+            assert page.locator("#home-metrics-details").evaluate("(el) => getComputedStyle(el).display === 'block'")
+            page.locator("#modes button[data-mode='base']").click()
+            assert page.locator("#overview-mode-state").is_visible()
+            assert page.locator("#home-metrics-details").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            assert page.locator("#home-telemetry-details").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            assert page.locator(".cpu-placement").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            page.locator("#modes button[data-mode='advanced']").click()
+            assert page.locator("#home-metrics-details").evaluate("(el) => getComputedStyle(el).display === 'block'")
+            assert page.locator(".cpu-placement").is_visible()
+
             # The four main environments have consistent names and reachable panels.
             for page_id, label in [
                 ("dsp", "Config"),
