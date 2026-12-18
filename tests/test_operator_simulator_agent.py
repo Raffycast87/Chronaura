@@ -3,7 +3,7 @@
 These tests exercise only the deterministic in-memory harness; they do not
 start ChronAura, Engine, ALSA, browsers, or physical audio devices.
 """
-from tests.operator_simulator_agent import ENV_SANDBOX_VIRTUAL, OperatorSimulator
+from operator_simulator_agent import ENV_SANDBOX_VIRTUAL, OperatorSimulator
 
 
 def test_simulator_is_virtual_and_engine_stays_offline():
