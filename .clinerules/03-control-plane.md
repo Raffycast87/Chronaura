@@ -148,3 +148,28 @@ Prima del refactor operativo produrre:
 - System Advanced: CPU Scheduler, hardware/HAL, runtime, Safety Interlock, diagnostica e evidenze.
 - I frame sono concept statici editabili, non prototipi con binding né GUI implementata. Figma MCP ha raggiunto il rate limit Starter prima dello screenshot QA: controllo visivo finale NOT RUN. Non dichiarare design visual QA PASS; completare screenshot/review quando la quota sarà disponibile.
 - Nessun codice operativo modificato. La matrice feature parity e il blocco QA-OP-01 restano invariati.
+
+## GUI-06 — specifica funzionale/UX consolidata (18-12-2026)
+Prima di qualsiasi refactor leggere `docs/execution/GUI-06_FUNCTIONAL_UX_SPEC_2026-12-18.md`, oltre al Ledger e all'audit workflow.
+
+### Decisioni vincolanti
+- Un'unica GUI con quattro workspace: Rack, Config, AudioLab, System.
+- Intent utente: Musica (Audiofilo), Film/TV (Cinefilo), percorso comprensibile al generalista. Non creare motori o GUI separati per persona.
+- Base guidata: obiettivo → rilevamento capability → proposta supportata → riepilogo → conferma appropriata → verifica esito. Advanced conserva tutte le funzioni granulari.
+- Non eliminare funzioni o controlli: ogni voce deve avere mapping feature→workspace→Base/Advanced→DOM/handler→API/payload/storage→stati/errori→test.
+- Stati Rilevato, Selezionato, Proposto, Staged, Validato, Applicato, Live, Misurato, Simulato/Offline e Non disponibile/Sconosciuto restano distinti.
+- Non inventare capability, misure, routing o stato runtime. API healthy non significa Engine online; Room Stage non significa DSP MC live; staged non significa apply.
+- Separare sempre DSP config apply, Engine apply, CPU Scheduler apply/rollback e controlli live; separare Patchbay fisica, ALSA routing e DSP Sandbox routing.
+- Apply con effetti reali richiede precondizioni, Safety Interlock e conferma appropriata. Non automatizzare azioni live non idempotenti.
+- AudioLab offline/VDL mantiene job, provenance, candidate e quarantine; nessuna promozione automatica al runtime.
+
+### Requisiti multicanale ancora backend-dependent
+- MC-XOVER-01: crossover per canale, range, pendenza, destinazione, validazione e conferma runtime.
+- MC-CAL-01: calibrazione per canale; separare misura acustica, valori manuali, PEQ/FIR offline e filtri runtime; conservare provenance.
+- MC-BUS-01: schema bus→endpoint, canali, formato, sample rate e clock domain; validazione e prova runtime.
+- MC-DRIFT-01: distinguere clock nominale, stima, misura, drift e correzione; unità, accuratezza, fonte e recovery.
+Queste funzioni sono `NEEDS-VERIFICATION`/ `BACKEND-DEPENDENT` finché contratti e prove non ne dimostrano l'operatività. Non disegnarle come feature live già disponibili.
+
+### Percorsi e gate
+Usare F0 primo avvio, F1 Musica/Stereo, F2 Film-TV/Multicanale, F3 configurazione/apply/rollback, F4 AudioLab offline, F5 diagnostica/recovery. Accettazione GUI-06 richiede parità completa, contratti preservati, browser journeys, misure usabilità, responsive desktop/tablet/touch, regressioni, verità runtime e review Contract Guardian + Operatore Simulato.
+Nessun refactor operativo prima della matrice esaustiva e della review; modifiche successive additive e testate.
