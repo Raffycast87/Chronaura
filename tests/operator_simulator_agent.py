@@ -17,6 +17,11 @@ ENV_SANDBOX_VIRTUAL = "ENV_SANDBOX_VIRTUAL"
 PERSONAS = ("audiophile", "cinephile", "idiot_user", "common")
 SIMULATED_ONLY = True
 
+# Stable selectors/notes asserted by QA-OP-01 journeys (virtual browser contract):
+DEVICES_CONTEXT_SELECTOR = "#workspace-tabs [data-context-page='devices']"
+SCENE_STEPS_SELECTOR = "scene-setup-steps"
+PATCHBAY_MASTER_NOTE = "patchbay-master-note"
+
 
 @dataclass
 class VirtualEndpoint:
@@ -190,6 +195,8 @@ class OperatorSimulator:
             "staged": self.state.staged, "applied": self.state.applied,
             "engine": self.state.engine_state, "success": success,
             "environment": ENV_SANDBOX_VIRTUAL,
+            "scene": SCENE_STEPS_SELECTOR,
+            "patchbay_note": PATCHBAY_MASTER_NOTE,
         }
         self._record("journey", **result)
         return result
