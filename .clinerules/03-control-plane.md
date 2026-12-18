@@ -147,3 +147,45 @@ Prima del refactor operativo produrre:
 - System Advanced: CPU Scheduler, hardware/HAL, runtime, Safety Interlock, diagnostica e evidenze.
 - I frame sono concept statici editabili, non prototipi con binding né GUI implementata. Figma MCP ha raggiunto il rate limit Starter prima dello screenshot QA: controllo visivo finale NOT RUN. Non dichiarare design visual QA PASS; completare screenshot/review quando la quota sarà disponibile.
 - Nessun codice operativo modificato. La matrice feature parity e il blocco QA-OP-01 restano invariati.
+
+### GUI-06 — specifica funzionale/UX consolidata (18-12-2026)
+
+Documento normativo di lavoro: `docs/execution/GUI-06_FUNCTIONAL_UX_SPEC_2026-12-18.md`. Leggerlo integralmente prima di ogni proposta o modifica GUI. È la baseline dei comportamenti attesi; non equivale a implementazione né a qualifica hardware.
+
+**Decisioni fissate**
+- Quattro ambienti: Rack, Config, AudioLab, System. Base guidata e Advanced progressiva, un solo modello/applicazione.
+- Intenti: Musica (Audiofilo), Film/TV (Cinefilo), primo avvio per utente comune.
+- Rack Base = Input → DSP → Output, sorgente/uscita, profilo, readiness e stato veritiero; Patchbay/routing specialistici nel Rack Advanced.
+- Config gestisce profili, componenti, staged, validazione, Apply/Rollback; mantenere distinti DSP Apply, Engine Apply, CPU Apply/Rollback e controlli live.
+- AudioLab contiene strumenti live e offline, Sandbox WAV, VDL con job/quarantena/provenance; mai presentare simulazione come misura hardware.
+- System contiene Hardware Advisor, HAL, CPU/Scheduler, runtime, safety e recovery.
+- Flussi F0–F7 e criteri G1–G6 sono il riferimento per il completamento.
+- Il bus multicanale corrente resta limitato a 8 canali; 11.2/13 canali non è approvato. Bed decode non è Atmos/DTS:X object rendering.
+
+**Funzioni MC specificate ma non promosse**
+- MC-XOVER-01: crossover per canale, frequenza/slope/tipo/bypass, validazione sample-rate, staged/apply/readback.
+- MC-CAL-01: calibrazione per stanza/layout/posizione, dati grezzi e provenance, PEQ/FIR per canale solo con misura/backend reali.
+- MC-BUS-01: canali logici → endpoint/slot, clock domain, capacità e validazione fail-closed.
+- MC-DRIFT-01: clock master/follower, ppm, lock, ASRC, underrun/overrun; latenza solo se misurata.
+Tutti restano DA VERIFICARE finché endpoint/readback/build e prove richieste non esistono. Room Stage locale non è runtime DSP.
+
+**Invarianti**
+- Nessuna rimozione o degradazione di funzioni, controlli, binding, API, payload, storage, validazioni, interlock, staged/apply/rollback o error recovery.
+- Ogni funzione mappata Base o Advanced; Base riduce decisioni e gergo, non sicurezza.
+- Inventory riusabile e refresh non distruttivo; capability ignota → fail-closed; nessun apply implicito.
+- Non accorpare routing fisico, ALSA endpoint routing e DSP Sandbox routing.
+- Non accorpare DSP Apply, Engine Apply, CPU Scheduler Apply/Rollback e live controls.
+- Destinazione forzata 2.1/2.2 non deve essere persa silenziosamente da One-Touch: testare successo/rifiuto/annullamento prima di correggere.
+- Nessun refactor runtime prima di G1–G5 e gate QA.
+
+**Stato QA-OP-01 separato**
+La precedente dicitura BLOCCATO è storica e superata dalla ricostruzione harness su PR #1. Run GitHub Actions `50248988044` conclusa SUCCESS con 43 test automatizzati PASS (11 harness + 31 contratti Studio + 1 smoke browser). PR #1 resta Draft e non è stata unita a main. QA-OP-01 resta IN CORSO: mancano J1–J6 browser end-to-end, osservazione completa delle persone/scenari e review indipendente Contract Guardian. Non dichiarare QA chiuso sulla sola base dei 43 test.
+
+**Sequenza obbligatoria**
+1. G1: completare inventario dinamico DOM/handler/binding/API/payload/storage/errori/test e feature parity completa.
+2. G2: browser journeys J1–J6 e U* con API mockate, report osservabile e misure UX.
+3. G3: review Contract Guardian su contratti, One-Touch, storage, routing, apply e safety.
+4. G4: responsive/accessibilità desktop-touch.
+5. G5: regressioni sul commit candidato, distinguendo mock/offline/software/hardware.
+6. Solo dopo, refactor runtime in commit piccoli e reversibili, con regressione a ogni ricollocazione.
+7. Aggiornare Ledger/Phase Tracker a ogni checkpoint. Nessun merge su main senza autorizzazione esplicita.
