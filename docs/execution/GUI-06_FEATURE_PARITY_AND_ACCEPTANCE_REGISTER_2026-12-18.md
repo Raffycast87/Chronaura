@@ -190,3 +190,43 @@ Per chiudere il censimento:
 - PR #1 resta Draft e branch isolato; nessun merge su `main`.
 
 **Prossimo lavoro tecnico:** completare il censimento puntuale di DOM/JS/API/storage/test e ampliare Playwright ai viaggi J1–J6; chiudere la review indipendente; quindi iniziare il refactor incrementale Rack Base senza perdere funzioni.
+
+
+## 12. Inventario statico sorgenti — checkpoint 18-12-2026
+
+Ricognizione automatizzata del markup e dei moduli principali sul branch recovery, senza esecuzione dell'applicazione:
+
+| Sorgente | SHA letto | Risultato |
+|---|---|---|
+| `studio/index.html` | `7dda177cfe9970d36ad2e4e2dacfdbd3db723004` | 574 attributi `id`, 574 ID univoci, nessun duplicato nel markup statico; quattro pannelli top-level `overview/dsp/lab/system` |
+| `studio/assets/js/studio.js` | `a751670d141201157f4564240d85f05563ed2896` | 223 selettori ID letterali individuati dall'estrazione preliminare; il numero non rappresenta una mappa handler completa |
+| `studio/assets/js/endpoint_model.js` | `26c63e720784db8128de4f95d81bf84bbed72d81` | modello condiviso endpoint |
+| `studio/assets/js/player_home.js` | `c68c858ef61c34589bd552369296a801546838f0` | Home/Rack e intenti, controlli presentazionali |
+| `studio/assets/js/channel_mapper.js` | `749fffae52930b06f28676bdde155babeb5c3353` | mapper MC, assegnazioni e stato locale |
+| `studio/assets/js/multichannel/room_stage.js` | `559a4e84f658ab630992046610f831d86e27b226` | Room Stage locale; quattro famiglie MC restano needs-verification |
+| `studio/assets/js/hud.js` | `28cf1569f5b2c82a234b0f8fdc8dbc62e4182991` | HUD e messaggi condivisi |
+| `studio/assets/js/physical_patchbay.js` | `e32b9793bcbfbc08ad4a3f7f3b23e37b6b345c98` | Patchbay fisica/endpoint e ciclo apply dedicato |
+| `studio/server.py` | letto sul branch recovery | 50 route literal `/api/v1/*` individuate |
+
+### Route backend individuate per dominio
+
+- **Readiness e stato:** `health`, `simulation`, `capabilities`, `devices`, `patchbay`, `status`, `telemetry`.
+- **Configurazione e profili:** `config`, `profiles`, `config/staged`, `config/apply`.
+- **DSP/controlli live e analisi:** `control`, `analyzer`, `analyzer/mode`.
+- **Componenti e sicurezza:** `components`, `components/import`, `components/select`, `components/upload`, `components/import-official`, `components/qualify`, `components/promote`, `safety`.
+- **Patchbay e routing:** `physical-patchbay/ports`, `physical-patchbay/connections`, `physical-patchbay/validate`, `patchbay/staged`, `patchbay/apply`, `patchbay/stop`.
+- **Engine e CPU:** `engine/start`, `engine/stop`, `engine/restart`, `cpu-scheduler/validate`, `cpu-scheduler/apply`, `cpu-scheduler/rollback`.
+- **Multicanale:** `mc-listener`.
+- **AudioLab/qualifica:** `phase5`, `phase5/run`, `test-observer`, `benchmark`, `benchmark/run`, `hardware/target`, `developer/status`, `developer/hardware-target/capture`.
+- **Virtual DAC Lab:** `virtual-dac-lab/health`, `virtual-dac-lab/jobs`, `virtual-dac-lab/candidates`, `virtual-dac-lab/sources`, `virtual-dac-lab/sources/upload`.
+
+I percorsi sopra sono i 50 route literal individuati nel file server (i nomi riportati sono relativi al prefisso `/api/v1/`). La presenza di una route non dimostra che ogni azione sia disponibile in ogni ambiente o che il runtime/hardware sia qualificato.
+
+### Limiti dell'estrazione
+
+- I 574 ID sono quelli del markup statico; componenti e righe generati a runtime possono creare controlli ulteriori.
+- La ricerca dei selettori literal non cattura accessi tramite variabili, dataset, delega eventi, template string o binding indiretti.
+- Le route vanno ancora collegate una per una a controller, metodo, schema/payload, storage, handler UI e test.
+- Nessun test UI, runtime o hardware è stato eseguito da questa ricognizione.
+
+**Esito:** inventario statico iniziale più preciso, ma il gate di parità puntuale resta aperto. Non dichiarare 574 controlli mappati: sono 574 ID censiti nel solo HTML statico.
