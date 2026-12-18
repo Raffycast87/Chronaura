@@ -1,6 +1,6 @@
 'use strict';
 const API='/api/v1';
-const titles={overview:'Panoramica',dsp:'DSP Engine',devices:'Patchbay & I/O',profiles:'Profili',components:'Component Manager',advisor:'Hardware Advisor',lab:'Audio Lab',system:'Sistema',tests:'Test & Qualifica',virtual:'Virtual DAC Lab'};
+const titles={overview:'Panoramica',dsp:'DSP Engine',devices:'Patchbay & I/O',profiles:'Profili',components:'Component Manager',advisor:'Hardware Advisor',lab:'AudioLab',system:'System',tests:'Test & Qualifica',virtual:'Virtual DAC Lab'};
 const cache={profiles:null,config:null,status:null,capabilities:null,telemetry:null,components:null,advisor:null,safety:null,devices:null,patchbay:null};
 let apiReachable=false;
 let pendingLiveControl=null;
