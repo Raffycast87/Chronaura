@@ -11,7 +11,7 @@ on:
       - "studio/assets/**"
       - ".github/workflows/qa-op-01.yml"
   push:
-    branches: [gui-06/qa-op-01-recovery]
+    branches: [gui-06/qa-op-01-recovery, gui-06/final-implementation]
   workflow_dispatch:
 
 permissions:
