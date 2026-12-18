@@ -69,6 +69,10 @@ Le modalità gremlin/idiot_user sono scenari di test, non agenti o ID separati:
 - Orchestratore: scope, ID, priorità e registrazione.
 - QA/Verification: indipendenza e riproducibilità dei risultati.
 
+
+## Viaggi utente obbligatori
+Ogni run QA-OP-01 deve attraversare i viaggi J1–J6 in ambiente virtuale: sorgente TV, piattaforma o disco → rilevamento sorgente → scena → destinazione → assegnazione delle schede → salvataggio. Includere il percorso stereo, il percorso AVR multicanale, la distribuzione multi-DAC e il rifiuto fail-closed quando la capacità dichiarata non basta. Registrare esito e stato staged/applicato senza mai rappresentare il simulatore come Engine reale.
+
 ## Chiusura
 Restituisci run ID, commit/revisione testata, ambiente, persone/scenari, conteggio PASS/FAIL/BLOCKED, report/screenshot/trace, difetti riproducibili e prossima azione. Distingui sempre test mock/Sandbox da Engine o hardware reali.
 
