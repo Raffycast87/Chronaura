@@ -22,12 +22,21 @@
     const mode = byId('path-mode'), preset = byId('home-preset'), toggle = byId('home-dsp-toggle');
     if (!mode) return;
     const value = mode.value || 'fir';
+    const advanced = document.body.classList.contains('advanced-mode');
     if (preset) {
+      for (const option of preset.options) {
+        const label = option.dataset[advanced ? 'advancedLabel' : 'baseLabel'];
+        if (label) option.textContent = label;
+      }
       preset.value = value;
       if (value === 'pcm_direct' && preset.selectedOptions?.[0]?.disabled) preset.value = 'fir';
     }
     const dspOn = !['direct', 'direct_dsd'].includes(value);
-    if (toggle) { toggle.textContent = dspOn ? 'DSP ON' : 'DSP OFF'; toggle.setAttribute('aria-pressed', String(dspOn)); toggle.classList.toggle('primary', dspOn); }
+    if (toggle) {
+      toggle.textContent = advanced ? (dspOn ? 'DSP ON' : 'DSP OFF') : (dspOn ? 'Elaborazione attiva' : 'Elaborazione diretta');
+      toggle.setAttribute('aria-pressed', String(dspOn));
+      toggle.classList.toggle('primary', dspOn);
+    }
     const profile = byId('home-active-profile'); if (!profile) return;
     const text = id => byId(id)?.selectedOptions?.[0]?.textContent?.trim() || 'N/D';
     const modeLabel = preset?.selectedOptions?.[0]?.textContent?.trim() || value;
@@ -41,7 +50,9 @@
       : value === 'dsd' ? `Modulatore: ${text('mod-select')} · scelta in Config`
       : value === 'direct' ? 'Modulatore: non applicabile (percorso Direct PCM) · eventuale modulatore si sceglie in Config'
       : 'Modulatore: non applicabile al percorso corrente';
-    profile.textContent = `Profilo attivo: ${modeLabel} · FIR ${text('filter-select')} · EQ ${text('eq-select')}${isDsdPath ? ` · Mod ${text('mod-select')}` : ''}`;
+    profile.textContent = advanced
+      ? `Profilo attivo: ${modeLabel} · FIR ${text('filter-select')} · EQ ${text('eq-select')}${isDsdPath ? ` · Mod ${text('mod-select')}` : ''}`
+      : `Percorso selezionato: ${modeLabel}`;
   }
 
   function syncQuickRoutes() {
@@ -287,6 +298,11 @@
     byId('home-dsp-toggle')?.addEventListener('click', () => setPreset(['direct', 'direct_dsd'].includes(byId('path-mode')?.value) ? 'fir' : 'direct'));
     const gotoPage = page => (typeof global.activatePage === 'function' ? global.activatePage(page) : document.querySelector(`[data-page="${page}"]`)?.click());
     byId('home-open-dsp-editor')?.addEventListener('click', () => gotoPage('dsp'));
+    // The global mode handler is registered first; refresh the Rack labels after mode changes.
+    document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+      syncPreset();
+      syncProcessingModeToggle();
+    }));
     byId('home-open-routing')?.addEventListener('click', () => gotoPage('devices'));
     for (const [quickId, canonicalId, saveId] of [['home-quick-input', 'capture-endpoint-select', 'save-capture-device'], ['home-quick-output', 'playback-endpoint-select', 'save-playback-device']]) {
       byId(quickId)?.addEventListener('change', ev => {
