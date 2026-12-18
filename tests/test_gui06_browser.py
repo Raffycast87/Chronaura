@@ -93,6 +93,20 @@ def test_gui06_guided_base_and_four_workspaces():
             assert page.locator("#home-preset option:checked").inner_text() == "Unprocessed"
             assert page.locator("#home-dsp-toggle").inner_text() == "DSP OFF"
 
+            # AudioLab Base keeps the essential live meters; technical analysis,
+            # qualification campaigns and the offline transport stay in Advanced.
+            page.locator("#nav [data-page='lab']").click()
+            assert page.locator("#analyzer-card").is_visible()
+            page.locator("#modes button[data-mode='base']").click()
+            assert page.locator("#vu-panel").is_visible()
+            assert page.locator("#analyzer-card").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            assert page.locator("#phase5-qualification-card").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            assert page.locator("#home-sandbox-details").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            page.locator("#modes button[data-mode='advanced']").click()
+            assert page.locator("#analyzer-card").is_visible()
+            assert page.locator("#phase5-qualification-card").is_visible()
+            assert page.locator("#home-sandbox-details").is_visible()
+
             # The four main environments have consistent names and reachable panels.
             for page_id, label in [
                 ("dsp", "Config"),
