@@ -651,7 +651,7 @@ def test_lab_vu_meters_reuse_existing_peak_metrics():
     assert "get('/mc-listener')" in JS and "r?.inputStream" in JS
     assert "setInputStream?.(r.inputStream)" in JS
     assert "refreshInputStream();" in JS
-    assert "chronaura-ui-20261214-22" in HTML and "chronaura-ui-20261218-02" in HTML
+    assert "chronaura-ui-20261214-22" in HTML and "chronaura-ui-20261218-03" in HTML
     # Regressioni U14b/U15b/U16 (run 20261214T151154Z): (a) physicalCapacity
     # segue la scheda canonica Routing se AUTOREVOLMENTE fuori dal binding
     # staged (una selezione stereo esplicita non deve ereditare gli 8ch HDMI
@@ -1130,7 +1130,7 @@ def test_product_identity_single_chronaura_contract():
     assert '"name": "ChronAura"' in _manifest
     assert '"short_name": "ChronAura"' in _manifest
     assert "ChronAura Studio" not in _manifest
-    assert "const CACHE='chronaura-controls-85';" in _sw
+    assert "const CACHE='chronaura-controls-86';" in _sw
     assert "chronaura-ui-20261210-16" in HTML and "chronaura-ui-20261210-16" in _sw
     # Canonical technical version untouched by the identity cleanup.
     import json as _json
@@ -1155,4 +1155,4 @@ def test_listening_intent_standard_entry_contract():
                   "intentMusic?.setAttribute('aria-pressed', String(!multi));",
                   "intentFilm?.setAttribute('aria-pressed', String(multi));"):
         assert token in PLAYER_HOME_JS, token
-    assert "chronaura-ui-20261218-02" in HTML
+    assert "chronaura-ui-20261218-03" in HTML
