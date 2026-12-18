@@ -147,3 +147,12 @@ Prima del refactor operativo produrre:
 - System Advanced: CPU Scheduler, hardware/HAL, runtime, Safety Interlock, diagnostica e evidenze.
 - I frame sono concept statici editabili, non prototipi con binding né GUI implementata. Figma MCP ha raggiunto il rate limit Starter prima dello screenshot QA: controllo visivo finale NOT RUN. Non dichiarare design visual QA PASS; completare screenshot/review quando la quota sarà disponibile.
 - Nessun codice operativo modificato. La matrice feature parity e il blocco QA-OP-01 restano invariati.
+
+### GUI-06 — modalità sviluppo accelerato (18-12-2026)
+- Priorità utente aggiornata: **coding reale prima, test completi dopo**. Non bloccare l'implementazione della GUI in attesa di ripristinare QA-OP-01 o completare la matrice esaustiva.
+- Ordine di lavoro: design system condiviso → Rack Base/Advanced → Config → AudioLab → System → integrazione dei binding/contratti → campagna test e regressioni finale.
+- Durante il coding preservare ID DOM e handler esistenti quando possibile; ogni nuovo controllo deve riusare i binding/API già presenti o essere esplicitamente marcato come non collegato. Non inventare telemetria, stati runtime, endpoint o capacità hardware.
+- Invarianti non negoziabili: Safety Interlock, staged/apply/rollback, validazioni fail-closed, consenso per azioni live, separazione DSP Apply / Engine Apply / CPU Apply, isolamento Sandbox e routing fisico vs virtuale.
+- I test completi (pytest, Playwright/Chrome, QA-OP-01, J1–J6, U-series, regressioni) sono **rinviati alla fase di validazione successiva** per decisione dell'utente. Non dichiarare PASS; mantenere l'elenco dei test e dei rischi nel Ledger e nel report QA. Eventuali controlli statici minimi richiesti per non introdurre errori sintattici possono essere eseguiti, ma non sostituiscono la campagna finale.
+- Lavorare su branch `gui-06-implementation`; non fare merge su `main` senza review e autorizzazione/decisione esplicita.
+- Il primo layer grafico è `studio/assets/css/chronaura-ui-v2.css`, caricato da `studio/index.html`; le modifiche sono presentation-only e non devono eliminare o rinominare i contratti esistenti.
