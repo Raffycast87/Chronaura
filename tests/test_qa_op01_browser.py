@@ -84,11 +84,11 @@ def test_studio_base_advanced_navigation_and_listening_intent():
 
             # Advanced exposes the contextual Patchbay; Base closes the
             # technical surface again without removing the endpoint workspace.
-            page.locator("button[data-mode='advanced']").click()
+            page.locator("#modes button[data-mode='advanced']").click()
             assert page.locator("body").evaluate("(el) => el.classList.contains('advanced-mode')")
             page.locator("#workspace-tabs [data-context-page='devices']").click()
             page.locator("#patchbay-advanced").wait_for(state="visible")
-            page.locator("button[data-mode='base']").click()
+            page.locator("#modes button[data-mode='base']").click()
             assert page.locator("body").evaluate("(el) => el.classList.contains('base-mode')")
             assert page.locator("#patchbay-advanced").evaluate("(el) => getComputedStyle(el).display === 'none'")
 
