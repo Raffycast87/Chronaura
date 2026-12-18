@@ -269,3 +269,29 @@ body{
   #page-dsp .mc-view-switch .btn,#page-dsp .mc-adv-tabs .btn{flex:1 1 145px}
   .panel .formactions .btn{flex:1 1 auto}
 }
+
+
+/* GUI-06 — Base guided listening flow */
+.rack-guide{
+  margin:18px 0 20px;padding:clamp(16px,2vw,22px);
+  border:1px solid #344650;border-radius:17px;
+  background:linear-gradient(145deg,#17232a 0%,#11191e 72%);
+}
+.rack-guide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.rack-guide-head h2{margin:4px 0 5px;font-size:clamp(17px,2vw,21px);color:#e8f1f3}
+.rack-guide-head p{margin:0;max-width:660px}
+.rack-guide-steps{list-style:none;padding:0;margin:17px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rack-guide-step{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:13px;border:1px solid #303e47;border-radius:12px;background:#10181d}
+.rack-guide-index{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:#293942;color:#c9d9de;font-size:12px;font-weight:800}
+.rack-guide-step b,.rack-guide-step small{display:block}
+.rack-guide-step b{font-size:12px;color:#e3edef;margin:2px 0 5px}
+.rack-guide-step small{font-size:11px;line-height:1.45;color:#9eafb7;overflow-wrap:anywhere}
+.rack-guide-step[data-state="ready"]{border-color:#286b65}
+.rack-guide-step[data-state="ready"] .rack-guide-index{background:#164a45;color:#a8f0df}
+.rack-guide-step[data-state="warning"]{border-color:#765b31}
+.rack-guide-step[data-state="warning"] .rack-guide-index{background:#594324;color:#ffe0a2}
+.rack-guide-step[data-state="pending"] .rack-guide-index{background:#303943;color:#aab5bc}
+.rack-guide-actions{display:flex;flex-wrap:wrap;gap:9px}
+.rack-guide-foot{margin:12px 0 0;color:#a8b7bd;font-size:11px;line-height:1.5}
+@media(max-width:850px){.rack-guide-steps{grid-template-columns:1fr}}
+@media(max-width:520px){.rack-guide-head{flex-direction:column}.rack-guide-actions .btn{flex:1 1 100%}}
