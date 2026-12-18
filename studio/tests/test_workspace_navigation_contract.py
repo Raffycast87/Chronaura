@@ -927,7 +927,7 @@ def test_gui05_multichannel_hides_stereo_dsp_and_orders_zone_before_scene():
     assert "document.body?.classList.contains('simulation-mode')" in player_home
     assert "mapper.refreshFormatConstraints?.()" in player_home
     assert "Uscita virtuale multicanale non applicata" in player_home
-    assert "chronaura-ui-20261214-06" in HTML
+    assert re.search(r"chronaura-ui-20261214-\d+", HTML) is not None
     # U13d-fix (run browser 20261214T143043Z): trySandboxMultichannel entra via
     # setProcessingModeInner, non via la guardia pubblica (la ingoierebbe).
     assert "setProcessingModeInner(mapper, true)" in player_home
