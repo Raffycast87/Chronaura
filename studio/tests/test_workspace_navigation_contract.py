@@ -1130,7 +1130,7 @@ def test_product_identity_single_chronaura_contract():
     assert '"name": "ChronAura"' in _manifest
     assert '"short_name": "ChronAura"' in _manifest
     assert "ChronAura Studio" not in _manifest
-    assert "const CACHE='chronaura-controls-84';" in _sw
+    assert "const CACHE='chronaura-controls-85';" in _sw
     assert "chronaura-ui-20261210-16" in HTML and "chronaura-ui-20261210-16" in _sw
     # Canonical technical version untouched by the identity cleanup.
     import json as _json
