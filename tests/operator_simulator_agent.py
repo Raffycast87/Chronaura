@@ -186,10 +186,11 @@ class OperatorSimulator:
         self.set_mode("stereo" if number == 4 else "multichannel")
         self.set_stream(source, channels)
         self.set_playback(endpoint)
-        success = self.assign_distributed() if number == 5 else self.assign_all()
-        if number == 6:
-            success = not success
-        if success:
+        assignment_ok = self.assign_distributed() if number == 5 else self.assign_all()
+        # J6 succeeds as a test only when the simulator correctly rejects the
+        # over-capacity request; a rejected route must never be applied.
+        success = (not assignment_ok) if number == 6 else assignment_ok
+        if assignment_ok:
             self.apply()
         result = {
             "journey": f"J{number}", "title": f"Viaggio J{number}",
