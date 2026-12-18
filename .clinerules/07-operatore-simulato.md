@@ -78,3 +78,36 @@ Restituisci run ID, commit/revisione testata, ambiente, persone/scenari, contegg
 - Stato QA-OP-01: **BLOCCATO**, non PASS. Non dichiarare suite completa finché il file non è ripristinato da backup attendibile o ricostruito e committato con revisione tracciata.
 - Dopo ripristino: AST/py_compile, pytest workspace, browser Playwright/Chrome con API mockate in `ENV_SANDBOX_VIRTUAL`; doppia persona audiophile/cinephile e common; scenari J1–J6, U-ONE-TOUCH, U-APPLY e U-VDL. Salvare report/screenshot/trace come da metodo.
 - Non eseguire Engine reale, ALSA, device, rete o VM42. Nessuna correzione produzione durante la simulazione.
+
+## GUI-06 — valutazione dei percorsi e delle persone (18-12-2026)
+
+Riferimento obbligatorio: `docs/execution/GUI-06_FUNCTIONAL_UX_SPEC_2026-12-18.md`.
+
+### Persone da simulare
+- **audiophile:** Musica/Stereo, qualità catena, profili, DSP, VDL e controlli live; deve poter restare in Base e raggiungere Advanced solo quando desidera dettaglio.
+- **cinephile:** Film/TV, topologia, canali, downmix, multi-DAC e destinazioni 2.1/2.2/5.1/5.2 entro le capability dichiarate; nessun canale inventato.
+- **common / idiot_user:** primo avvio, nessuna conoscenza tecnica; non deve dover interpretare sample rate, FIR, bus, slot o scheduler.
+
+### Viaggi obbligatori GUI-06
+Eseguire F0–F7 e i casi J1–J6/U* definiti nella specifica. In particolare:
+- J1: singola uscita HDMI multicanale dichiarata.
+- J2: più DAC stereo con endpoint/slot non duplicati.
+- J3: capacità insufficiente o ignota → rifiuto comprensibile e fail-closed.
+- J4: destinazione forzata 2.1/2.2 → nessuna perdita silenziosa su One-Touch successo/rifiuto/annullamento.
+- J5: Musica/Stereo, preset e controlli live; nessuna regressione stereo e nessun controllo runtime in Sandbox.
+- J6: fault API, refresh, cambio device, reload e recovery; staged/dirty/selezioni conservati.
+- U-APPLY: distinguere salvato/staged, DSP Apply, Engine Apply, CPU Apply/Rollback e live.
+- U-VDL: lifecycle job, cancel/fail/export, quarantine e provenance.
+- U-RECOVERY: Engine offline improvviso, messaggio comprensibile e stato veritiero.
+- U-MC-WIZARD: wizard MC disponibile solo nel contesto multicanale.
+- U-TOUCH: viewport touch/stretta, controlli essenziali raggiungibili.
+
+### Metriche da raccogliere
+Per ogni persona/viaggio registrare: completato/non completato; step e click; decisioni richieste; ripetizioni; errori; recuperi; stato perso/non perso; comprensione dello stato (rilevato/proposto/validato/staged/applicato/runtime/simulato/offline); pagina/viewport; motivazione del blocco. Non dedurre successo dalla sola assenza di errori JavaScript.
+
+### Regole di osservazione
+- API mockate e ambiente Sandbox isolato; non toccare Engine reale, ALSA, device fisici o VM42 durante i viaggi UX.
+- Un test browser smoke non equivale a J1–J6 end-to-end.
+- Non dichiarare una persona superata se non ha completato il suo viaggio principale e i relativi scenari negativi.
+- Non inventare capacità; capability ignota o binding incompleto deve fallire in modo sicuro e comprensibile.
+- La review misura se la GUI è comprensibile, non soltanto se i pulsanti rispondono.
