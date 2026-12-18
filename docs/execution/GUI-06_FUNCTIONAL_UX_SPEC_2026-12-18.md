@@ -446,7 +446,7 @@ GUI-06 non è chiusa finché non sono soddisfatti tutti i gate seguenti:
 
 ## 14. Residui espliciti — non nascondere le incertezze
 
-Il censimento DOM/API è approfondito in `docs/execution/GUI-06_CONTROL_INVENTORY_2026-12-18.md`: 574 ID statici (553 distribuiti in 10 sezioni pagina e 21 globali) e 50 path API letterali nel dispatcher server. È una baseline statica: G1 resta aperto per classificazione puntuale input/action/output/status/container, mapping completo di schema/errori/test e snapshot dei controlli dinamici.
+Il censimento DOM/API è approfondito in `docs/execution/GUI-06_CONTROL_INVENTORY_2026-12-18.md`: 574 ID statici (553 distribuiti in 10 sezioni pagina e 21 globali), classificati per tag/tipo; 212 controlli interattivi statici e 50 path API letterali nel dispatcher server. È una baseline statica: G1 resta aperto per call graph/handler, schema payload, precondizioni, errori, test e snapshot dei controlli dinamici.
 
 1. La matrice DOM→handler→endpoint/payload/storage/test del 17 dicembre è una baseline sulle famiglie principali, non ancora esaustiva per ogni campo dinamico VDL e MC. Va estesa durante G1.
 2. MC-XOVER-01, MC-CAL-01, MC-BUS-01 e MC-DRIFT-01 hanno ora comportamento e criteri specificati, ma restano DA VERIFICARE sul codice/runtime.
