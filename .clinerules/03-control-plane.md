@@ -173,3 +173,15 @@ Queste funzioni sono `NEEDS-VERIFICATION`/ `BACKEND-DEPENDENT` finché contratti
 ### Percorsi e gate
 Usare F0 primo avvio, F1 Musica/Stereo, F2 Film-TV/Multicanale, F3 configurazione/apply/rollback, F4 AudioLab offline, F5 diagnostica/recovery. Accettazione GUI-06 richiede parità completa, contratti preservati, browser journeys, misure usabilità, responsive desktop/tablet/touch, regressioni, verità runtime e review Contract Guardian + Operatore Simulato.
 Nessun refactor operativo prima della matrice esaustiva e della review; modifiche successive additive e testate.
+
+## GUI-06 — registro funzionale e gate di parità (18-12-2026)
+- Prima di ogni intervento GUI leggere anche `docs/execution/GUI-06_FUNCTIONAL_UX_SPEC_2026-12-18.md` e `docs/execution/GUI-06_FEATURE_PARITY_AND_ACCEPTANCE_REGISTER_2026-12-18.md`.
+- La baseline di definizione UX è consolidata: un'unica GUI, quattro workspace Rack/Config/AudioLab/System, Base guidata e Advanced progressiva; intenti Musica/Audiofilo e Film-TV/Cinefilo, con percorso generalista.
+- Il registro delle famiglie funzionali è una baseline, NON un censimento puntuale esaustivo. Prima di spostare o rimuovere controlli completare DOM statico e markup dinamico → listener/handler JS → route/controller/schema/payload → storage/dirty/job lifecycle → errori → test.
+- Nessuna funzione può essere eliminata per semplificazione senza prova di ridondanza, matrice parity aggiornata, test di regressione e approvazione Project Controller.
+- Conservare stati distinti: Rilevato, Selezionato, Proposto, Staged, Validato, Applicato, Live/Running, Misurato, Simulato/Offline, Non disponibile/Sconosciuto.
+- Conservare separati DSP staged/apply, Engine apply, CPU Scheduler validate/save/apply/rollback, controlli live; Patchbay fisica, routing ALSA e routing DSP Sandbox.
+- Non dichiarare MC-XOVER-01, MC-CAL-01, MC-BUS-01 o MC-DRIFT-01 operativi finché schema/capability/backend, apply/readback e test non lo dimostrino. Room Stage è un modello locale, non una calibrazione.
+- QA-OP-01: la CI sul branch recovery ha run 50257515895 SUCCESS. I 43 test precedentemente dettagliati coprono 11 harness, 31 contratti Studio e 1 browser smoke; lo smoke NON equivale ai viaggi J1–J6 completi nel browser.
+- Gate prima del refactor: censimento dinamico completo, Playwright J1–J6 con API mock e asserzioni di stato, osservazione delle personas Audiofilo/Cinefilo/Generalista, test One-Touch con destinazione forzata 2.1/2.2 su successo/fallimento/annullamento, review Contract Guardian indipendente, responsive desktop/tablet/touch e regressione.
+- Nessuna promozione di stato senza evidenza. PR #1 Draft/branch recovery isolato; non fare merge su main senza autorizzazione esplicita.
