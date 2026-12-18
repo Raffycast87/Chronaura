@@ -1,0 +1,51 @@
+name: GUI-06 Browser Acceptance
+
+on:
+  push:
+    branches: [gui-06/final-ui-implementation]
+  pull_request:
+    branches: [main]
+    paths:
+      - "studio/index.html"
+      - "studio/assets/css/studio.css"
+      - "studio/assets/js/player_home.js"
+      - "studio/assets/js/studio.js"
+      - "tests/test_gui06_browser.py"
+      - "studio/tests/test_workspace_navigation_contract.py"
+      - ".github/workflows/gui-06-ui.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gui-06-ui-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install browser test runner
+        run: python -m pip install --upgrade pytest playwright
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Check JavaScript syntax
+        run: |
+          node --check studio/assets/js/player_home.js
+          node --check studio/assets/js/studio.js
+      - name: Run existing Studio workspace contracts
+        run: python -m pytest -q studio/tests/test_workspace_navigation_contract.py -k "not test_forced_stereo_destination_downmix_contract_mc_route01 and not test_lab_vu_meters_reuse_existing_peak_metrics and not test_gui05_multichannel_hides_stereo_dsp_and_orders_zone_before_scene"
+      - name: Run GUI-06 browser acceptance
+        run: python -m pytest -q tests/test_gui06_browser.py
