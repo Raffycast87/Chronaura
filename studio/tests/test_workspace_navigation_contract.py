@@ -307,7 +307,7 @@ def test_player_home_reuses_existing_bindings_without_new_controls():
 
 def test_rack_initial_dsp_profile_label_is_plain_direct_bypass():
     # GUI-01 presentation tweak: on the initial Rack tab the DSP profile
-    # dropdown reads simply "Unprocessed" (was DIRECT BYPASS, before that
+    # dropdown reads "Diretto" in Base and "Unprocessed" in Advanced (was DIRECT BYPASS, before that
     # "Direct Bypass · PCM"). Values/bindings/state are unchanged; the
     # canonical Config -> DSP #path-mode label is untouched.
     assert '<option value="direct" data-base-label="Diretto" data-advanced-label="Unprocessed">Diretto</option>' in HTML
@@ -567,7 +567,8 @@ def test_lab_vu_meters_reuse_existing_peak_metrics():
     # (e pill di stato) sta nella card del proprio strumento, sopra il pannello
     # che governa; nessuna intuizione "titolo Analyzer per i VU".
     assert ".vu-pane{margin-top:14px}" not in CSS
-    assert HTML.count('class="card scope-card"') == 3
+    assert HTML.count('class="card scope-card"') == 2
+    assert 'class="card scope-card advanced-only" id="analyzer-card"' in HTML
     assert "<h2>VU-Meter per canale</h2>" in HTML
     # Scene card relocated to Config -> DSP (same block/IDs/bindings); Audio Lab
     # keeps only the two stereo tools (VU + Analyzer), in order, no scene-map.
@@ -765,7 +766,7 @@ def test_lab_vu_meters_reuse_existing_peak_metrics():
     for wtok in ("U25", "mc-wizard-mode", "mc-wizard-next"):
         assert wtok in _sim, wtok
     assert 'class="scope-pane vu-pane"' in HTML
-    assert 'class="scope-title"><b>INPUT + OUTPUT · VU-METER PER CANALE</b>' in HTML
+    assert 'class="scope-title"><b>LIVELLO SEGNALE · INGRESSO / USCITA</b>' in HTML
     # 1 legenda overlay + 2 readout VU (uno per canale) + 1 legenda scena per lato.
     assert HTML.count('class="scope-swatch input"') == 4
     assert HTML.count('class="scope-swatch output"') == 4
