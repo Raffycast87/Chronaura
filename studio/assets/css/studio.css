@@ -609,3 +609,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   #listening-intent .player-home-label,#intent-note{grid-column:auto}
   .topright #simulation-pill{display:none}
 }
+
+
+/* Compact touch topbar: keep the menu, virtual-test control, status and mode reachable. */
+@media(max-width:700px) and (hover:none) and (pointer:coarse){
+  .top{gap:7px;padding:0 10px}
+  .crumb{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topright{flex:0 0 auto;gap:4px}
+  .topright .simulation-toggle{width:78px;max-width:78px;min-height:40px;padding:4px 5px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}
+  .topright .status-badge{width:38px;min-width:38px;min-height:40px;padding:0;justify-content:center}
+  .topright .status-badge #api-pill{display:none}
+  .topright .mode button{padding:6px 7px;font-size:10px}
+}
