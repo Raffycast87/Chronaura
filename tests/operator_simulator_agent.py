@@ -21,6 +21,9 @@ SIMULATED_ONLY = True
 DEVICES_CONTEXT_SELECTOR = "#workspace-tabs [data-context-page='devices']"
 SCENE_STEPS_SELECTOR = "scene-setup-steps"
 PATCHBAY_MASTER_NOTE = "patchbay-master-note"
+JOURNEY_LABELS = ("Viaggio J1", "Viaggio J2", "Viaggio J3", "Viaggio J4", "Viaggio J5", "Viaggio J6")
+MC_FAULT_FLAG = "_mc_fault"
+IDIOT_USER_PERSONA = 'persona="idiot_user"'
 
 
 @dataclass
