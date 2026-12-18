@@ -185,3 +185,11 @@ Nessun refactor operativo prima della matrice esaustiva e della review; modifich
 - QA-OP-01: la CI sul branch recovery ha run 50257515895 SUCCESS. I 43 test precedentemente dettagliati coprono 11 harness, 31 contratti Studio e 1 browser smoke; lo smoke NON equivale ai viaggi J1–J6 completi nel browser.
 - Gate prima del refactor: censimento dinamico completo, Playwright J1–J6 con API mock e asserzioni di stato, osservazione delle personas Audiofilo/Cinefilo/Generalista, test One-Touch con destinazione forzata 2.1/2.2 su successo/fallimento/annullamento, review Contract Guardian indipendente, responsive desktop/tablet/touch e regressione.
 - Nessuna promozione di stato senza evidenza. PR #1 Draft/branch recovery isolato; non fare merge su main senza autorizzazione esplicita.
+
+
+### GUI-06 — inventario statico DOM/API (18-12-2026)
+- Baseline branch recovery letta: `studio/index.html` contiene 574 ID statici univoci (zero duplicati nel markup); quattro pannelli top-level.
+- `studio/assets/js/studio.js` contiene 223 selettori ID letterali individuati da estrazione preliminare; non sono una mappa completa dei listener.
+- `studio/server.py` espone 50 route literal `/api/v1/*` rilevate staticamente. Registro e SHA dei moduli sono in `docs/execution/GUI-06_FEATURE_PARITY_AND_ACCEPTANCE_REGISTER_2026-12-18.md` §12.
+- Non dichiarare i 574 controlli mappati: controlli generati dinamicamente, delega eventi, mapping handler→route/controller/schema/payload/storage/test ancora da completare.
+- Dopo ogni censimento, aggiornare registro e Ledger con conteggi e limiti; nessun refactor o rimozione prima del gate parity.
