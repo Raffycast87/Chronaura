@@ -100,10 +100,12 @@ def test_gui06_guided_base_and_four_workspaces():
             page.locator("#modes button[data-mode='base']").click()
             assert page.locator("#vu-panel").is_visible()
             assert page.locator("#analyzer-card").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            assert page.evaluate("window.ChronauraLazyUI.analyzerVisible()") is False
             assert page.locator("#phase5-qualification-card").evaluate("(el) => getComputedStyle(el).display === 'none'")
             assert page.locator("#home-sandbox-details").evaluate("(el) => getComputedStyle(el).display === 'none'")
             page.locator("#modes button[data-mode='advanced']").click()
             assert page.locator("#analyzer-card").is_visible()
+            assert page.evaluate("window.ChronauraLazyUI.analyzerVisible()") is True
             assert page.locator("#phase5-qualification-card").is_visible()
             assert page.locator("#home-sandbox-details").is_visible()
 
