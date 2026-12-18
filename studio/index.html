@@ -3,7 +3,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="dark" name="color-scheme"/><meta content="#080d17" name="theme-color"/><link href="/manifest.webmanifest?v=chronaura-ui-20261210-16" rel="manifest"/><link href="/icon.svg?v=chronaura-ui-20261210-16" rel="icon" type="image/svg+xml"/><title>ChronAura</title>
-<link href="/assets/css/studio.css?v=chronaura-ui-20261214-20" rel="stylesheet"/><link href="/assets/css/multichannel.css?v=chronaura-ui-20261214-22" rel="stylesheet"/><link href="/assets/css/chronaura-ui-v2.css?v=gui06-20261218-01" rel="stylesheet"/></head>
+<link href="/assets/css/studio.css?v=chronaura-ui-20261214-20" rel="stylesheet"/><link href="/assets/css/multichannel.css?v=chronaura-ui-20261214-22" rel="stylesheet"/><link href="/assets/css/chronaura-ui-v2.css?v=gui06-20261218-02" rel="stylesheet"/></head>
 <body class="path-pcm-quantizer path-output-choice"><div class="app">
 <aside class="side" id="studio-sidebar" aria-label="Navigazione principale">
 <div class="brand"><div class="logo"><svg fill="none" stroke="white" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 12h4l2.2-6 4.1 12 2.1-6H21" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div><b>ChronAura</b><small>Controllo audio</small></div></div>
@@ -26,7 +26,7 @@
 <div aria-label="Avvisi e azioni necessarie" class="hud-region" id="hud-region"></div>
 <nav class="workspace-tabs" id="workspace-tabs" aria-label="Sezioni ambiente" hidden></nav><div class="content"><div class="api-meta security-note">Connessione LAN HTTPS autenticata. Per eliminare l’avviso del certificato al primo accesso, <a download="ChronAura-Studio-LAN-CA.crt" href="/studio-ca.crt">scarica il certificato ChronAura</a> e importalo una sola volta nelle Autorità di certificazione radice attendibili di Windows.</div>
 <section class="panel show" id="page-overview">
-<div class="welcome"><div><div class="eyebrow">Digital audio control center</div><h1>La tua catena, sotto controllo.</h1></div></div>
+<div class="welcome"><div><div class="eyebrow">Digital audio control center</div><h1>Il tuo Rack audio.</h1></div></div>
 <div class="player-home" id="player-home">
   <div class="player-home-row" id="listening-intent"><span class="player-home-label">Cosa vuoi ascoltare?</span>
     <button class="btn" id="intent-music" type="button" aria-pressed="true">Musica</button><button class="btn" id="intent-film" type="button" aria-pressed="false">Film e TV</button>
@@ -65,7 +65,7 @@
 </div>
 </div>
 </section>
-<section class="panel submask submask-dsp" data-submask="dsp" id="page-dsp"><div class="welcome"><div><div class="eyebrow">Processing architecture</div><h1>DSP Engine</h1><p>Configurazione staged, applicazione controllata a motore fermo e avvio esplicito. Il runtime non viene riconfigurato nel mezzo di un blocco.</p></div></div>
+<section class="panel submask submask-dsp" data-submask="dsp" id="page-dsp"><div class="welcome"><div><div class="eyebrow">Processing architecture</div><h1>Configura il suono</h1><p>Configurazione staged, applicazione controllata a motore fermo e avvio esplicito. Il runtime non viene riconfigurato nel mezzo di un blocco.</p></div></div>
 <div class="notice info stereo-dsp-surface">Base: scegli il percorso e le periferiche. Le selezioni vengono salvate come staged e non interrompono la riproduzione. Per filtri, modulatori e parametri avanzati passa alla modalità Advanced.</div>
 <div class="card stereo-dsp-surface" id="dsp-config-card"><div class="cardhead"><h2>Configurazione DSP</h2><span class="tag neutral">STAGED</span></div>
 <form id="dsp-form"><div class="formgrid">
@@ -358,7 +358,7 @@
 </div>
 <div class="card" style="margin-top:14px"><div class="cardhead"><h2>Dispositivi audio e interfacce digitali</h2><span class="tag neutral">NON EQUIVALE A NEGOZIAZIONE</span></div><pre id="advisor-audio" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#9fb4d0;font-size:12px">N/D</pre></div>
 </section>
-<section class="panel" id="page-lab"><div class="welcome"><div><div class="eyebrow">Measurement workspace</div><h1>Audio Lab</h1><p>La diagnostica runtime usa tap reali; l'analisi grafica viene eseguita nel Control Plane, fuori dal thread DSP.</p></div></div>
+<section class="panel" id="page-lab"><div class="welcome"><div><div class="eyebrow">Measurement workspace</div><h1>AudioLab</h1><p>La diagnostica runtime usa tap reali; l'analisi grafica viene eseguita nel Control Plane, fuori dal thread DSP.</p></div></div>
 <div class="card scope-card">
 <div class="cardhead"><div><h2>VU-Meter per canale</h2><p class="mutedline">Picchi digitali dBFS per canale dai dati già esposti dall'Engine; nessun tap SCOPE richiesto.</p></div><span class="pill" id="vu-state">ON</span></div>
 <div class="scope-toolbar vu-toolbar"><span class="mutedline" id="vu-note">VU-meter attivi: lancette dai picchi Engine già esposti (dBFS per canale); nessun nuovo tap.</span><div class="scope-actions"><button class="btn primary" id="vu-enable">Attiva VU</button><button class="btn" id="vu-disable">Disattiva</button></div></div>
@@ -403,7 +403,7 @@
 </div>
 </details>
 </section>
-<section class="panel" id="page-system"><div class="welcome"><div><div class="eyebrow">Runtime &amp; platform</div><h1>Sistema</h1><p>Capability discovery dell'host che esegue Studio. I valori sono letti dal kernel, non dedotti dal nome del dispositivo.</p></div></div>
+<section class="panel" id="page-system"><div class="welcome"><div><div class="eyebrow">Runtime &amp; platform</div><h1>System</h1><p>Capability discovery dell'host che esegue Studio. I valori sono letti dal kernel, non dedotti dal nome del dispositivo.</p></div></div>
 <details id="home-metrics-details" style="margin-bottom:10px;">
   <summary style="cursor:pointer;font-weight:600;padding:6px 0;">Metriche Engine, Ingresso, FIR & CPU</summary>
 <div class="grid metrics">
