@@ -11,6 +11,7 @@ on:
       - "studio/assets/js/player_home.js"
       - "studio/assets/js/studio.js"
       - "tests/test_gui06_browser.py"
+      - "studio/tests/test_workspace_navigation_contract.py"
       - ".github/workflows/gui-06-ui.yml"
   workflow_dispatch:
 
@@ -44,5 +45,7 @@ jobs:
         run: |
           node --check studio/assets/js/player_home.js
           node --check studio/assets/js/studio.js
+      - name: Run existing Studio workspace contracts
+        run: python -m pytest -q studio/tests/test_workspace_navigation_contract.py
       - name: Run GUI-06 browser acceptance
         run: python -m pytest -q tests/test_gui06_browser.py
