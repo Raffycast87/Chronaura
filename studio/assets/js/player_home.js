@@ -5,7 +5,11 @@
   const byId = id => document.getElementById(id);
   let bound = false, lastNonMuteGain = -6, syncingMaster = false;
   const telemetryOpen = () => !!byId('home-telemetry-details')?.open;
-  const analyzerVisible = () => !!byId('page-lab')?.classList.contains('show');
+  const analyzerVisible = () => {
+    const panel = byId('page-lab'), card = byId('analyzer-card');
+    return !!panel?.classList.contains('show') && !!card &&
+      global.getComputedStyle(card).display !== 'none' && card.getClientRects().length > 0;
+  };
   global.ChronauraLazyUI = { telemetryVisible: telemetryOpen, analyzerVisible };
 
   function syncBadge() {
