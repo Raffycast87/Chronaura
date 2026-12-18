@@ -102,7 +102,7 @@ class OperatorSimulator:
         """U21: native CPU scheduling is forbidden in virtual Sandbox."""
         if self.state.environment == ENV_SANDBOX_VIRTUAL:
             self.state.cpu_scheduler_applied = False
-            self._record("U21", action="cpu-scheduler-rejected", profile=profile)
+            self._record("U21", operation="cpu-scheduler-rejected", profile=profile)
             return {"ok": False, "reason": "Scheduler nativo non applicabile in Sandbox virtuale"}
         self.state.cpu_scheduler_applied = True
         return {"ok": True}
@@ -124,7 +124,7 @@ class OperatorSimulator:
         }
         self.state.reload_count += 1
         self.state.engine_state = "OFFLINE"
-        self._record("U23", action="reload", staged=snapshot["staged"])
+        self._record("U23", operation="reload", staged=snapshot["staged"])
         return snapshot
 
     def trigger_api_fault(self) -> dict[str, Any]:
