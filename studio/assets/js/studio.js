@@ -492,6 +492,28 @@ function renderClockOverview(path){
  set('clock-errors',`${ce.xruns??'N/D'} XRUN · ${pe.input_underruns??'N/D'} underrun · ${ce.overflows??'N/D'} overflow`);
  set('clock-sync-mode',path==='direct'?'Direct Bypass Strict · nessun ASRC; sincronismo non certificato':`${dsp.clock_integrity||'N/D'} · feedback USB fisico non verificato`);
 }
+function renderRackGuide(){
+ const api=$('rack-guide-api'),output=$('rack-guide-output'),config=$('rack-guide-config');
+ if(!api||!output||!config)return;
+ const connected=apiReachable===true;
+ const safety=cache.safety||{};
+ const outputId=findConfiguredEndpoint('playback');
+ const outputName=(()=>{for(const card of cache.devices?.cards||[])for(const ep of card.endpoints||[])if(ep.id===outputId)return `${card.name||card.id} · ${ep.description||ep.id}${card.simulated||ep.simulated?' · virtuale':''}`;return outputId?'Endpoint configurato · non presente nell’inventario':'Nessuna uscita configurata';})();
+ const configured=!!cache.config?.configured;
+ const staged=!!cache.config?.staged;
+ const dirty=!!dspFormDirty;
+ const runtime=!!cache.status?.connected;
+ const simulation=simulationInfo.enabled===true;
+ const setStep=(node,kind,note)=>{node.dataset.state=kind;const text=node.querySelector('small');if(text)text.textContent=note;};
+ setStep(api,connected?(safety.can_start===false?'warning':'ready'):'pending',!connected?'Studio non raggiungibile · controlla il collegamento.':safety.can_start===false?'Studio online · Safety blocca l’avvio: apri System per i dettagli.':'Studio online · preflight Safety disponibile.');
+ setStep(output,outputId?'ready':'warning',outputName);
+ setStep(config,dirty?'warning':configured||staged?'ready':'pending',dirty?'Hai modifiche locali non salvate · apri Config per salvarle.':configured||staged?'Configurazione presente · '+(runtime?'Engine collegato':simulation?'Sandbox virtuale':'Engine fermo'):'Nessuna configurazione caricata.');
+ const ready=connected&&!!outputId&&(configured||staged)&&safety.can_start===true&&!simulation;
+ const state=$('rack-guide-state');
+ if(state)state.textContent=ready?'PRONTO PER AVVIO':simulation?'SANDBOX':connected?'CONFIGURAZIONE INCOMPLETA':'OFFLINE';
+ const foot=$('rack-guide-foot');
+ if(foot)foot.textContent=simulation?'Sandbox attivo: le azioni restano virtuali e non aprono dispositivi audio.':runtime?'Engine connesso: evita modifiche live non necessarie.':safety.can_start===false?'L’avvio è impedito dal Safety Interlock. Correggi i blocchi prima di procedere.':'Quando i passaggi sono pronti, usa Start Engine. L’avvio resta subordinato al Safety Interlock.';
+}
 function renderOverview(){
  const c=cache.config||{},q=c.configured||{},st=c.staged||{},chosen=k=>st[k]!==undefined?st[k]:val(q[k]);
  const endpointName=direction=>{const id=findConfiguredEndpoint(direction);for(const card of cache.devices?.cards||[])for(const ep of card.endpoints||[])if(ep.id===id)return `${card.name||card.id} · ${ep.description}${card.simulated||ep.simulated?' · simulato':''}`;const match=chosen(direction==='capture'?'capture_match':'playback_match');return match?`${match} · endpoint non presente nell’inventario`:'Non configurato';};
@@ -542,6 +564,7 @@ function renderOverview(){
  set('overview-mode-state',simulationInfo.enabled?'SIMULAZIONE':dspFormDirty?'ANTEPRIMA':configuredOnly?'CONFIGURATO':'RUNTIME');
  set('overview-source-state',simulationInfo.enabled?'Selezioni virtuali; nessun dispositivo o flusso reale.':dspFormDirty?'Anteprima dei controlli locali non salvati; il runtime non cambia.':configuredOnly?'Valori staged/configurati; frequenze runtime non disponibili.':'Periferiche e negoziazione runtime dallo status dell’Engine.');
  renderPipeline({path,output,eq,filter,mod,endpointName,configuredOnly,runtimeDsp,runtimeEngine});
+ renderRackGuide();
  renderClockOverview(path);
  set('lab-config-state',simulationInfo.enabled?'SIMULATA':cache.status?.connected?'RUNTIME / STAGED':'CONFIGURATA');
  set('lab-config-eq',`${eqName} · ${profileState('eq',eq,{bypassed:direct||pcmDirect,active:eqLoaded&&runtimeEq.active===true,loaded:eqLoaded})}`);
