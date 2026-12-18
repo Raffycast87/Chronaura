@@ -171,3 +171,101 @@ body{
   .content{padding-top:38px}
   #listening-intent,.player-home-block{padding:24px}
 }
+
+
+/* GUI-06 — coherent workspace system, implementation layer 02 */
+:root{
+  --workspace-radius:16px;
+  --workspace-gap:16px;
+}
+.panel{min-width:0}
+.panel>.welcome{
+  padding:0 0 17px;
+  border-bottom:1px solid #29363e;
+  margin-bottom:20px;
+}
+.panel>.welcome .eyebrow{font-weight:700}
+.panel>.welcome p{max-width:780px;color:#a6b5bd;margin-top:8px}
+.panel .cardhead h2{font-size:14px;letter-spacing:.015em}
+.panel .cardhead h3{font-size:12px}
+.panel .mutedline{line-height:1.55}
+.panel .card,.panel .vdl-card,.panel .scope-card{
+  border-radius:var(--workspace-radius);
+  border-color:#303d46;
+}
+.panel .cardhead{gap:12px}
+.panel .cardhead>div{min-width:0}
+.panel .formgrid{gap:13px}
+.panel .field{gap:7px}
+.panel .field>label,.panel label.field{font-size:11px;color:#c5d0d6}
+.panel input,.panel select,.panel textarea{min-height:40px}
+.panel button:focus-visible,.panel a:focus-visible,.panel input:focus-visible,
+.panel select:focus-visible,.panel summary:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:3px;
+}
+.panel details{
+  border:1px solid #2d3a43;border-radius:12px;
+  background:#11191e;padding:10px 13px;
+}
+.panel details>summary{color:#d8e5e9;font-size:12px}
+.panel details[open]>summary{margin-bottom:13px;color:#8edbd7}
+.panel .notice{border-radius:11px;line-height:1.55}
+.panel .formactions{gap:9px;align-items:center}
+.panel .formactions .btn{min-height:40px}
+#page-overview .welcome{border:0;padding-bottom:0}
+#page-overview .grid.mainrow{margin-top:16px}
+#page-overview .rack-context-note{padding:10px 13px;border:1px solid #344650;border-radius:10px;background:#131e24}
+#page-overview .chainnote{gap:12px}
+#page-overview .home-next-steps{border-color:#34434c}
+#page-dsp .welcome{margin-bottom:18px}
+#page-dsp #dsp-config-card{padding:clamp(16px,2vw,24px)}
+#page-dsp #dsp-form>.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#page-dsp #dsp-form .field{padding:12px;border:1px solid #2d3b44;border-radius:11px;background:#11191e}
+#page-dsp #dsp-form .field small{display:block;margin-top:5px}
+#page-dsp .live-ab-panel{padding-left:4px;padding-right:4px}
+#page-dsp #scene-card{padding:clamp(15px,2vw,22px)}
+#page-dsp .mc-view-switch,#page-dsp .mc-adv-tabs{display:flex;flex-wrap:wrap;gap:8px}
+#page-dsp .mc-room-grid{gap:16px}
+#page-lab .welcome{margin-bottom:18px}
+#page-lab .scope-card,#page-lab .phase5-card{padding:clamp(15px,2vw,22px)}
+#page-lab .scope-toolbar{gap:12px;flex-wrap:wrap}
+#page-lab .scope-grid{grid-template-columns:minmax(0,1fr)}
+#page-lab .scope-pane{min-width:0;overflow:hidden}
+#page-lab canvas{max-width:100%}
+#page-lab .vu-meters{gap:12px}
+#page-lab .grid.subgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#page-lab .grid.subgrid>.card{min-width:0;padding:17px}
+#page-lab .vdl-tab-panel .grid{gap:14px}
+#page-system .welcome{margin-bottom:18px}
+#page-system>.grid.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page-system>.grid.subgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#page-system>.card{padding:18px}
+#page-system .metrics .metric{min-width:0;padding:16px}
+#page-system .metric .value{font-size:clamp(19px,2vw,28px)}
+#page-system .lower{gap:14px}
+#page-system .lower>.card{min-width:0;padding:17px}
+#page-devices .welcome{align-items:center}
+#page-devices .grid.subgrid{gap:14px}
+#page-devices .grid.subgrid>.card{padding:17px}
+#page-devices .physical-patchbay{margin-top:14px;padding:18px}
+#page-profiles .welcome,#page-components .welcome,#page-advisor .welcome{margin-bottom:18px}
+#page-tests .welcome,#page-virtual .welcome{margin-bottom:18px}
+.workspace-tabs{gap:6px;padding:8px 0}
+.workspace-tabs button{border-radius:9px;padding:9px 13px}
+@media(max-width:1100px){
+  #page-system>.grid.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-lab .grid.subgrid{grid-template-columns:1fr}
+  #page-dsp #dsp-form>.formgrid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .panel>.welcome{margin-bottom:15px}
+  .panel .cardhead{align-items:flex-start}
+  #page-system>.grid.metrics,#page-system>.grid.subgrid{grid-template-columns:1fr}
+  #page-system .metric .value{font-size:23px}
+  #page-lab .scope-title{gap:6px;flex-wrap:wrap}
+  #page-lab .vu-meters{grid-template-columns:1fr}
+  #page-lab .scope-toolbar .scope-actions{width:100%;flex-wrap:wrap}
+  #page-dsp #dsp-form>.formgrid{grid-template-columns:1fr}
+  #page-dsp .mc-view-switch .btn,#page-dsp .mc-adv-tabs .btn{flex:1 1 145px}
+  .panel .formactions .btn{flex:1 1 auto}
+}
