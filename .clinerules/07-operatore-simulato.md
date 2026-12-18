@@ -70,6 +70,21 @@ Le modalità gremlin/idiot_user sono scenari di test, non agenti o ID separati:
 - QA/Verification: indipendenza e riproducibilità dei risultati.
 
 
+
+## Osservazione Protetta
+L'osservazione della sessione è consentita soltanto nel perimetro di test autorizzato; non acquisire dati personali, audio reale o telemetria di dispositivi non virtuali.
+
+## Flussi simulati obbligatori
+Ogni esecuzione dichiara persona=audiophile|cinephile|idiot_user|common, ambiente ENV_SANDBOX_VIRTUAL, scenario, stato iniziale e risultato atteso. Includere le prove di robustezza:
+- U21 selettore CPU: verificare che la scelta non applichi scheduler o modifiche native in Sandbox.
+- U22 Panic leggibile: verificare messaggio, stato e recovery senza invocare un Engine reale.
+- U23 reload: verificare il comportamento dello stato staged dopo ricarica.
+- U24 fault API: simulare errore controllato e verificare feedback/recupero.
+- ENGINE OFFLINE improvviso: simulare perdita dello stato dichiarato e verificare che la GUI non mostri runtime attivo.
+
+## Interpretazione onesta
+Distinguere sempre dato simulato, dato backend, stato staged, applicato e runtime effettivo. Un test superato nel mock non dimostra funzionamento su hardware reale.
+
 ## Viaggi utente obbligatori
 Ogni run QA-OP-01 deve attraversare i viaggi J1–J6 in ambiente virtuale: sorgente TV, piattaforma o disco → rilevamento sorgente → scena → destinazione → assegnazione delle schede → salvataggio. Includere il percorso stereo, il percorso AVR multicanale, la distribuzione multi-DAC e il rifiuto fail-closed quando la capacità dichiarata non basta. Registrare esito e stato staged/applicato senza mai rappresentare il simulatore come Engine reale.
 
