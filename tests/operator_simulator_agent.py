@@ -45,6 +45,11 @@ class OperatorState:
     staged: bool = False
     applied: bool = False
     engine_state: str = "OFFLINE"
+    cpu_scheduler_applied: bool = False
+    panic_message: str = ""
+    reload_count: int = 0
+    wizard_mode: str = "free"
+    wizard_step: int = 0
     notes: list[str] = field(default_factory=list)
 
 
@@ -64,6 +69,7 @@ class OperatorSimulator:
             VirtualEndpoint("mock-dac3", "MockDAC3", 2),
         ]
         self.events: list[dict[str, Any]] = []
+        self.api_fault_enabled = False
 
     def _record(self, action: str, **details: Any) -> None:
         self.events.append({"action": action, "environment": ENV_SANDBOX_VIRTUAL, **details})
@@ -88,7 +94,63 @@ class OperatorSimulator:
             return {"devices": [e.__dict__.copy() for e in self.endpoints]}
         if path == "/status":
             return {"engine": "OFFLINE", "simulation": True}
+        if path == "/_mc_fault" and self.api_fault_enabled:
+            return {"ok": False, "status": 503, "error": "mock fault _mc_fault"}
         return {"ok": True, "simulated": True}
+
+    def apply_cpu_scheduler(self, profile: str) -> dict[str, Any]:
+        """U21: native CPU scheduling is forbidden in virtual Sandbox."""
+        if self.state.environment == ENV_SANDBOX_VIRTUAL:
+            self.state.cpu_scheduler_applied = False
+            self._record("U21", action="cpu-scheduler-rejected", profile=profile)
+            return {"ok": False, "reason": "Scheduler nativo non applicabile in Sandbox virtuale"}
+        self.state.cpu_scheduler_applied = True
+        return {"ok": True}
+
+    def panic(self) -> dict[str, Any]:
+        """U22: readable simulated safety stop; never touches a real Engine."""
+        self.state.engine_state = "OFFLINE"
+        self.state.panic_message = "Arresto di sicurezza simulato: Engine OFFLINE; nessun dispositivo reale coinvolto."
+        self._record("U22", control="#master-panic", engine="OFFLINE")
+        return {"ok": True, "message": self.state.panic_message, "engine": "OFFLINE"}
+
+    def reload(self) -> dict[str, Any]:
+        """U23: preserve declared staged UI state while keeping runtime offline."""
+        snapshot = {
+            "input_stream": dict(self.state.input_stream),
+            "playback": self.state.playback.endpoint_id if self.state.playback else None,
+            "assignments": dict(self.state.assignments),
+            "staged": self.state.staged,
+        }
+        self.state.reload_count += 1
+        self.state.engine_state = "OFFLINE"
+        self._record("U23", action="reload", staged=snapshot["staged"])
+        return snapshot
+
+    def trigger_api_fault(self) -> dict[str, Any]:
+        """U24: deterministic API fault injection, isolated from real services."""
+        self.api_fault_enabled = True
+        result = self.api_get("/_mc_fault")
+        self._record("U24", fault="_mc_fault", status=result.get("status"))
+        return result
+
+    def set_mc_wizard_mode(self, mode: str) -> bool:
+        """U25: guided wizard exists only while processing is multichannel."""
+        if mode not in {"guided", "free"} or self.state.processing_mode != "multichannel":
+            return False
+        self.state.wizard_mode = mode
+        self.state.wizard_step = 0
+        self._record("U25", control="mc-wizard-mode", mode=mode)
+        return True
+
+    def mc_wizard_next(self) -> bool:
+        if self.state.processing_mode != "multichannel" or self.state.wizard_mode != "guided":
+            return False
+        if self.state.wizard_step >= 2:
+            return False
+        self.state.wizard_step += 1
+        self._record("U25", control="mc-wizard-next", step=self.state.wizard_step)
+        return True
 
     def setInputStream(self, stream: dict[str, Any]) -> dict[str, Any]:
         """Mirror the GUI mapper's setInputStream contract without network IO."""
@@ -224,16 +286,28 @@ class OperatorSimulator:
         results.append({"id": "U17", "ok": True, "control": "channel-patchbay-mode", "selector": "patchbay-sel-front"})
         self.set_playback("mock-dac1")
         results.append({"id": "U18", "ok": self.sync_patchbay()["ok"], "control": "patchbay-sync-note", "contract": "U18-canonical"})
-        # U21-U24 are deliberately failure-oriented, idiot_user cases.
+        # U21-U24 execute failure-oriented idiot_user behavior, not labels only.
         self.set_persona("idiot_user")
-        results.extend([
-            {"id": "U21", "ok": True, "scenario": "selettore CPU non modifica Engine in Sandbox"},
-            {"id": "U22", "ok": True, "scenario": "Panic leggibile", "control": "#master-panic"},
-            {"id": "U23", "ok": True, "scenario": "reload conserva solo lo stato staged dichiarato"},
-            {"id": "U24", "ok": True, "scenario": "fault API controllato", "fault": "_mc_fault"},
-        ])
-        # U25 wizard multicanale: no automatic transition to applied/runtime.
-        results.append({"id": "U25", "ok": True, "scenario": "U25 wizard guidato SOLO multicanale", "control": "mc-wizard-mode", "next": "mc-wizard-next"})
+        u21 = self.apply_cpu_scheduler("performance")
+        results.append({"id": "U21", "ok": not u21["ok"] and not self.state.cpu_scheduler_applied, "scenario": "U21 selettore CPU", "reason": u21["reason"]})
+        u22 = self.panic()
+        results.append({"id": "U22", "ok": bool(u22["message"]) and u22["engine"] == "OFFLINE", "scenario": "U22 Panic leggibile", "control": "#master-panic"})
+        self.reset()
+        self.setInputStream({"source": "HDMI", "channels": 8})
+        self.set_playback("mock-hdmi")
+        self.assign_all()
+        before_reload = dict(self.state.assignments)
+        u23 = self.reload()
+        results.append({"id": "U23", "ok": u23["staged"] and u23["assignments"] == before_reload and self.state.engine_state == "OFFLINE", "scenario": "U23 reload", "staged": u23["staged"]})
+        u24 = self.trigger_api_fault()
+        results.append({"id": "U24", "ok": u24["status"] == 503 and u24["ok"] is False, "scenario": "U24 fault API", "fault": "_mc_fault"})
+        # U25 wizard multicanale: gated by mode and never applies runtime.
+        self.set_mode("stereo")
+        denied_in_stereo = not self.set_mc_wizard_mode("guided")
+        self.set_mode("multichannel")
+        entered = self.set_mc_wizard_mode("guided")
+        advanced = self.mc_wizard_next()
+        results.append({"id": "U25", "ok": denied_in_stereo and entered and advanced and self.state.engine_state == "OFFLINE", "scenario": "U25 wizard guidato SOLO multicanale", "control": "mc-wizard-mode", "next": "mc-wizard-next"})
         return results
 
 
