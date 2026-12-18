@@ -46,7 +46,7 @@ La presenza di un controllo non prova che la funzione sia attiva. Le etichette U
 | **AudioLab** | Analisi, test offline, misure, Virtual DAC Lab, esperimenti e report | Il percorso obbligatorio per ascoltare musica o film |
 | **System** | Hardware, HAL, CPU/Scheduler, runtime, sicurezza, diagnostica e recovery | Un contenitore di controlli DSP di ascolto |
 
-Le undici pagine esistenti vengono ricondotte a questi ambienti senza eliminarle per il solo fatto che oggi siano sottopagine: Rack `overview/devices`; Config `dsp/profiles/components`; AudioLab `lab/virtual/tests`; System `system/advisor`. Patchbay e routing restano nel Rack Advanced.
+Le dieci pagine esistenti vengono ricondotte a questi ambienti senza eliminarle per il solo fatto che oggi siano sottopagine: Rack `overview/devices`; Config `dsp/profiles/components`; AudioLab `lab/virtual/tests`; System `system/advisor`. Patchbay e routing restano nel Rack Advanced.
 
 ### 1.2 Modalità
 
@@ -445,6 +445,8 @@ GUI-06 non è chiusa finché non sono soddisfatti tutti i gate seguenti:
 ---
 
 ## 14. Residui espliciti — non nascondere le incertezze
+
+Il censimento DOM/API è approfondito in `docs/execution/GUI-06_CONTROL_INVENTORY_2026-12-18.md`: 574 ID statici (553 distribuiti in 10 sezioni pagina e 21 globali) e 50 path API letterali nel dispatcher server. È una baseline statica: G1 resta aperto per classificazione puntuale input/action/output/status/container, mapping completo di schema/errori/test e snapshot dei controlli dinamici.
 
 1. La matrice DOM→handler→endpoint/payload/storage/test del 17 dicembre è una baseline sulle famiglie principali, non ancora esaustiva per ogni campo dinamico VDL e MC. Va estesa durante G1.
 2. MC-XOVER-01, MC-CAL-01, MC-BUS-01 e MC-DRIFT-01 hanno ora comportamento e criteri specificati, ma restano DA VERIFICARE sul codice/runtime.
