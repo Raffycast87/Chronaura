@@ -283,7 +283,7 @@ def test_player_home_reuses_existing_bindings_without_new_controls():
     assert HTML.index('id="player-home"') < HTML.index('id="engine-stop-top"') < HTML.index('id="home-preset"')
     _top = HTML[HTML.index('<header class="top">'):HTML.index('</header>')]
     assert 'id="engine-start-top"' not in _top and 'id="engine-stop-top"' not in _top
-    assert 'id="home-telemetry-details" class="submask submask-telemetry"' in HTML
+    assert re.search(r'id="home-telemetry-details" class="submask submask-telemetry advanced-only"', HTML)
     # Telemetry + Configurazione corrente relocated from Rack to System (same
     # blocks/IDs/bindings); the header badge navigates to System on open.
     _sys2 = HTML[HTML.index('id="page-system"'):]
@@ -445,7 +445,7 @@ def test_channel_mapper_predisposition_reuses_canonical_playback_inventory():
     # offline WAV Sandbox transport to Audio Lab (same blocks/IDs/bindings).
     # The multichannel submask then moved out of Rack into the Scene card in
     # Config -> DSP (same block/IDs/bindings/model), no duplicate.
-    assert HTML.index("Digital audio control center") < HTML.index('id="player-home"')
+    assert HTML.index("RACK · ASCOLTO") < HTML.index('id="player-home"')
     assert HTML.index('id="scene-card"') < HTML.index('id="channel-mapper-details"') < HTML.index('id="scene-format"')
     _ov = HTML[HTML.index('id="page-overview"'):HTML.index('id="page-dsp"')]
     assert 'id="channel-mapper-details"' not in _ov
@@ -1148,7 +1148,7 @@ def test_listening_intent_standard_entry_contract():
     for _id in ("listening-intent", "intent-music", "intent-film", "intent-note"):
         assert len(re.findall(rf'\bid="{_id}"', HTML)) == 1, _id
     assert HTML.index('id="listening-intent"') < HTML.index('id="player-home-dsp"') if 'id="player-home-dsp"' in HTML else HTML.index('id="listening-intent"') < HTML.index('id="home-mc-profile"')
-    assert "Cosa vuoi ascoltare?" in HTML
+    assert "Scegli il tuo ascolto" in HTML
     assert ">Musica</button>" in HTML and ">Film e TV</button>" in HTML
     for token in ("byId('intent-music')?.addEventListener('click', () => setProcessingMode(false));",
                   "byId('intent-film')?.addEventListener('click', () => setProcessingMode(true));",
