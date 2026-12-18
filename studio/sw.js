@@ -1,14 +1,14 @@
-const CACHE='chronaura-controls-85';
+const CACHE='chronaura-controls-86';
 const SHELL=[
  '/',
  '/index.html',
  '/manifest.webmanifest?v=chronaura-ui-20261210-16',
  '/icon.svg?v=chronaura-ui-20261210-16',
- '/assets/css/studio.css?v=chronaura-ui-20261218-02',
- '/assets/js/studio.js?v=chronaura-ui-20261218-02',
+ '/assets/css/studio.css?v=chronaura-ui-20261218-03',
+ '/assets/js/studio.js?v=chronaura-ui-20261218-03',
   '/assets/js/hud.js?v=chronaura-ui-20261210-18',
  '/assets/js/endpoint_model.js?v=chronaura-ui-20261210-15',
- '/assets/js/player_home.js?v=chronaura-ui-20261218-02',
+ '/assets/js/player_home.js?v=chronaura-ui-20261218-03',
  '/assets/css/multichannel.css?v=chronaura-ui-20261214-22',
  '/assets/js/channel_mapper.js?v=chronaura-ui-20261214-22',
  '/assets/js/multichannel/room_stage.js?v=chronaura-ui-20261214-21',
