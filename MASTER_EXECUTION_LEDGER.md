@@ -331,6 +331,21 @@ Preservare sempre le distinzioni: configurazione richiesta/applicata; formato ri
 
 **Mandatory Remote Validation Sync (STR-07):** la VM42 Ã¨ ambiente di validazione, non una copia autonoma del codice. Ogni modifica apportata, corretta o validata sulla VM42 via SSH (sorgenti, script, configurazioni, unit/servizi, patch installate) deve essere riportata fedelmente nel workspace locale prima della chiusura del blocco: stesso file, stessa modifica, nessuna riscrittura divergente. Dopo il riportamento verificare l'uguaglianza localeâ†”remoto (diff/read-back o hash) e registrarla qui con comando ed esito. Se una correzione nasce sulla VM42, prima si riporta qui e si rieseguono i test mirati locali; solo dopo si ridistribuisce e si dichiara l'evidenza completa. Le configurazioni/effetti solo-runtime della VM42 sono evidenze da registrare, non codice. Nessuna attivitÃ  target (ALSA-01, ENG-01, HW-01, CPU-01, CPU-10, CPU-11) puÃ² essere promossa a `VERIFICATO` senza sincronia locale registrata; divergenza non risolta = anomalia esplicita e stato non promosso. La regola Ã¨ replicata nei quattro profili `.clinerules/01â€¦04` (sezione *Mandatory Remote Validation Sync*).
 
+
+
+### GUI-06 — sviluppo integrato workspace (18-12-2026)
+
+- Branch di lavoro: `gui-06-implementation`; nessuna modifica a `main` e nessun merge automatico.
+- Layer visuale condiviso: `studio/assets/css/chronaura-ui-v2.css`; applicato da `studio/index.html`. Il layer mantiene gli ID DOM e i contratti esistenti.
+- Rack: gerarchia visuale, catena segnale e presentazione del flusso di ascolto rifinite; le funzioni esistenti di Stereo/Multicanale, Safety, Engine e Patchbay sono preservate.
+- Config: layout dei controlli DSP staged, campi e messaggi tecnici resi più leggibili; nessuna modifica a payload, endpoint o semantica Apply.
+- AudioLab: VU, Analyzer, Sandbox WAV, Virtual DAC Lab e campagne offline organizzati con layout responsive; strumenti non implementati continuano a essere dichiarati come tali.
+- System: dashboard, metriche, telemetria, hardware discovery e advisor organizzati con griglie responsive; valori non esposti restano N/D.
+- Navigazione: etichette coerenti Rack / Config / AudioLab / System; modalità Base/Advanced e sottopagine esistenti conservate.
+- Commit di questo blocco: HTML `3d0d2195f9b2db4806845d32c6a01d8fcfd8d756`; CSS `cfe215b4f921782e37714233124c80adcc3e7520`; JS `5179bbc07073fc01f45c6a9bad4701ab20394177`.
+- Stato: implementazione UI/visuale aggiornata; NON dichiarata verificata. Non eseguiti pytest, Playwright, browser visual QA o test hardware, su richiesta di rinviarli.
+- Residui funzionali noti restano tracciati nei rispettivi ID, inclusi i contratti multicanale MC-XOVER-01, MC-CAL-01, MC-BUS-01 e MC-DRIFT-01: la GUI non li simula né li dichiara disponibili.
+
 ## 9. Storico del Ledger
 
 | Data | Evento | Effetto e continuitÃ  |
