@@ -136,8 +136,9 @@ Prima del refactor operativo produrre:
 - Review statica registrata in `docs/execution/GUI-06_CONTRACT_QA_REVIEW_2026-12-17.md`.
 - Confermati come invarianti: validazione backend fail-closed del blocco MC; CPU validate/apply/rollback dedicati e non disponibili in Sandbox; DSP staged/apply, Engine apply e live controls separati; VDL offline con job/candidate/quarantena; Room Stage e light-MC policy non sono runtime DSP attivo.
 - Rischio da testare, non ancora difetto confermato: `oneTouchGo()` azzera `model.outputFormat` su `same` prima di conoscere l'esito. QA deve verificare scelta forzata 2.1/2.2 su successo, rifiuto e annullamento. Non modificare prima del test.
-- QA-OP-01 è BLOCCATO: `tests/operator_simulator_agent.py` non risulta presente su `main` (fetch 404 e ricerca codice senza sorgente), mentre `studio/tests/test_workspace_navigation_contract.py` esegue `read_text()` su quel percorso. Prima di dichiarare PASS, ripristinare da backup attendibile o ricostruire l'harness con commit/revisione tracciati, poi eseguire pytest e browser Playwright/Chrome con API mockate in `ENV_SANDBOX_VIRTUAL`. Nessun Engine reale, ALSA, hardware o VM42.
-- Nessun test è stato eseguito da questo checkpoint e nessun sorgente operativo modificato.
+- QA-OP-01: l'harness storico non è stato trovato su `main`; è stato quindi ricostruito e tracciato nel branch isolato `gui-06/qa-op-01-recovery`, non presentato come recupero di backup. PR #1 è Draft e non va unita finché tutti i gate non sono chiusi.
+- GitHub Actions run `50248759573` ha verificato PASS: `py_compile`; 11 test comportamentali harness (inclusi U21–U25); 31 contratti Studio; 1 smoke test Playwright/Chromium; CLI J1–J6 e U14–U25. Totale 43 test automatizzati PASS. Browser: server statico locale, API `/api/v1/*` intercettate da mock, navigazione Rack/Config, intent Musica/Film-TV e visibilità Base/Advanced/Patchbay.
+- QA-OP-01 resta **IN CORSO**, non PASS completo: manca l'esecuzione browser end-to-end di tutti i viaggi J1–J6, la verifica osservata delle azioni/errori per ciascuna persona e la review indipendente Contract Guardian. Non dichiarare Engine/hardware qualificati. Nessun Engine reale, ALSA, hardware, rete di progetto o VM42; nessun sorgente GUI/Engine di produzione modificato.
  
 ### GUI-06 — concept completo delle quattro workspace Base/Advanced (17-12-2026)
 - Figma contiene quattro concept Base (Rack già presente; Config, AudioLab, System nelle tavole precedenti) e quattro nuovi frame Advanced editabili.
@@ -147,3 +148,48 @@ Prima del refactor operativo produrre:
 - System Advanced: CPU Scheduler, hardware/HAL, runtime, Safety Interlock, diagnostica e evidenze.
 - I frame sono concept statici editabili, non prototipi con binding né GUI implementata. Figma MCP ha raggiunto il rate limit Starter prima dello screenshot QA: controllo visivo finale NOT RUN. Non dichiarare design visual QA PASS; completare screenshot/review quando la quota sarà disponibile.
 - Nessun codice operativo modificato. La matrice feature parity e il blocco QA-OP-01 restano invariati.
+
+## GUI-06 — specifica funzionale/UX consolidata (18-12-2026)
+Prima di qualsiasi refactor leggere `docs/execution/GUI-06_FUNCTIONAL_UX_SPEC_2026-12-18.md`, oltre al Ledger e all'audit workflow.
+
+### Decisioni vincolanti
+- Un'unica GUI con quattro workspace: Rack, Config, AudioLab, System.
+- Intent utente: Musica (Audiofilo), Film/TV (Cinefilo), percorso comprensibile al generalista. Non creare motori o GUI separati per persona.
+- Base guidata: obiettivo → rilevamento capability → proposta supportata → riepilogo → conferma appropriata → verifica esito. Advanced conserva tutte le funzioni granulari.
+- Non eliminare funzioni o controlli: ogni voce deve avere mapping feature→workspace→Base/Advanced→DOM/handler→API/payload/storage→stati/errori→test.
+- Stati Rilevato, Selezionato, Proposto, Staged, Validato, Applicato, Live, Misurato, Simulato/Offline e Non disponibile/Sconosciuto restano distinti.
+- Non inventare capability, misure, routing o stato runtime. API healthy non significa Engine online; Room Stage non significa DSP MC live; staged non significa apply.
+- Separare sempre DSP config apply, Engine apply, CPU Scheduler apply/rollback e controlli live; separare Patchbay fisica, ALSA routing e DSP Sandbox routing.
+- Apply con effetti reali richiede precondizioni, Safety Interlock e conferma appropriata. Non automatizzare azioni live non idempotenti.
+- AudioLab offline/VDL mantiene job, provenance, candidate e quarantine; nessuna promozione automatica al runtime.
+
+### Requisiti multicanale ancora backend-dependent
+- MC-XOVER-01: crossover per canale, range, pendenza, destinazione, validazione e conferma runtime.
+- MC-CAL-01: calibrazione per canale; separare misura acustica, valori manuali, PEQ/FIR offline e filtri runtime; conservare provenance.
+- MC-BUS-01: schema bus→endpoint, canali, formato, sample rate e clock domain; validazione e prova runtime.
+- MC-DRIFT-01: distinguere clock nominale, stima, misura, drift e correzione; unità, accuratezza, fonte e recovery.
+Queste funzioni sono `NEEDS-VERIFICATION`/ `BACKEND-DEPENDENT` finché contratti e prove non ne dimostrano l'operatività. Non disegnarle come feature live già disponibili.
+
+### Percorsi e gate
+Usare F0 primo avvio, F1 Musica/Stereo, F2 Film-TV/Multicanale, F3 configurazione/apply/rollback, F4 AudioLab offline, F5 diagnostica/recovery. Accettazione GUI-06 richiede parità completa, contratti preservati, browser journeys, misure usabilità, responsive desktop/tablet/touch, regressioni, verità runtime e review Contract Guardian + Operatore Simulato.
+Nessun refactor operativo prima della matrice esaustiva e della review; modifiche successive additive e testate.
+
+## GUI-06 — registro funzionale e gate di parità (18-12-2026)
+- Prima di ogni intervento GUI leggere anche `docs/execution/GUI-06_FUNCTIONAL_UX_SPEC_2026-12-18.md` e `docs/execution/GUI-06_FEATURE_PARITY_AND_ACCEPTANCE_REGISTER_2026-12-18.md`.
+- La baseline di definizione UX è consolidata: un'unica GUI, quattro workspace Rack/Config/AudioLab/System, Base guidata e Advanced progressiva; intenti Musica/Audiofilo e Film-TV/Cinefilo, con percorso generalista.
+- Il registro delle famiglie funzionali è una baseline, NON un censimento puntuale esaustivo. Prima di spostare o rimuovere controlli completare DOM statico e markup dinamico → listener/handler JS → route/controller/schema/payload → storage/dirty/job lifecycle → errori → test.
+- Nessuna funzione può essere eliminata per semplificazione senza prova di ridondanza, matrice parity aggiornata, test di regressione e approvazione Project Controller.
+- Conservare stati distinti: Rilevato, Selezionato, Proposto, Staged, Validato, Applicato, Live/Running, Misurato, Simulato/Offline, Non disponibile/Sconosciuto.
+- Conservare separati DSP staged/apply, Engine apply, CPU Scheduler validate/save/apply/rollback, controlli live; Patchbay fisica, routing ALSA e routing DSP Sandbox.
+- Non dichiarare MC-XOVER-01, MC-CAL-01, MC-BUS-01 o MC-DRIFT-01 operativi finché schema/capability/backend, apply/readback e test non lo dimostrino. Room Stage è un modello locale, non una calibrazione.
+- QA-OP-01: la CI sul branch recovery ha run 50257515895 SUCCESS. I 43 test precedentemente dettagliati coprono 11 harness, 31 contratti Studio e 1 browser smoke; lo smoke NON equivale ai viaggi J1–J6 completi nel browser.
+- Gate prima del refactor: censimento dinamico completo, Playwright J1–J6 con API mock e asserzioni di stato, osservazione delle personas Audiofilo/Cinefilo/Generalista, test One-Touch con destinazione forzata 2.1/2.2 su successo/fallimento/annullamento, review Contract Guardian indipendente, responsive desktop/tablet/touch e regressione.
+- Nessuna promozione di stato senza evidenza. PR #1 Draft/branch recovery isolato; non fare merge su main senza autorizzazione esplicita.
+
+
+### GUI-06 — inventario statico DOM/API (18-12-2026)
+- Baseline branch recovery letta: `studio/index.html` contiene 574 ID statici univoci (zero duplicati nel markup); quattro pannelli top-level.
+- `studio/assets/js/studio.js` contiene 223 selettori ID letterali individuati da estrazione preliminare; non sono una mappa completa dei listener.
+- `studio/server.py` espone 50 route literal `/api/v1/*` rilevate staticamente. Registro e SHA dei moduli sono in `docs/execution/GUI-06_FEATURE_PARITY_AND_ACCEPTANCE_REGISTER_2026-12-18.md` §12.
+- Non dichiarare i 574 controlli mappati: controlli generati dinamicamente, delega eventi, mapping handler→route/controller/schema/payload/storage/test ancora da completare.
+- Dopo ogni censimento, aggiornare registro e Ledger con conteggi e limiti; nessun refactor o rimozione prima del gate parity.

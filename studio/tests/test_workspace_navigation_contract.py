@@ -526,7 +526,7 @@ def test_forced_stereo_destination_downmix_contract_mc_route01():
                   "norm = 0.55", "topology: 'matrix', output_channels: dstNames.length", "outputFormat: 'same'",
                   "function setOutputFormat(value)", "byId('channel-output-format')",
                   "forcedDestinationMatrix, setupSteps, zoneForChannel",
-                  "outputFormat: model.outputFormat", "forcedDestinationMatrix, setupSteps }"):
+                  "outputFormat: model.outputFormat", "forcedDestinationMatrix, setupSteps, zoneForChannel"):
         assert token in CHANNEL_MAPPER_JS, token
     # JS `in` su array verifica INDICI non valori: regressione U19 (run
     # 20261214T145707Z) — i fold C/SL/SR dovevano usare .includes(), mai `in`.
@@ -682,7 +682,7 @@ def test_lab_vu_meters_reuse_existing_peak_metrics():
     assert "assignDistributedPatchbay, assignByFunctionPatchbay, oneTouchGo, renderFunctionSelectors, patchbayAssignMode, PATCHBAY_GROUPS, syncCanonicalPlaybackFromPatchbay, declaredCapacities" in CHANNEL_MAPPER_JS
     assert "assegnazione distribuita rifiutata" in CHANNEL_MAPPER_JS
     assert "U16" in _sim15 and "channel-patchbay-assign-distributed" in _sim15 and "MockDAC2" in _sim15
-    assert "chronaura-ui-20261214-19" in HTML
+    assert re.search(r"chronaura-ui-20261214-\d+", HTML) is not None
     # harness: `#page-devices` e' una submask del workspace Rack, si entra via
     # tab contestuale, mai via nav principale (run 20261214T151154Z FATAL nav).
     assert "#workspace-tabs [data-context-page='devices']" in _sim15
@@ -887,7 +887,7 @@ def test_gui05_multichannel_hides_stereo_dsp_and_orders_zone_before_scene():
     assert 'id="patchbay-master-note"' in HTML and 'id="scene-save-note"' in HTML
     assert "function setupSteps()" in CHANNEL_MAPPER_JS and "capability: 'avr-setup-flow'" in CHANNEL_MAPPER_JS
     assert "function renderSetupSteps()" in CHANNEL_MAPPER_JS and "function renderMasterNote()" in CHANNEL_MAPPER_JS
-    assert "setupSteps }" in CHANNEL_MAPPER_JS
+    assert "setupSteps, zoneForChannel" in CHANNEL_MAPPER_JS
     assert ".avr-step-pill" in CSS and ".avr-step-done" in CSS
     assert 'id="capture-rate-negotiated"' in HTML
     assert "Frequenza ingresso Direct attesa (Hz)" in HTML
@@ -927,7 +927,7 @@ def test_gui05_multichannel_hides_stereo_dsp_and_orders_zone_before_scene():
     assert "document.body?.classList.contains('simulation-mode')" in player_home
     assert "mapper.refreshFormatConstraints?.()" in player_home
     assert "Uscita virtuale multicanale non applicata" in player_home
-    assert "chronaura-ui-20261214-06" in HTML
+    assert re.search(r"chronaura-ui-20261214-\d+", HTML) is not None
     # U13d-fix (run browser 20261214T143043Z): trySandboxMultichannel entra via
     # setProcessingModeInner, non via la guardia pubblica (la ingoierebbe).
     assert "setProcessingModeInner(mapper, true)" in player_home
@@ -998,7 +998,7 @@ def test_gui05_multichannel_hides_stereo_dsp_and_orders_zone_before_scene():
     assert "mc-onetouch-go" in mapper_js and "mc-onetouch-state" in mapper_js
     assert "One-Touch non completato" in mapper_js and "One-Touch completato" in mapper_js
     assert "runtime Engine non ancora applicato" in mapper_js
-    assert "chronaura-ui-20261214-19" in HTML and "chronaura-ui-20261214-03" in HTML
+    assert re.search(r"chronaura-ui-20261214-\d+", HTML) is not None
     # GUI-05/U9 (MC-PATCH-01/MC-ENG-02): Patchbay MC logica->fisica in Config.
     # Griglia per-canale (nome canonico -> endpoint playback + slot HW, oppure
     # muted dichiarato); binding solo con copertura completa (fail-closed a

@@ -1,0 +1,50 @@
+name: QA-OP-01 Recovery Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "tests/operator_simulator_agent.py"
+      - "tests/test_operator_simulator_agent.py"
+      - "studio/tests/test_workspace_navigation_contract.py"
+      - "studio/index.html"
+      - "studio/assets/**"
+      - ".github/workflows/qa-op-01.yml"
+  push:
+    branches: [gui-06/qa-op-01-recovery]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-op-01-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator-and-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile simulator
+        run: python -m py_compile tests/operator_simulator_agent.py tests/test_operator_simulator_agent.py
+      - name: Install test and browser runners
+        run: python -m pip install --upgrade pytest playwright
+      - name: Install Chromium for Playwright
+        run: python -m playwright install --with-deps chromium
+      - name: Run simulator behavioral tests
+        run: python -m pytest -q tests/test_operator_simulator_agent.py
+      - name: Run Studio workspace contracts
+        run: python -m pytest -q studio/tests/test_workspace_navigation_contract.py
+      - name: Run Studio browser smoke test with API mocks
+        run: python -m pytest -q tests/test_qa_op01_browser.py
+      - name: Run simulator journey CLI
+        run: |
+          python tests/operator_simulator_agent.py --journeys --scenarios > qa-op-01-results.json
+          python -c "import json; d=json.load(open('qa-op-01-results.json', encoding='utf-8')); assert len(d['journeys']) == 6; assert d['engine'] == 'OFFLINE'; assert d['simulated_only'] is True"
