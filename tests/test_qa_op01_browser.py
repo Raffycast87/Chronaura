@@ -76,6 +76,23 @@ def test_studio_base_advanced_navigation_and_listening_intent():
             assert page.title() == "ChronAura"
             assert page.locator("body").evaluate("(el) => el.classList.contains('base-mode')")
 
+            # Base mode uses plain-language Rack controls and removes the duplicate
+            # Stereo/Multichannel switch; the listening intent remains the single entry.
+            assert page.locator("#rack-multichannel-toggle").evaluate("(el) => getComputedStyle(el).display === 'none'")
+            assert page.locator("#home-preset option:checked").inner_text() == "PCM elaborato"
+            assert page.locator("#home-dsp-toggle").inner_text() == "Elaborazione attiva"
+            assert page.locator("#intent-music").is_visible()
+            assert page.locator("#intent-film").is_visible()
+
+            # Advanced restores the technical labels and the explicit processing switch.
+            page.locator("#modes button[data-mode='advanced']").click()
+            assert page.locator("#rack-multichannel-toggle").is_visible()
+            assert page.locator("#home-preset option:checked").inner_text() == "PCM DSP"
+            assert page.locator("#home-dsp-toggle").inner_text() == "DSP ON"
+            page.locator("#modes button[data-mode='base']").click()
+            assert page.locator("#home-preset option:checked").inner_text() == "PCM elaborato"
+            assert page.locator("#home-dsp-toggle").inner_text() == "Elaborazione attiva"
+
             # Listening intent changes only the presentation mode in the GUI.
             page.locator("#intent-film").click()
             assert page.locator("body").get_attribute("data-processing-mode") == "multichannel"
