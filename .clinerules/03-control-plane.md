@@ -189,3 +189,13 @@ La precedente dicitura BLOCCATO è storica e superata dalla ricostruzione harnes
 5. G5: regressioni sul commit candidato, distinguendo mock/offline/software/hardware.
 6. Solo dopo, refactor runtime in commit piccoli e reversibili, con regressione a ogni ricollocazione.
 7. Aggiornare Ledger/Phase Tracker a ogni checkpoint. Nessun merge su main senza autorizzazione esplicita.
+
+
+### GUI-06 — inventario statico DOM/API (18-12-2026)
+
+Nuovo censimento: `docs/execution/GUI-06_CONTROL_INVENTORY_2026-12-18.md`.
+- Baseline HTML `studio/index.html`: 574 ID statici univoci; 553 distribuiti in 10 sezioni `page-*`, 21 globali.
+- Correzione del precedente conteggio: le sezioni sono 10, non 11 (Rack 2, Config 3, AudioLab 3, System 2).
+- Dispatcher `studio/server.py`: 50 path API letterali censiti.
+- Mappati i moduli/handler principali e le famiglie dinamiche Channel Mapper, Room Stage, Patchbay fisica, VDL jobs/manual EQ e Test Observer.
+- G1 resta PARZIALE: serve matrice riga-per-controllo con tipo, workspace, Base/Advanced, handler, metodo/endpoint, payload/schema, storage, precondizioni, errori e test; servono snapshot browser per stati dinamici. Non dichiarare G1 chiuso sulla sola conta degli ID.
