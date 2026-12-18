@@ -65,3 +65,50 @@ def test_scenario_suite_contains_u14_to_u25_and_preserves_offline_state():
     assert {"U14", "U15", "U16", "U17", "U18", "U21", "U22", "U23", "U24", "U25"} <= ids
     assert sim.state.engine_state == "OFFLINE"
     assert sim.state.environment == ENV_SANDBOX_VIRTUAL
+
+
+def test_u21_cpu_scheduler_is_blocked_in_sandbox():
+    sim = OperatorSimulator()
+    result = sim.apply_cpu_scheduler("performance")
+    assert result["ok"] is False
+    assert sim.state.cpu_scheduler_applied is False
+    assert sim.state.engine_state == "OFFLINE"
+
+
+def test_u22_panic_is_readable_and_never_starts_engine():
+    sim = OperatorSimulator()
+    result = sim.panic()
+    assert result["ok"] is True
+    assert "Arresto di sicurezza simulato" in result["message"]
+    assert result["engine"] == "OFFLINE"
+
+
+def test_u23_reload_preserves_staged_model_without_claiming_runtime():
+    sim = OperatorSimulator()
+    sim.setInputStream({"source": "HDMI", "channels": 8})
+    sim.set_playback("mock-hdmi")
+    assert sim.assign_all() is True
+    before = dict(sim.state.assignments)
+    result = sim.reload()
+    assert result["staged"] is True
+    assert result["assignments"] == before
+    assert sim.state.reload_count == 1
+    assert sim.state.engine_state == "OFFLINE"
+
+
+def test_u24_fault_api_is_deterministic_and_local():
+    sim = OperatorSimulator()
+    result = sim.trigger_api_fault()
+    assert result["ok"] is False
+    assert result["status"] == 503
+    assert result["error"] == "mock fault _mc_fault"
+
+
+def test_u25_guided_wizard_is_multichannel_only():
+    sim = OperatorSimulator()
+    assert sim.set_mc_wizard_mode("guided") is False
+    sim.set_mode("multichannel")
+    assert sim.set_mc_wizard_mode("guided") is True
+    assert sim.mc_wizard_next() is True
+    assert sim.state.wizard_step == 1
+    assert sim.state.engine_state == "OFFLINE"
